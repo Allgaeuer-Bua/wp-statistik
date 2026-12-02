@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WP-Statistik & Community-Archiv (TAZ / MAZ / JAZ)</title>
+  <title>WP-Statistik &amp; Community-Archiv (v1.2)</title>
   <style>
     /* ==========================================================================
-       1. Design Tokens & Basis-Styling (100 % Offline, Tailwind-inspiriert)
+       1. Design Tokens & Basis-Styling (100 % eigenständig, hell & technisch)
        ========================================================================== */
     :root {
       --bg-page: #f1f5f9;
@@ -33,7 +33,7 @@
       --danger: #dc2626;
       --danger-hover: #b91c1c;
       --danger-soft: #fee2e2;
-      --purple: #7c3aed;
+      --purple: #6d28d9;
       --purple-soft: #ede9fe;
       --radius-sm: 8px;
       --radius-md: 12px;
@@ -76,59 +76,76 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
     }
 
     .header-inner {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 0.78rem 1.25rem;
+      padding: 0.72rem 1.2rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8rem;
+      gap: 0.75rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.72rem;
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #10b981, #0284c7);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.32);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.06rem;
+      font-size: 1.02rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: #ffffff;
     }
 
+    .version-badge {
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 0.1rem 0.46rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+    }
+
     .brand p {
       margin: 0;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       color: #94a3b8;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
     }
 
@@ -136,7 +153,7 @@
       display: inline-flex;
       background: rgba(30, 41, 59, 0.92);
       padding: 4px;
-      border-radius: 11px;
+      border-radius: 10px;
       border: 1px solid rgba(148, 163, 184, 0.2);
       gap: 4px;
     }
@@ -146,14 +163,14 @@
       background: transparent;
       color: #cbd5e1;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 0.48rem 0.92rem;
-      border-radius: 8px;
+      padding: 0.46rem 0.88rem;
+      border-radius: 7px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.42rem;
       transition: all 0.15s ease;
     }
 
@@ -165,13 +182,13 @@
     .main-tab-btn.active {
       background: #ffffff;
       color: #0f172a;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     .tab-badge {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
-      padding: 0.08rem 0.46rem;
+      padding: 0.08rem 0.44rem;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.22);
       color: #34d399;
@@ -183,12 +200,12 @@
     }
 
     .save-badge {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: #34d399;
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 999px;
       opacity: 0;
       transition: opacity 0.25s ease;
@@ -200,51 +217,328 @@
     }
 
     /* ==========================================================================
-       3. Haupt-Container, Bearbeitungsbanner & Panels
+       3. Haupt-Container, Banner & Smart-Home-Import-Accordion
        ========================================================================== */
     .app-container {
-      max-width: 1420px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 1.2rem;
+      padding: 1.15rem;
     }
 
-    .edit-banner {
-      background: linear-gradient(90deg, #fffbeb, #fef3c7);
-      border: 2px solid #f59e0b;
-      color: #92400e;
+    .top-banner {
       border-radius: var(--radius-md);
-      padding: 0.85rem 1.1rem;
-      margin-bottom: 1.15rem;
+      padding: 0.8rem 1.05rem;
+      margin-bottom: 1rem;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 0.75rem;
-      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.14);
+      box-shadow: var(--shadow-sm);
     }
 
-    .edit-banner-text {
-      font-size: 0.9rem;
+    .smart-banner {
+      background: linear-gradient(90deg, #ecfdf5, #f0f9ff);
+      border: 1.5px solid #10b981;
+      color: #064e3b;
+    }
+
+    .smart-banner-body {
+      flex: 1;
+      min-width: 240px;
+      font-size: 0.86rem;
+    }
+
+    .smart-banner-main {
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
+    .smart-banner-warn {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: 7px;
+      padding: 0.32rem 0.6rem;
+      display: inline-block;
+    }
+
+    .edit-banner {
+      background: linear-gradient(90deg, #eff6ff, #fef9c3);
+      border: 2px solid #2563eb;
+      color: #1e3a8a;
+    }
+
+    .edit-banner-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: center;
+    }
+
+    /* Aufklappbarer Smart-Home-Bereich */
+    .sh-accordion {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.15rem;
+      overflow: hidden;
+    }
+
+    .sh-accordion-trigger {
+      width: 100%;
+      border: none;
+      background: linear-gradient(90deg, #f8fafc, #f0f9ff);
+      color: var(--text-primary);
+      font-family: inherit;
+      padding: 0.82rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .sh-accordion-trigger:hover {
+      background: linear-gradient(90deg, #f1f5f9, #e0f2fe);
+    }
+
+    .sh-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .sh-trigger-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sh-trigger-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .sh-new-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid #bae6fd;
+    }
+
+    .sh-chevron {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .sh-accordion.open .sh-chevron {
+      transform: rotate(180deg);
+    }
+
+    .sh-accordion-body {
+      border-top: 1px solid var(--border-color);
+      padding: 1.1rem 1.15rem;
+      background: var(--bg-surface);
+    }
+
+    .sh-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .sh-grid {
+        grid-template-columns: 1fr 1.18fr;
+      }
+    }
+
+    .sh-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .sh-box-title {
+      margin: 0 0 0.35rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .sh-box-desc {
+      margin: 0 0 0.7rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .sh-textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 0.68rem 0.78rem;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+    }
+
+    .sh-textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .sh-subtabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 0.8rem;
+    }
+
+    .sh-subtab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.38rem 0.72rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sh-subtab-btn.active {
+      background: #ffffff;
+      color: var(--accent-hover);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    .param-table-wrap {
+      max-height: 280px;
+      overflow-y: auto;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+    }
+
+    .param-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    .param-table th {
+      position: sticky;
+      top: 0;
+      background: #f1f5f9;
+      text-align: left;
+      padding: 0.45rem 0.6rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .param-table td {
+      padding: 0.4rem 0.6rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+
+    .param-table code {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      background: #f1f5f9;
+      color: #0369a1;
+      padding: 0.08rem 0.32rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .code-snippet-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .code-snippet-card + .code-snippet-card {
+      margin-top: 0.75rem;
+    }
+
+    .code-snippet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.48rem 0.72rem;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .code-snippet-pre {
+      margin: 0;
+      padding: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.45;
+      color: #0f172a;
+      background: #ffffff;
+      overflow-x: auto;
+      max-height: 220px;
+      white-space: pre;
+    }
+
+    /* ==========================================================================
+       4. Generator 2-Spalten-Layout & Panels
+       ========================================================================== */
     .generator-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.35rem;
+      gap: 1.25rem;
       align-items: start;
     }
 
     @media (min-width: 1020px) {
       .generator-grid {
-        grid-template-columns: minmax(410px, 490px) 1fr;
+        grid-template-columns: minmax(420px, 505px) 1fr;
       }
       .preview-column {
         position: sticky;
-        top: 5.2rem;
+        top: 4.9rem;
       }
     }
 
@@ -252,12 +546,12 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 1.2rem;
+      padding: 1.15rem;
       box-shadow: var(--shadow-sm);
     }
 
     .panel + .panel {
-      margin-top: 1.1rem;
+      margin-top: 1.05rem;
     }
 
     .panel-header {
@@ -266,38 +560,38 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-      margin-bottom: 0.95rem;
-      padding-bottom: 0.68rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.62rem;
       border-bottom: 1px solid var(--border-color);
     }
 
     .panel-title {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
 
     .panel-subtitle {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       font-weight: 500;
     }
 
     /* ==========================================================================
-       4. Formulare, Umschalter, Infoboxen & Chips
+       5. Formulare, Umschalter, Live-Leiste & Chips
        ========================================================================== */
     .period-switcher {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.4rem;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
       background: var(--bg-page);
       padding: 4px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-color);
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .period-switcher button {
@@ -305,8 +599,8 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      padding: 0.5rem 0.4rem;
-      border-radius: 9px;
+      padding: 0.46rem 0.25rem;
+      border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s ease;
       display: flex;
@@ -315,12 +609,12 @@
     }
 
     .period-switcher button strong {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
     }
 
     .period-switcher button span {
-      font-size: 0.7rem;
+      font-size: 0.67rem;
       font-weight: 500;
       opacity: 0.85;
     }
@@ -328,7 +622,7 @@
     .period-switcher button.active {
       background: #ffffff;
       color: var(--accent);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.09);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
     .mode-switcher {
@@ -339,7 +633,7 @@
       padding: 4px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     .mode-switcher button {
@@ -347,9 +641,9 @@
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
-      padding: 0.46rem 0.6rem;
+      padding: 0.44rem 0.58rem;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -366,10 +660,10 @@
       border: 1px solid #bae6fd;
       color: #0369a1;
       border-radius: var(--radius-sm);
-      padding: 0.65rem 0.8rem;
-      font-size: 0.78rem;
+      padding: 0.62rem 0.78rem;
+      font-size: 0.77rem;
       line-height: 1.45;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     .info-box-success {
@@ -384,10 +678,41 @@
       color: #92400e;
     }
 
+    .live-calc-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 0.48rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.56rem 0.72rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .live-calc-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+    }
+
+    .live-calc-item span {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .live-calc-item strong {
+      font-size: 0.9rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
     .form-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.8rem;
+      gap: 0.76rem;
     }
 
     @media (min-width: 480px) {
@@ -402,25 +727,25 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.26rem;
+      gap: 0.24rem;
     }
 
     .field label {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-secondary);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .field input,
     .field select,
     .field textarea {
       width: 100%;
-      padding: 0.56rem 0.72rem;
-      font-size: 0.89rem;
+      padding: 0.54rem 0.7rem;
+      font-size: 0.87rem;
       font-family: inherit;
       color: var(--text-primary);
       background: var(--bg-subtle);
@@ -431,7 +756,7 @@
 
     .field textarea {
       resize: vertical;
-      min-height: 70px;
+      min-height: 66px;
     }
 
     .field input:focus,
@@ -444,10 +769,10 @@
     }
 
     .field-hint {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       line-height: 1.4;
-      margin-top: 0.15rem;
+      margin-top: 0.12rem;
     }
 
     .password-wrap {
@@ -457,7 +782,7 @@
     }
 
     .password-wrap input {
-      padding-right: 2.6rem;
+      padding-right: 2.5rem;
     }
 
     .eye-btn {
@@ -467,9 +792,9 @@
       background: transparent;
       color: var(--text-muted);
       cursor: pointer;
-      padding: 0.35rem 0.45rem;
+      padding: 0.34rem 0.44rem;
       border-radius: 6px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1;
     }
 
@@ -479,29 +804,28 @@
     }
 
     .delta-pill {
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 0.1rem 0.48rem;
+      padding: 0.08rem 0.45rem;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    /* Zuheizung Chips */
     .chip-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.15rem;
+      gap: 0.42rem;
+      margin-top: 0.12rem;
     }
 
     .chip-label {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.4rem 0.72rem;
-      font-size: 0.79rem;
+      gap: 0.32rem;
+      padding: 0.38rem 0.68rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-secondary);
       background: var(--bg-subtle);
@@ -525,26 +849,26 @@
       background: var(--orange-soft);
       border-color: #fb923c;
       color: #9a3412;
-      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.15);
+      box-shadow: 0 1px 3px rgba(234, 88, 12, 0.14);
     }
 
     /* ==========================================================================
-       5. Buttons & Segmented Controls
+       6. Buttons
        ========================================================================== */
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 0.9rem;
+      gap: 0.55rem;
+      margin-top: 0.85rem;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      padding: 0.64rem 1rem;
-      font-size: 0.85rem;
+      gap: 0.42rem;
+      padding: 0.6rem 0.96rem;
+      font-size: 0.83rem;
       font-weight: 600;
       font-family: inherit;
       border-radius: var(--radius-sm);
@@ -560,14 +884,19 @@
     }
 
     .btn-sm {
-      padding: 0.36rem 0.7rem;
-      font-size: 0.76rem;
+      padding: 0.34rem 0.66rem;
+      font-size: 0.74rem;
+    }
+
+    .btn-xs {
+      padding: 0.24rem 0.52rem;
+      font-size: 0.71rem;
     }
 
     .btn-primary {
       background: var(--accent);
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.24);
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -577,21 +906,11 @@
     .btn-emerald {
       background: var(--emerald);
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.24);
     }
 
     .btn-emerald:hover:not(:disabled) {
       background: var(--emerald-hover);
-    }
-
-    .btn-amber {
-      background: var(--amber);
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
-    }
-
-    .btn-amber:hover:not(:disabled) {
-      background: #b45309;
     }
 
     .btn-danger {
@@ -626,7 +945,7 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
-      padding: 0.34rem 0.48rem;
+      padding: 0.34rem 0.46rem;
       border-radius: 7px;
       cursor: pointer;
       font-size: 0.92rem;
@@ -647,44 +966,17 @@
 
     .btn-full {
       flex: 1;
-      min-width: 170px;
-    }
-
-    .segmented {
-      display: inline-flex;
-      background: var(--bg-page);
-      padding: 3px;
-      border-radius: 9px;
-      border: 1px solid var(--border-color);
-    }
-
-    .segmented button {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.36rem 0.72rem;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .segmented button.active {
-      background: #ffffff;
-      color: var(--text-primary);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+      min-width: 165px;
     }
 
     /* ==========================================================================
-       6. Canvas-Vorschau & Forum-Text
+       7. Canvas-Vorschau & Forum-Tabelle
        ========================================================================== */
     .canvas-stage {
       background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 16px 16px;
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 0.85rem;
+      padding: 0.8rem;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -697,15 +989,15 @@
       height: auto;
       display: block;
       border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
     }
 
     .forum-preview-box {
       width: 100%;
-      min-height: 190px;
-      padding: 0.8rem;
+      min-height: 185px;
+      padding: 0.78rem;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       line-height: 1.45;
       color: var(--text-primary);
       background: var(--bg-subtle);
@@ -717,31 +1009,31 @@
     }
 
     /* ==========================================================================
-       7. Tab 2: Community-Archiv
+       8. Tab 2: Community-Archiv
        ========================================================================== */
     .filter-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 0.72rem;
+      gap: 0.7rem;
     }
 
     .kpi-summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.9rem;
-      margin: 1.15rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: 0 0 1.05rem 0;
     }
 
     .kpi-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 0.95rem 1.1rem;
+      padding: 0.9rem 1.05rem;
       box-shadow: var(--shadow-sm);
     }
 
     .kpi-card-label {
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -749,21 +1041,22 @@
     }
 
     .kpi-card-value {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--text-primary);
-      margin-top: 0.15rem;
+      margin-top: 0.12rem;
+      font-variant-numeric: tabular-nums;
     }
 
     .kpi-card-sub {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
     }
 
     .chart-wrapper {
       position: relative;
       width: 100%;
-      height: 340px;
+      height: 330px;
     }
 
     #scatterCanvas {
@@ -776,8 +1069,8 @@
     .chart-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      font-size: 0.77rem;
+      gap: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
@@ -785,7 +1078,7 @@
     .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
 
     .legend-dot {
@@ -800,13 +1093,58 @@
       pointer-events: none;
       background: rgba(15, 23, 42, 0.95);
       color: #f8fafc;
-      padding: 0.62rem 0.82rem;
+      padding: 0.6rem 0.8rem;
       border-radius: 9px;
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       line-height: 1.42;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
       z-index: 15;
-      max-width: 260px;
+      max-width: 270px;
+    }
+
+    .az-legend-bar {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .az-legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .az-legend-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 0.15rem;
+    }
+
+    .az-legend-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .az-legend-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin: 0;
     }
 
     .table-responsive {
@@ -818,17 +1156,17 @@
     .archive-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.82rem;
-      min-width: 1120px;
+      font-size: 0.81rem;
+      min-width: 1160px;
     }
 
     .archive-table th {
       text-align: left;
-      padding: 0.72rem 0.6rem;
+      padding: 0.7rem 0.58rem;
       background: var(--bg-subtle);
       color: var(--text-secondary);
       font-weight: 700;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.02em;
       border-bottom: 2px solid var(--border-color);
@@ -843,7 +1181,7 @@
     }
 
     .archive-table td {
-      padding: 0.66rem 0.6rem;
+      padding: 0.64rem 0.58rem;
       border-bottom: 1px solid var(--border-color);
       vertical-align: middle;
     }
@@ -862,34 +1200,47 @@
       text-align: center;
     }
 
+    .spec-line {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0369a1;
+      margin-top: 1px;
+    }
+
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
-      padding: 0.16rem 0.52rem;
+      gap: 0.24rem;
+      padding: 0.15rem 0.5rem;
       border-radius: 999px;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
       white-space: nowrap;
+      border: 1px solid transparent;
     }
 
-    .badge-type { background: #e0f2fe; color: #0369a1; }
-    .badge-forum { background: var(--purple-soft); color: #5b21b6; font-size: 0.67rem; margin-top: 3px; }
-    .badge-wp { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .badge-type-TAZ { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .badge-type-MAZ { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .badge-type-JAZ { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .badge-type-PAZ { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .badge-forum { background: var(--purple-soft); color: #5b21b6; font-size: 0.66rem; margin-top: 3px; }
+    .badge-wp { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
     .badge-ext { background: #dcfce7; color: #166534; }
     .badge-mix { background: #fef3c7; color: #92400e; }
     .badge-int { background: #ffedd5; color: #9a3412; }
-    .badge-az-high { background: #d1fae5; color: #065f46; font-size: 0.82rem; }
-    .badge-az-mid { background: #e0f2fe; color: #075985; font-size: 0.82rem; }
-    .badge-az-low { background: #fef3c7; color: #92400e; font-size: 0.82rem; }
-    .badge-az-bad { background: #fee2e2; color: #991b1b; font-size: 0.82rem; }
 
-    /* Lade-Spinner */
+    .badge-az {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.19rem 0.58rem;
+      font-variant-numeric: tabular-nums;
+    }
+
     .loading-bar {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
+      gap: 0.45rem;
+      font-size: 0.8rem;
       color: var(--accent);
       font-weight: 600;
     }
@@ -908,12 +1259,12 @@
     }
 
     /* ==========================================================================
-       8. Modals & Toast
+       9. Modals & Toast
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(15, 23, 42, 0.6);
       backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
@@ -925,12 +1276,12 @@
     .modal-box {
       background: var(--bg-surface);
       border-radius: var(--radius-lg);
-      max-width: 640px;
+      max-width: 660px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.35);
-      padding: 1.35rem;
+      box-shadow: 0 22px 55px rgba(15, 23, 42, 0.34);
+      padding: 1.3rem;
     }
 
     .modal-box-sm {
@@ -942,9 +1293,9 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 1rem;
-      padding-bottom: 0.8rem;
+      padding-bottom: 0.78rem;
       border-bottom: 1px solid var(--border-color);
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
     }
 
     .modal-close {
@@ -967,8 +1318,8 @@
     .detail-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.62rem;
-      font-size: 0.84rem;
+      gap: 0.6rem;
+      font-size: 0.83rem;
     }
 
     @media (min-width: 500px) {
@@ -979,7 +1330,7 @@
 
     .detail-item {
       background: var(--bg-subtle);
-      padding: 0.56rem 0.76rem;
+      padding: 0.54rem 0.74rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-color);
     }
@@ -990,7 +1341,7 @@
 
     .detail-item span {
       display: block;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       font-weight: 600;
       margin-bottom: 0.1rem;
@@ -1003,20 +1354,20 @@
 
     .toast {
       position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
+      bottom: 1.2rem;
+      right: 1.2rem;
       background: #0f172a;
       color: #ffffff;
-      padding: 0.78rem 1.15rem;
+      padding: 0.76rem 1.12rem;
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.32);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
       transform: translateY(150%);
       opacity: 0;
       transition: all 0.25s ease;
       z-index: 80;
-      max-width: min(92vw, 420px);
+      max-width: min(92vw, 430px);
     }
 
     .toast.show {
@@ -1043,8 +1394,11 @@
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">WP</div>
         <div>
-          <h1>WP-Statistik &amp; Community-Archiv</h1>
-          <p>Forenübergreifend · TAZ / MAZ / JAZ · LWWP, SWWP, WWWP &amp; LLWP</p>
+          <div class="brand-title-row">
+            <h1>WP-Statistik &amp; Community-Archiv</h1>
+            <span class="version-badge">v1.2</span>
+          </div>
+          <p>Forenübergreifend · TAZ / MAZ / JAZ / PAZ · Smart-Home-Import &amp; Vergleichsdatenbank</p>
         </div>
       </div>
 
@@ -1052,10 +1406,10 @@
         <div id="saveBadge" class="save-badge">Stammdaten lokal gespeichert</div>
         <nav class="main-tabs" aria-label="Hauptnavigation">
           <button type="button" id="tabGeneratorBtn" class="main-tab-btn active">
-            📊 Generator &amp; Eingabe
+            1. Statistik-Generator
           </button>
           <button type="button" id="tabArchiveBtn" class="main-tab-btn">
-            🌍 Community-Archiv <span id="archiveCountBadge" class="tab-badge">0</span>
+            2. Community-Archiv <span id="archiveCountBadge" class="tab-badge">0</span>
           </button>
         </nav>
       </div>
@@ -1065,32 +1419,236 @@
   <main class="app-container">
 
     <!-- ======================================================================
-         TAB 1: GENERATOR & EINGABE
+         TAB 1: STATISTIK-GENERATOR
          ====================================================================== -->
-    <section id="viewGenerator" aria-label="Generator und Eingabe">
+    <section id="viewGenerator" aria-label="Statistik-Generator">
 
-      <!-- Bearbeitungsmodus-Banner (nur sichtbar beim Bearbeiten eines Archiv-Eintrags) -->
-      <div id="editModeBanner" class="edit-banner hidden" role="status">
+      <!-- Smart-Home-Import-Banner (erscheint bei URL-Parameter-Übernahme) -->
+      <div id="smartImportBanner" class="top-banner smart-banner hidden" role="status">
+        <div class="smart-banner-body">
+          <div id="smartImportMainText" class="smart-banner-main"></div>
+          <div id="smartImportWarnText" class="smart-banner-warn hidden"></div>
+        </div>
+        <button type="button" id="btnCloseSmartBanner" class="btn btn-sm btn-secondary" aria-label="Hinweis schließen">
+          ✖️ Schließen
+        </button>
+      </div>
+
+      <!-- Bearbeitungsmodus-Banner -->
+      <div id="editModeBanner" class="top-banner edit-banner hidden" role="status">
         <div class="edit-banner-text" id="editModeBannerText">
-          ✏️ Bearbeitungsmodus: Eintrag wird bearbeitet
+          ✏️ Bearbeitungsmodus aktiv
         </div>
         <button type="button" id="btnCancelEditBanner" class="btn btn-sm btn-secondary">
           ✖️ Abbrechen
         </button>
       </div>
 
+      <!-- NEU IN V1.2: Aufklappbarer Bereich "Smart-Home-Import & Magischer Link" -->
+      <div id="shAccordion" class="sh-accordion">
+        <button type="button" id="shAccordionBtn" class="sh-accordion-trigger" aria-expanded="false" aria-controls="shAccordionBody">
+          <div class="sh-trigger-left">
+            <span class="sh-trigger-title">⚡ Smart-Home-Import &amp; Magischer Link</span>
+            <span class="sh-new-pill">Neu in v1.2</span>
+            <span class="sh-trigger-sub">Text, JSON oder URL-Parameter aus Home Assistant, ioBroker &amp; Excel übernehmen</span>
+          </div>
+          <span class="sh-chevron" aria-hidden="true">▼</span>
+        </button>
+
+        <div id="shAccordionBody" class="sh-accordion-body hidden">
+          <div class="sh-grid">
+
+            <!-- Bereich A: Text-Import (Copy & Paste) -->
+            <div class="sh-box">
+              <h3 class="sh-box-title">📥 Bereich A – Text-Import (Copy &amp; Paste)</h3>
+              <p class="sh-box-desc">
+                Füge hier beliebige <code>schluessel: wert</code>-Zeilen, <code>schluessel = wert</code>, ein JSON-Objekt oder einen kompletten Magischen Link ein. Einheiten (<code>kWh</code>, <code>°C</code>, <code>m²</code>), Kommentare (<code>#</code>) und <code>unavailable</code>/<code>unknown</code> werden automatisch bereinigt.
+              </p>
+
+              <textarea
+                id="shImportTextarea"
+                class="sh-textarea"
+                aria-label="Smart-Home-Import Textfeld"
+                placeholder="Beispiel:&#10;typ: MAZ&#10;zeitraum: 2026-11&#10;stromHeizen: 412 kWh&#10;waermeHeizen: 1785 kWh&#10;stromWW: 58&#10;waermeWW: 182&#10;aussenTemp: 3,8 °C"
+              ></textarea>
+
+              <div class="btn-row" style="margin-top:0.7rem;">
+                <button type="button" id="btnApplyShText" class="btn btn-primary btn-sm">
+                  ✅ Werte ins Formular übernehmen
+                </button>
+                <button type="button" id="btnInsertShExample" class="btn btn-secondary btn-sm">
+                  📝 Beispiel-Text einfügen
+                </button>
+                <button type="button" id="btnCopyMagicLink" class="btn btn-emerald btn-sm">
+                  🔗 Aktuelle Werte als Magischen Link kopieren
+                </button>
+              </div>
+            </div>
+
+            <!-- Bereich B: Kurze Anleitung & fertige Vorlagen -->
+            <div class="sh-box">
+              <h3 class="sh-box-title">📘 Bereich B – Anleitung &amp; fertige Vorlagen</h3>
+              <p class="sh-box-desc">
+                Deine Stammdaten bleiben lokal im Browser (<code>localStorage</code>) gespeichert und müssen vom Smart Home nicht jedes Mal mitgesendet werden.
+              </p>
+
+              <div class="sh-subtabs" role="tablist" aria-label="Smart-Home Vorlagen">
+                <button type="button" class="sh-subtab-btn active" data-shtab="params" role="tab">Parameter</button>
+                <button type="button" class="sh-subtab-btn" data-shtab="ha" role="tab">Home Assistant</button>
+                <button type="button" class="sh-subtab-btn" data-shtab="iobroker" role="tab">ioBroker &amp; Excel</button>
+              </div>
+
+              <!-- Sub-Tab 1: Parameter-Tabelle -->
+              <div id="shPanelParams">
+                <div class="param-table-wrap">
+                  <table class="param-table">
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Beispielwert</th>
+                        <th>Beschreibung</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><code>typ</code></td><td><code>MAZ</code></td><td><code>TAZ</code>, <code>MAZ</code>, <code>JAZ</code> oder <code>PAZ</code></td></tr>
+                      <tr><td><code>zeitraum</code></td><td><code>2026-11</code></td><td>Tag (<code>2026-11-15</code>), Monat (<code>2026-11</code>), Jahr (<code>2026</code>) oder PAZ (<code>2025-05-01 bis 2026-04-30</code>)</td></tr>
+                      <tr><td><code>zeitraumVon</code> / <code>zeitraumBis</code></td><td><code>2025-05-01</code></td><td>Start-/Enddatum speziell für <code>PAZ</code></td></tr>
+                      <tr><td><code>stromHeizen</code> / <code>waermeHeizen</code></td><td><code>412</code> / <code>1785</code></td><td>Strom &amp; Gesamtwärme Heizen (kWh)</td></tr>
+                      <tr><td><code>stromWW</code> / <code>waermeWW</code></td><td><code>58</code> / <code>182</code></td><td>Strom &amp; Gesamtwärme Warmwasser (kWh)</td></tr>
+                      <tr><td><code>stromGesamt</code> / <code>waermeGesamt</code></td><td><code>470</code> / <code>1967</code></td><td>Schaltet ohne Heizen-Werte automatisch auf „Nur Gesamtwerte“ um</td></tr>
+                      <tr><td><code>aussenTemp</code> / <code>minAt</code> / <code>maxAt</code></td><td><code>3,8</code> / <code>-4,2</code> / <code>12,5</code></td><td>Ø AT, kältester &amp; wärmster Tag (°C, Punkt oder Komma)</td></tr>
+                      <tr><td><code>vlTemp</code> / <code>rlTemp</code> / <code>raumTemp</code></td><td><code>34,5</code> / <code>29,8</code> / <code>21,5</code></td><td>Ø Vorlauf, Ø Rücklauf (ΔT automatisch) &amp; Ø RT (°C)</td></tr>
+                      <tr><td><code>takte</code> / <code>abtauungen</code></td><td><code>38</code> / <code>64</code></td><td>Kompressorstarts &amp; Abtauzyklen</td></tr>
+                      <tr><td><code>zuheizung</code> / <code>zuheizungHinweis</code></td><td><code>Kachelofen / Holzofen</code></td><td>Kommagetrennte Liste + optionaler Zusatztext</td></tr>
+                      <tr><td><code>kommentar</code></td><td><code>3 Tage Urlaub</code></td><td>Optionaler Freitext</td></tr>
+                      <tr><td><em>Stammdaten (optional)</em></td><td><code>nickname</code>, <code>wohngegend</code>, <code>forum</code>, <code>wpTyp</code>, <code>wpModell</code>, <code>flaeche</code>, <code>gebaeude</code>, <code>verteilung</code>, <code>messmethode</code></td><td>Nur nötig, falls Abweichung vom <code>localStorage</code> gewünscht</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Sub-Tab 2: Home Assistant -->
+              <div id="shPanelHa" class="hidden">
+                <div class="code-snippet-card">
+                  <div class="code-snippet-head">
+                    <span>1) Dashboard Markdown-Karte (Copy-&amp;-Paste-Textblock)</span>
+                    <button type="button" class="btn btn-xs btn-secondary" data-copy-target="codeHaMarkdown">📋 Kopieren</button>
+                  </div>
+                  <pre id="codeHaMarkdown" class="code-snippet-pre">type: markdown
+title: WP-Statistik Export (Vormonat)
+content: |
+  {% set vormonat = (now().replace(day=1) - timedelta(days=1)).strftime('%Y-%m') %}
+  ```
+  typ: MAZ
+  zeitraum: {{ vormonat }}
+  stromHeizen: {{ states('sensor.wp_strom_heizen_monat') }}
+  waermeHeizen: {{ states('sensor.wp_waerme_heizen_monat') }}
+  stromWW: {{ states('sensor.wp_strom_ww_monat') }}
+  waermeWW: {{ states('sensor.wp_waerme_ww_monat') }}
+  aussenTemp: {{ states('sensor.wp_aussentemp_monat_avg') }}
+  minAt: {{ states('sensor.wp_aussentemp_monat_min') }}
+  maxAt: {{ states('sensor.wp_aussentemp_monat_max') }}
+  vlTemp: {{ states('sensor.wp_vorlauf_monat_avg') }}
+  rlTemp: {{ states('sensor.wp_ruecklauf_monat_avg') }}
+  raumTemp: {{ states('sensor.wohnzimmer_temp_monat_avg') }}
+  takte: {{ states('sensor.wp_kompressorstarts_monat') }}
+  abtauungen: {{ states('sensor.wp_abtauungen_monat') }}
+  ```</pre>
+                </div>
+
+                <div class="code-snippet-card">
+                  <div class="code-snippet-head">
+                    <span>2) Monatliche Push-Automation (1. des Monats, 08:00 Uhr · Magischer Link)</span>
+                    <button type="button" class="btn btn-xs btn-secondary" data-copy-target="codeHaAuto">📋 Kopieren</button>
+                  </div>
+                  <pre id="codeHaAuto" class="code-snippet-pre">alias: WP-Statistik Monatslink senden
+description: Sendet am 1. des Monats einen vorausgefüllten Link aufs Smartphone
+trigger:
+  - platform: time
+    at: "08:00:00"
+condition:
+  - condition: template
+    value_template: "{{ now().day == 1 }}"
+action:
+  - variables:
+      vormonat: "{{ (now().replace(day=1) - timedelta(days=1)).strftime('%Y-%m') }}"
+      wp_url: >-
+        https://allgaeuer-bua.github.io/wp-statistik/?typ=MAZ&zeitraum={{ vormonat }}&stromHeizen={{ states('sensor.wp_strom_heizen_monat') }}&waermeHeizen={{ states('sensor.wp_waerme_heizen_monat') }}&stromWW={{ states('sensor.wp_strom_ww_monat') }}&waermeWW={{ states('sensor.wp_waerme_ww_monat') }}&aussenTemp={{ states('sensor.wp_aussentemp_monat_avg') }}&vlTemp={{ states('sensor.wp_vorlauf_monat_avg') }}&rlTemp={{ states('sensor.wp_ruecklauf_monat_avg') }}&raumTemp={{ states('sensor.wohnzimmer_temp_monat_avg') }}&takte={{ states('sensor.wp_kompressorstarts_monat') }}&abtauungen={{ states('sensor.wp_abtauungen_monat') }}
+  - service: notify.mobile_app_dein_handy
+    data:
+      title: "WP-Statistik {{ vormonat }} bereit"
+      message: "Antippen, um alle Vormonatswerte direkt im Generator zu prüfen."
+      data:
+        clickAction: "{{ wp_url }}"
+        url: "{{ wp_url }}"
+mode: single</pre>
+                </div>
+              </div>
+
+              <!-- Sub-Tab 3: ioBroker & Excel -->
+              <div id="shPanelIobroker" class="hidden">
+                <div class="code-snippet-card">
+                  <div class="code-snippet-head">
+                    <span>1) ioBroker JavaScript-Snippet (Textblock &amp; Magischer Link)</span>
+                    <button type="button" class="btn btn-xs btn-secondary" data-copy-target="codeIobroker">📋 Kopieren</button>
+                  </div>
+                  <pre id="codeIobroker" class="code-snippet-pre">// Am 1. des Monats um 08:00 Uhr ausführen
+schedule('0 8 1 * *', () => {
+  const d = new Date();
+  d.setMonth(d.getMonth() - 1);
+  const zeitraum = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+
+  const werte = {
+    typ: 'MAZ',
+    zeitraum,
+    stromHeizen: getState('0_userdata.0.wp.stromHeizenMonat').val,
+    waermeHeizen: getState('0_userdata.0.wp.waermeHeizenMonat').val,
+    stromWW: getState('0_userdata.0.wp.stromWWMonat').val,
+    waermeWW: getState('0_userdata.0.wp.waermeWWMonat').val,
+    aussenTemp: getState('0_userdata.0.wp.aussenTempAvg').val,
+    vlTemp: getState('0_userdata.0.wp.vlTempAvg').val,
+    rlTemp: getState('0_userdata.0.wp.rlTempAvg').val,
+    raumTemp: getState('0_userdata.0.wp.raumTempAvg').val
+  };
+
+  const textBlock = Object.entries(werte).map(([k, v]) => `${k}: ${v}`).join('\n');
+  const query = Object.entries(werte)
+    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
+  const magicLink = `https://allgaeuer-bua.github.io/wp-statistik/?${query}`;
+
+  log('WP-Textblock:\n' + textBlock);
+  log('WP-Magischer-Link: ' + magicLink);
+  // Optional: sendTo('telegram.0', 'send', { text: `WP-Statistik ${zeitraum}:\n${magicLink}` });
+});</pre>
+                </div>
+
+                <div class="code-snippet-card">
+                  <div class="code-snippet-head">
+                    <span>2) Excel- / LibreOffice-Formel (Spalten A–H direkt als Magischer Link)</span>
+                    <button type="button" class="btn btn-xs btn-secondary" data-copy-target="codeExcel">📋 Kopieren</button>
+                  </div>
+                  <pre id="codeExcel" class="code-snippet-pre">=HYPERLINK("https://allgaeuer-bua.github.io/wp-statistik/?typ=MAZ&amp;zeitraum="&amp;A2&amp;"&amp;stromHeizen="&amp;B2&amp;"&amp;waermeHeizen="&amp;C2&amp;"&amp;stromWW="&amp;D2&amp;"&amp;waermeWW="&amp;E2&amp;"&amp;aussenTemp="&amp;F2&amp;"&amp;vlTemp="&amp;G2&amp;"&amp;rlTemp="&amp;H2;"WP-Statistik öffnen")</pre>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-SPALTEN-GENERATOR -->
       <div class="generator-grid">
         <!-- LINKE SPALTE: Eingabeformular -->
         <div class="form-column">
 
-          <!-- 1. Zeitraum & Typ -->
+          <!-- 1. Auswertungs-Typ & Zeitraum -->
           <div class="panel">
             <div class="panel-header">
-              <h2 class="panel-title">1. Zeitraum &amp; Typ</h2>
-              <span class="panel-subtitle">Passt Karte &amp; Tabelle live an</span>
+              <h2 class="panel-title">1. Auswertungs-Typ &amp; Zeitraum</h2>
+              <span class="panel-subtitle">TAZ, MAZ, JAZ oder Heizperiode (PAZ)</span>
             </div>
 
-            <div class="period-switcher" role="group" aria-label="Kennzahl-Typ">
+            <div class="period-switcher" role="group" aria-label="Auswertungs-Typ">
               <button type="button" id="btnTypeTAZ" data-type="TAZ">
                 <strong>TAZ</strong>
                 <span>Tag</span>
@@ -1102,6 +1660,10 @@
               <button type="button" id="btnTypeJAZ" data-type="JAZ">
                 <strong>JAZ</strong>
                 <span>Jahr</span>
+              </button>
+              <button type="button" id="btnTypePAZ" data-type="PAZ">
+                <strong>PAZ</strong>
+                <span>Periode</span>
               </button>
             </div>
 
@@ -1117,11 +1679,22 @@
 
             <div class="field hidden" id="wrapDateJAZ">
               <label for="inputDateJAZ">Jahr (JAZ)</label>
-              <input type="number" id="inputDateJAZ" min="2015" max="2040" step="1">
+              <input type="number" id="inputDateJAZ" min="2015" max="2045" step="1">
+            </div>
+
+            <div class="form-grid form-grid-2 hidden" id="wrapDatePAZ">
+              <div class="field">
+                <label for="inputDatePAZFrom">Von (Startdatum)</label>
+                <input type="date" id="inputDatePAZFrom">
+              </div>
+              <div class="field">
+                <label for="inputDatePAZTo">Bis (Enddatum)</label>
+                <input type="date" id="inputDatePAZTo">
+              </div>
             </div>
           </div>
 
-          <!-- 2. Stammdaten (keine persönlichen Vorbelegungen, nur neutrale Platzhalter) -->
+          <!-- 2. Stammdaten (strikt neutrale Platzhalter, lokal gespeichert) -->
           <div class="panel">
             <div class="panel-header">
               <h2 class="panel-title">2. Stammdaten</h2>
@@ -1131,18 +1704,18 @@
             <div class="form-grid">
               <div class="form-grid form-grid-2">
                 <div class="field">
-                  <label for="nickname">Foren-Nickname</label>
-                  <input type="text" id="nickname" placeholder="z. B. Sonnenheizer">
+                  <label for="nickname">Nickname</label>
+                  <input type="text" id="nickname" placeholder="z. B. MaxMuster">
                 </div>
                 <div class="field">
                   <label for="wohngegend">Wohngegend / Region</label>
-                  <input type="text" id="wohngegend" placeholder="z. B. Bayern / 87xxx oder Norddeutschland">
+                  <input type="text" id="wohngegend" placeholder="z. B. Region / 12xxx">
                 </div>
               </div>
 
               <div class="field">
                 <label for="forum">Forum (optional)</label>
-                <input type="text" id="forum" placeholder="z. B. Photovoltaikforum, HaustechnikDialog, Akkudoktor">
+                <input type="text" id="forum" placeholder="z. B. Photovoltaikforum / HTD">
               </div>
 
               <div class="form-grid form-grid-2">
@@ -1152,8 +1725,8 @@
                     <option value="LWWP">LWWP (Luft-Wasser)</option>
                     <option value="SWWP">SWWP (Sole-Wasser)</option>
                     <option value="WWWP">WWWP (Wasser-Wasser)</option>
-                    <option value="LLWP">LLWP (Luft-Luft / Klima)</option>
-                    <option value="Sonstige">Sonstige WP</option>
+                    <option value="LLWP">LLWP (Luft-Luft)</option>
+                    <option value="BWWP">BWWP (Brauchwasser)</option>
                   </select>
                 </div>
                 <div class="field">
@@ -1164,7 +1737,7 @@
 
               <div class="field">
                 <label for="wpModell">WP-Modell &amp; Leistung</label>
-                <input type="text" id="wpModell" placeholder="z. B. Hersteller Modell 7 kW">
+                <input type="text" id="wpModell" placeholder="z. B. LWWP 7 kW">
               </div>
 
               <div class="field">
@@ -1180,14 +1753,14 @@
                     <option value="Fußbodenheizung (FBH)">Fußbodenheizung (FBH)</option>
                     <option value="Mix (HK + FBH)">Mix (HK + FBH)</option>
                     <option value="Wand-/Deckenheizung">Wand-/Deckenheizung</option>
-                    <option value="Luft / Sonstige">Luft / Sonstige</option>
+                    <option value="Luft (Split)">Luft (Split)</option>
                   </select>
                 </div>
                 <div class="field">
                   <label for="messmethode">Messmethode</label>
                   <select id="messmethode">
                     <option value="extern">Externer WMZ + Stromzähler</option>
-                    <option value="mix">Mix (ext. Stromzähler + int. WMZ)</option>
+                    <option value="mix">Mix: ext. Stromzähler + int. Wärme</option>
                     <option value="intern">Interne WP-Sensoren</option>
                   </select>
                 </div>
@@ -1207,76 +1780,104 @@
               <button type="button" id="btnModeTotal">Nur Gesamtwerte</button>
             </div>
 
-            <div class="info-box">
-              ℹ️ <strong>Hinweis zur Wärme:</strong> Immer die erzeugte Gesamtwärme (wie beim externen WMZ) eintragen. Bei Vaillant bitte Umweltertrag + Strom addieren, sonst ist die AZ um 1,0 zu niedrig.
+            <div class="info-box info-box-warn">
+              ℹ️ <strong>Wärme = erzeugte Gesamtwärme (wie externer WMZ).</strong> Hinweis für Vaillant: Bitte Umweltertrag + Strom addieren, sonst ist die AZ um 1,0 zu niedrig.
+            </div>
+
+            <!-- Live-Rechenleiste -->
+            <div class="live-calc-strip" aria-live="polite">
+              <div class="live-calc-item">
+                <span>Strom Gesamt</span>
+                <strong id="liveStromGesamt">–</strong>
+              </div>
+              <div class="live-calc-item">
+                <span>Wärme Gesamt</span>
+                <strong id="liveWaermeGesamt">–</strong>
+              </div>
+              <div class="live-calc-item" id="liveAzHeizenWrap">
+                <span>AZ Heizen</span>
+                <strong id="liveAzHeizen">–</strong>
+              </div>
+              <div class="live-calc-item" id="liveAzWWWrap">
+                <span>AZ WW</span>
+                <strong id="liveAzWW">–</strong>
+              </div>
+              <div class="live-calc-item">
+                <span>AZ Gesamt</span>
+                <strong id="liveAzGesamt">–</strong>
+              </div>
             </div>
 
             <div class="form-grid">
-              <!-- Getrennt (Heizen + WW) -->
+              <!-- Modus Getrennt -->
               <div id="wrapSplitInputs" class="form-grid">
                 <div class="form-grid form-grid-2">
                   <div class="field">
                     <label for="stromHeizen">Strom Heizen (kWh)</label>
-                    <input type="number" id="stromHeizen" min="0" step="0.1" placeholder="z. B. 420">
+                    <input type="text" inputmode="decimal" id="stromHeizen" placeholder="z. B. 420">
                   </div>
                   <div class="field">
                     <label for="waermeHeizen">Wärme Heizen (kWh)</label>
-                    <input type="number" id="waermeHeizen" min="0" step="0.1" placeholder="z. B. 1750">
+                    <input type="text" inputmode="decimal" id="waermeHeizen" placeholder="z. B. 1750">
                   </div>
                 </div>
 
                 <div class="form-grid form-grid-2">
                   <div class="field">
-                    <label for="stromWW">Strom Warmwasser (kWh)</label>
-                    <input type="number" id="stromWW" min="0" step="0.1" placeholder="optional">
+                    <label for="stromWW">Strom WW (kWh)</label>
+                    <input type="text" inputmode="decimal" id="stromWW" placeholder="optional">
                   </div>
                   <div class="field">
-                    <label for="waermeWW">Wärme Warmwasser (kWh)</label>
-                    <input type="number" id="waermeWW" min="0" step="0.1" placeholder="optional">
+                    <label for="waermeWW">Wärme WW (kWh)</label>
+                    <input type="text" inputmode="decimal" id="waermeWW" placeholder="optional">
                   </div>
                 </div>
               </div>
 
-              <!-- Nur Gesamtwerte -->
+              <!-- Modus Nur Gesamtwerte -->
               <div id="wrapTotalInputs" class="form-grid form-grid-2 hidden">
                 <div class="field">
                   <label for="stromGesamtInput">Strom Gesamt (kWh)</label>
-                  <input type="number" id="stromGesamtInput" min="0" step="0.1" placeholder="z. B. 480">
+                  <input type="text" inputmode="decimal" id="stromGesamtInput" placeholder="z. B. 480">
                 </div>
                 <div class="field">
                   <label for="waermeGesamtInput">Wärme Gesamt (kWh)</label>
-                  <input type="number" id="waermeGesamtInput" min="0" step="0.1" placeholder="z. B. 1950">
+                  <input type="text" inputmode="decimal" id="waermeGesamtInput" placeholder="z. B. 1950">
                 </div>
               </div>
 
-              <!-- Wetterdaten -->
+              <!-- Außentemperaturen -->
               <div class="form-grid form-grid-3">
                 <div class="field">
                   <label for="aussenTemp">Ø Außentemp. (°C)</label>
-                  <input type="number" id="aussenTemp" step="0.1" placeholder="z. B. 4,2">
+                  <input type="text" inputmode="decimal" id="aussenTemp" placeholder="z. B. 4,2">
                 </div>
                 <div class="field">
                   <label for="minAt">Kältester Tag / Min. AT (°C)</label>
-                  <input type="number" id="minAt" step="0.1" placeholder="z. B. -4,5">
+                  <input type="text" inputmode="decimal" id="minAt" placeholder="z. B. -4,5">
                 </div>
                 <div class="field">
                   <label for="maxAt">Wärmster Tag / Max. AT (°C)</label>
-                  <input type="number" id="maxAt" step="0.1" placeholder="z. B. 12,8">
+                  <input type="text" inputmode="decimal" id="maxAt" placeholder="z. B. 12,8">
                 </div>
               </div>
 
-              <!-- Vorlauf / Rücklauf -->
-              <div class="form-grid form-grid-2">
+              <!-- Vorlauf / Rücklauf / Raumtemperatur -->
+              <div class="form-grid form-grid-3">
                 <div class="field">
-                  <label for="vlTemp">Ø Vorlauftemp. (°C)</label>
-                  <input type="number" id="vlTemp" step="0.1" placeholder="z. B. 34,5">
+                  <label for="vlTemp">Ø Vorlauf (°C)</label>
+                  <input type="text" inputmode="decimal" id="vlTemp" placeholder="z. B. 34,5">
                 </div>
                 <div class="field">
                   <label for="rlTemp">
-                    <span>Ø Rücklauftemp. (°C)</span>
+                    <span>Ø Rücklauf (°C)</span>
                     <span id="deltaTPill" class="delta-pill hidden">ΔT 4,7 K</span>
                   </label>
-                  <input type="number" id="rlTemp" step="0.1" placeholder="z. B. 29,8">
+                  <input type="text" inputmode="decimal" id="rlTemp" placeholder="z. B. 29,8">
+                </div>
+                <div class="field">
+                  <label for="raumTemp">Ø Raumtemp. / RT (°C)</label>
+                  <input type="text" inputmode="decimal" id="raumTemp" placeholder="optional, z. B. 21,5">
                 </div>
               </div>
 
@@ -1287,7 +1888,7 @@
                   <input type="number" id="takte" min="0" step="1" placeholder="optional">
                 </div>
                 <div class="field">
-                  <label for="abtauungen">Abtauungen</label>
+                  <label for="abtauungen">Abtauzyklen</label>
                   <input type="number" id="abtauungen" min="0" step="1" placeholder="optional">
                 </div>
               </div>
@@ -1306,47 +1907,40 @@
                     <input type="checkbox" value="Heizstab"> ⚡ Heizstab
                   </label>
                   <label class="chip-label">
-                    <input type="checkbox" value="Gas / Öl (Hybrid)"> ⛽ Gas / Öl (Hybrid)
+                    <input type="checkbox" value="Gas / Öl Hybrid"> ⛽ Gas / Öl Hybrid
                   </label>
                   <label class="chip-label">
-                    <input type="checkbox" value="Sonstige"> ➕ Sonstige
+                    <input type="checkbox" value="Solarthermie"> ☀️ Solarthermie
                   </label>
                 </div>
               </div>
 
               <div class="field">
                 <label for="zuheizungHinweis">Hinweis zur Zuheizung (optional)</label>
-                <input type="text" id="zuheizungHinweis" maxlength="90" placeholder="z. B. Kachelofen abends bei &lt; 0 °C">
+                <input type="text" id="zuheizungHinweis" maxlength="90" placeholder="z. B. Abends bei &lt; 0 °C">
               </div>
 
               <!-- Freitext / Kommentar -->
               <div class="field">
                 <label for="kommentar">Freitext / Kommentar (optional)</label>
-                <textarea id="kommentar" maxlength="240" placeholder="Besonderheiten, z. B. Urlaub, Heizstab-Einsatz, besondere Wetterlage…"></textarea>
+                <textarea id="kommentar" maxlength="240" placeholder="Besonderheiten (z. B. Urlaub, Heizstab-Einsatz, Wetterlage...)"></textarea>
+              </div>
+
+              <!-- Schutz-PIN -->
+              <div class="field">
+                <label for="deletePin">Schutz-PIN (optional, frei wählbar)</label>
+                <div class="password-wrap">
+                  <input type="password" id="deletePin" autocomplete="new-password" maxlength="32" placeholder="z. B. 4-stellig zum späteren Bearbeiten/Löschen">
+                  <button type="button" id="btnTogglePinEye" class="eye-btn" aria-label="PIN ein- oder ausblenden">👁️</button>
+                </div>
+                <div id="pinHintBox" class="field-hint">
+                  Wird lokal im Browser per SHA-256 verschlüsselt – niemand sieht deine PIN im Klartext.
+                </div>
               </div>
             </div>
 
             <div class="btn-row">
               <button type="button" id="btnClearValues" class="btn btn-secondary btn-full">Messwerte leeren</button>
-            </div>
-          </div>
-
-          <!-- 4. Schutz-PIN -->
-          <div class="panel">
-            <div class="panel-header">
-              <h2 class="panel-title">4. Schutz-PIN (Bearbeiten &amp; Löschen)</h2>
-              <span class="panel-subtitle">SHA-256 gehasht</span>
-            </div>
-
-            <div class="field">
-              <label for="deletePin">Schutz-PIN</label>
-              <div class="password-wrap">
-                <input type="password" id="deletePin" autocomplete="new-password" maxlength="32" placeholder="Frei wählbare PIN, z. B. 4–8 Zeichen">
-                <button type="button" id="btnTogglePinEye" class="eye-btn" aria-label="PIN ein- oder ausblenden">👁️</button>
-              </div>
-              <div id="pinHintBox" class="field-hint">
-                Deine PIN wird lokal im Browser per SHA-256 verschlüsselt (gehasht), bevor sie gespeichert wird. Niemand sieht sie im Klartext.
-              </div>
             </div>
           </div>
         </div>
@@ -1356,10 +1950,7 @@
           <div class="panel">
             <div class="panel-header">
               <h2 class="panel-title">Live-Vorschau der Statistik-Karte</h2>
-              <div class="segmented" role="group" aria-label="Karten-Theme">
-                <button type="button" id="themeLightBtn">☀️ Hell</button>
-                <button type="button" id="themeDarkBtn" class="active">🌙 Dunkel</button>
-              </div>
+              <span class="panel-subtitle">HiDPI-PNG · identisch zum Download</span>
             </div>
 
             <div class="canvas-stage">
@@ -1376,14 +1967,14 @@
             <!-- Aktionsbuttons Bearbeitungsmodus -->
             <div id="editActionRow" class="btn-row hidden">
               <button type="button" id="btnSaveEditArchive" class="btn btn-emerald btn-full">
-                💾 Änderungen im Archiv speichern
+                💾 Änderungen speichern
               </button>
               <button type="button" id="btnCancelEditAction" class="btn btn-secondary">
-                ✖️ Bearbeitung abbrechen
+                ✖️ Abbrechen
               </button>
             </div>
 
-            <!-- PNG & Forum-Tabelle (in beiden Modi nutzbar) -->
+            <!-- PNG & Forum-Tabelle -->
             <div class="btn-row">
               <button type="button" id="btnDownloadPng" class="btn btn-primary btn-full">
                 💾 Als PNG speichern
@@ -1397,7 +1988,7 @@
           <div class="panel">
             <div class="panel-header">
               <h2 class="panel-title">Vorschau: Forum-Tabelle (WoltLab [code])</h2>
-              <span class="panel-subtitle">Direkt einfügbar</span>
+              <span class="panel-subtitle">Direkt im Forum einfügbar</span>
             </div>
             <textarea id="forumTextOutput" class="forum-preview-box" readonly aria-label="WoltLab Forum-Tabelle"></textarea>
           </div>
@@ -1410,8 +2001,8 @@
          ====================================================================== -->
     <section id="viewArchive" class="hidden" aria-label="Community-Archiv">
 
-      <!-- Statistik-Übersicht oben -->
-      <div class="kpi-summary-grid" style="margin-top:0;">
+      <!-- Statistik-Übersicht -->
+      <div class="kpi-summary-grid">
         <div class="kpi-card">
           <div class="kpi-card-label">Gefilterte Einträge</div>
           <div class="kpi-card-value" id="sumCount">0</div>
@@ -1434,37 +2025,32 @@
         </div>
       </div>
 
-      <!-- Filterleiste -->
+      <!-- Filter- & Suchleiste -->
       <div class="panel">
         <div class="panel-header">
           <h2 class="panel-title">🔍 Filter &amp; Suche</h2>
-          <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
             <span id="archiveLoadingIndicator" class="loading-bar hidden">
               <span class="spinner"></span> Lade Archiv...
             </span>
             <button type="button" id="btnResetFilters" class="btn btn-sm btn-secondary">Filter zurücksetzen</button>
-            <button type="button" id="btnRefreshArchive" class="btn btn-sm btn-primary">↻ Aktualisieren</button>
+            <button type="button" id="btnRefreshArchive" class="btn btn-sm btn-primary">↻ Neu laden</button>
           </div>
         </div>
 
         <div class="filter-grid">
           <div class="field">
-            <label for="fltSearch">Freitext-Suche</label>
-            <input type="text" id="fltSearch" placeholder="Nick, Modell, Region, Forum, Kommentar...">
+            <label for="fltSearch">Freitextsuche</label>
+            <input type="text" id="fltSearch" placeholder="Nick, Region, Modell, Forum, Kommentar...">
           </div>
           <div class="field">
-            <label for="fltTyp">Zeitraum-Typ</label>
+            <label for="fltTyp">Typ</label>
             <select id="fltTyp">
-              <option value="ALL">Alle (TAZ / MAZ / JAZ)</option>
+              <option value="ALL">Alle (TAZ / MAZ / JAZ / PAZ)</option>
               <option value="MAZ">MAZ (Monat)</option>
               <option value="JAZ">JAZ (Jahr)</option>
+              <option value="PAZ">PAZ (Periode)</option>
               <option value="TAZ">TAZ (Tag)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fltZeitraum">Zeitraum</label>
-            <select id="fltZeitraum">
-              <option value="ALL">Alle Zeiträume</option>
             </select>
           </div>
           <div class="field">
@@ -1475,18 +2061,18 @@
               <option value="SWWP">SWWP</option>
               <option value="WWWP">WWWP</option>
               <option value="LLWP">LLWP</option>
-              <option value="Sonstige">Sonstige</option>
+              <option value="BWWP">BWWP</option>
             </select>
           </div>
           <div class="field">
-            <label for="fltVerteilung">Verteilung</label>
+            <label for="fltVerteilung">Wärmeverteilung</label>
             <select id="fltVerteilung">
               <option value="ALL">Alle</option>
               <option value="HK">Heizkörper (HK)</option>
               <option value="FBH">Fußbodenheizung (FBH)</option>
               <option value="Mix">Mix (HK + FBH)</option>
               <option value="Wand">Wand-/Deckenheizung</option>
-              <option value="Luft">Luft / Sonstige</option>
+              <option value="Luft">Luft (Split)</option>
             </select>
           </div>
           <div class="field">
@@ -1495,7 +2081,7 @@
               <option value="ALL">Alle</option>
               <option value="extern">Externer WMZ</option>
               <option value="mix">Mix</option>
-              <option value="intern">WP intern</option>
+              <option value="intern">Intern</option>
             </select>
           </div>
           <div class="field">
@@ -1510,12 +2096,13 @@
       <!-- Interaktives Streudiagramm -->
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">📈 Vergleich: Arbeitszahl (AZ) vs. Ø Außentemperatur (°C)</h2>
+          <h2 class="panel-title">📈 Streudiagramm: Arbeitszahl (AZ) vs. Ø Außentemperatur (°C)</h2>
           <div class="chart-legend">
-            <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> FBH</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#f97316;"></span> HK</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#0284c7;"></span> Mix</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#8b5cf6;"></span> Sonstige</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#2563eb;"></span> ≥ 4,50</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#16a34a;"></span> 4,00–4,49</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#ca8a04;"></span> 3,50–3,99</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span> 3,00–3,49</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#dc2626;"></span> &lt; 3,00</span>
           </div>
         </div>
         <div class="chart-wrapper">
@@ -1524,11 +2111,24 @@
         </div>
       </div>
 
-      <!-- Sortierbare Archiv-Tabelle -->
+      <!-- Sortierbare Archiv-Tabelle + AZ-Farblegende -->
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">📋 Alle Einträge (Klick auf Zeile oder Punkt für Details)</h2>
+          <h2 class="panel-title">📋 Community-Archiv (Klick auf Zeile für Details)</h2>
           <span class="panel-subtitle" id="archiveStatusText">Bereit</span>
+        </div>
+
+        <!-- Kompakte 5-stufige AZ-Farblegende -->
+        <div class="az-legend-bar" aria-label="AZ-Farblegende">
+          <div class="az-legend-pills">
+            <span class="az-legend-title">AZ-Farbskala:</span>
+            <span class="az-legend-pill" style="background:#dbeafe; color:#1d4ed8; border-color:#93c5fd;">≥ 4,50 Hervorragend</span>
+            <span class="az-legend-pill" style="background:#dcfce7; color:#15803d; border-color:#86efac;">4,00–4,49 Sehr gut</span>
+            <span class="az-legend-pill" style="background:#fef9c3; color:#a16207; border-color:#fde047;">3,50–3,99 Gut</span>
+            <span class="az-legend-pill" style="background:#ffedd5; color:#c2410c; border-color:#fdba74;">3,00–3,49 Befriedigend</span>
+            <span class="az-legend-pill" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">&lt; 3,00 Optimierungsbedarf</span>
+          </div>
+          <p class="az-legend-note">Grobe optische Orientierung – stark abhängig von Außentemperatur, WP-Typ &amp; Vorlauftemperatur.</p>
         </div>
 
         <div class="table-responsive">
@@ -1536,12 +2136,12 @@
             <thead>
               <tr>
                 <th data-sort="zeitraum">Zeitraum &amp; Typ ↕</th>
-                <th data-sort="nickname">Nickname / Region / Forum ↕</th>
+                <th data-sort="nickname">Nickname, Region &amp; Forum ↕</th>
                 <th data-sort="wpTyp">WP-Typ &amp; Modell ↕</th>
                 <th data-sort="verteilung">Verteilung ↕</th>
-                <th data-sort="aussenTemp">Ø AT ↕</th>
+                <th data-sort="aussenTemp">Ø AT (Min/Max · RT) ↕</th>
                 <th data-sort="vlTemp">Ø VL / RL (ΔT) ↕</th>
-                <th data-sort="stromGesamt">Strom / Wärme ↕</th>
+                <th data-sort="stromGesamt">Strom / Wärme / kWh/m² ↕</th>
                 <th data-sort="azGesamt">AZ ↕</th>
                 <th data-sort="messmethode">Messung ↕</th>
                 <th data-sort="zuheizung">Zuheizung ↕</th>
@@ -1563,18 +2163,18 @@
     <div class="modal-box">
       <div class="modal-header">
         <div>
-          <h3 id="modalTitle" style="margin:0; font-size:1.1rem;">Eintrag-Details</h3>
-          <p id="modalSubtitle" style="margin:0.2rem 0 0; font-size:0.82rem; color:var(--text-muted);"></p>
+          <h3 id="modalTitle" style="margin:0; font-size:1.08rem;">Eintrag-Details</h3>
+          <p id="modalSubtitle" style="margin:0.2rem 0 0; font-size:0.81rem; color:var(--text-muted);"></p>
         </div>
         <button type="button" id="modalCloseBtn" class="modal-close" aria-label="Schließen">&times;</button>
       </div>
       <div id="modalBody" class="detail-grid"></div>
-      <div class="btn-row" style="margin-top:1.15rem;">
+      <div class="btn-row" style="margin-top:1.1rem;">
         <button type="button" id="btnEditFromDetail" class="btn btn-primary btn-full">
-          ✏️ Eintrag bearbeiten
+          ✏️ Bearbeiten
         </button>
         <button type="button" id="btnDeleteFromDetail" class="btn btn-danger-ghost">
-          🗑️ Eintrag löschen
+          🗑️ Löschen
         </button>
         <button type="button" id="modalCloseBtn2" class="btn btn-secondary">Schließen</button>
       </div>
@@ -1588,14 +2188,14 @@
     <div class="modal-box modal-box-sm">
       <div class="modal-header">
         <div>
-          <h3 id="delModalTitle" style="margin:0; font-size:1.05rem;">🗑️ Eintrag löschen</h3>
-          <p id="delModalSubtitle" style="margin:0.2rem 0 0; font-size:0.82rem; color:var(--text-muted);"></p>
+          <h3 id="delModalTitle" style="margin:0; font-size:1.04rem;">🗑️ Eintrag löschen</h3>
+          <p id="delModalSubtitle" style="margin:0.2rem 0 0; font-size:0.81rem; color:var(--text-muted);"></p>
         </div>
         <button type="button" id="delModalCloseBtn" class="modal-close" aria-label="Schließen">&times;</button>
       </div>
 
-      <div id="delOwnEntryBox" class="info-box info-box-success hidden" style="margin-bottom:0.85rem;">
-        <strong>✅ Eigene PIN aus diesem Browser erkannt:</strong> Du kannst diesen Eintrag direkt mit einem Klick löschen – oder unten optional eine andere PIN (z. B. Admin-PIN) eingeben.
+      <div id="delOwnEntryBox" class="info-box info-box-success hidden" style="margin-bottom:0.8rem;">
+        <strong>✅ Gespeicherte Browser-PIN erkannt:</strong> Du kannst direkt auf Löschen klicken oder unten optional eine andere / Admin-PIN eingeben.
       </div>
 
       <div class="field">
@@ -1604,10 +2204,10 @@
           <input type="password" id="delPinInput" autocomplete="off" placeholder="Beim Erstellen gewählte PIN">
           <button type="button" id="btnToggleDelPinEye" class="eye-btn" aria-label="PIN anzeigen">👁️</button>
         </div>
-        <span class="field-hint">Die PIN wird lokal per SHA-256 gehasht und im Archiv geprüft.</span>
+        <span class="field-hint">Die PIN wird lokal per SHA-256 gehasht und serverseitig geprüft.</span>
       </div>
 
-      <div class="btn-row" style="margin-top:1.1rem;">
+      <div class="btn-row" style="margin-top:1.05rem;">
         <button type="button" id="btnConfirmDelete" class="btn btn-danger btn-full">🗑️ Endgültig löschen</button>
         <button type="button" id="delModalCancelBtn" class="btn btn-secondary">Abbrechen</button>
       </div>
@@ -1622,25 +2222,53 @@
       "use strict";
 
       /* ========================================================================
-         1. WICHTIGE API-KONFIGURATION & KONSTANTEN
+         1. KONFIGURATION, KONSTANTEN & 5-STUFEN-AZ-FARBSKALA
          ======================================================================== */
       const API_URL = "https://script.google.com/macros/s/AKfycbxtO2_vKIAWossNfT6zdp_YQBHUEYar7o39sYO7LpUaxTKEpoU11QDQrb4IhcvmziY/exec";
-      const STORAGE_KEY_STAMM = "wp_stats_stammdaten_v3";
-      const STORAGE_KEY_MY_ENTRIES = "wp_stats_my_entries_v1";
+      const PUBLIC_TOOL_URL = "https://allgaeuer-bua.github.io/wp-statistik/";
+      const STORAGE_KEY_STAMM = "wp_stats_stammdaten_v12";
+      const STORAGE_KEY_PINS = "wp_my_pins";
 
       const MONTH_NAMES = [
         "Januar", "Februar", "März", "April", "Mai", "Juni",
         "Juli", "August", "September", "Oktober", "November", "Dezember"
       ];
 
+      /**
+       * Einheitliche 5-stufige AZ-Farbskala für Karte, Tabelle, Legende, Modal & Diagramm.
+       */
+      function getAzStyle(az) {
+        if (az === null || az === undefined || !Number.isFinite(az)) {
+          return {
+            text: "#475569",
+            bg: "#f1f5f9",
+            border: "#cbd5e1",
+            accent: "#64748b",
+            label: "Keine Daten",
+            ratio: 0
+          };
+        }
+        const ratio = Math.max(0.12, Math.min(1, (az - 2.2) / (5.2 - 2.2)));
+        if (az >= 4.50) {
+          return { text: "#1d4ed8", bg: "#dbeafe", border: "#93c5fd", accent: "#2563eb", label: "Hervorragend", ratio };
+        }
+        if (az >= 4.00) {
+          return { text: "#15803d", bg: "#dcfce7", border: "#86efac", accent: "#16a34a", label: "Sehr gut", ratio };
+        }
+        if (az >= 3.50) {
+          return { text: "#a16207", bg: "#fef9c3", border: "#fde047", accent: "#ca8a04", label: "Gut", ratio };
+        }
+        if (az >= 3.00) {
+          return { text: "#c2410c", bg: "#ffedd5", border: "#fdba74", accent: "#ea580c", label: "Befriedigend", ratio };
+        }
+        return { text: "#b91c1c", bg: "#fee2e2", border: "#fca5a5", accent: "#dc2626", label: "Optimierungsbedarf", ratio };
+      }
+
       const MESSMETHODEN = {
         extern: {
           key: "extern",
           label: "Externer WMZ + Stromzähler",
           short: "Externer WMZ",
-          darkBg: "rgba(16, 185, 129, 0.18)",
-          darkBorder: "rgba(16, 185, 129, 0.5)",
-          darkText: "#34d399",
           lightBg: "#dcfce7",
           lightBorder: "#86efac",
           lightText: "#166534",
@@ -1648,11 +2276,8 @@
         },
         mix: {
           key: "mix",
-          label: "Mix (ext. Stromzähler + int. WMZ)",
-          short: "Mix (ext. Strom)",
-          darkBg: "rgba(245, 158, 11, 0.18)",
-          darkBorder: "rgba(245, 158, 11, 0.5)",
-          darkText: "#fbbf24",
+          label: "Mix: ext. Stromzähler + int. Wärme",
+          short: "Mix",
           lightBg: "#fef3c7",
           lightBorder: "#fcd34d",
           lightText: "#92400e",
@@ -1661,10 +2286,7 @@
         intern: {
           key: "intern",
           label: "Interne WP-Sensoren",
-          short: "WP intern",
-          darkBg: "rgba(249, 115, 22, 0.2)",
-          darkBorder: "rgba(249, 115, 22, 0.55)",
-          darkText: "#fb923c",
+          short: "Intern",
           lightBg: "#ffedd5",
           lightBorder: "#fdba74",
           lightText: "#9a3412",
@@ -1672,12 +2294,86 @@
         }
       };
 
+      // Case-insensitive Mapping für URL-Parameter & Smart-Home-Text-Import
+      const PARAM_ALIAS_MAP = {
+        typ: "typ",
+        type: "typ",
+        zeitraum: "zeitraum",
+        period: "zeitraum",
+        monat: "zeitraum",
+        datum: "zeitraum",
+        jahr: "zeitraum",
+        zeitraumvon: "zeitraumVon",
+        von: "zeitraumVon",
+        from: "zeitraumVon",
+        start: "zeitraumVon",
+        zeitraumbis: "zeitraumBis",
+        bis: "zeitraumBis",
+        to: "zeitraumBis",
+        end: "zeitraumBis",
+        stromheizen: "stromHeizen",
+        waermeheizen: "waermeHeizen",
+        wärmeheizen: "waermeHeizen",
+        stromww: "stromWW",
+        waermeww: "waermeWW",
+        wärmeww: "waermeWW",
+        stromgesamt: "stromGesamt",
+        waermegesamt: "waermeGesamt",
+        wärmegesamt: "waermeGesamt",
+        aussentemp: "aussenTemp",
+        außentemp: "aussenTemp",
+        at: "aussenTemp",
+        minat: "minAt",
+        maxat: "maxAt",
+        vltemp: "vlTemp",
+        vl: "vlTemp",
+        rltemp: "rlTemp",
+        rl: "rlTemp",
+        raumtemp: "raumTemp",
+        rt: "raumTemp",
+        takte: "takte",
+        starts: "takte",
+        kompressorstarts: "takte",
+        abtauungen: "abtauungen",
+        abtauzyklen: "abtauungen",
+        kommentar: "kommentar",
+        notiz: "kommentar",
+        freitext: "kommentar",
+        zuheizung: "zuheizung",
+        zuheizunghinweis: "zuheizungHinweis",
+        nickname: "nickname",
+        nick: "nickname",
+        wohngegend: "wohngegend",
+        region: "wohngegend",
+        forum: "forum",
+        wptyp: "wpTyp",
+        wpmodell: "wpModell",
+        modell: "wpModell",
+        flaeche: "flaeche",
+        fläche: "flaeche",
+        wohnflaeche: "flaeche",
+        gebaeude: "gebaeude",
+        gebäude: "gebaeude",
+        verteilung: "verteilung",
+        messmethode: "messmethode",
+        messung: "messmethode"
+      };
+
+      const NUMERIC_SMART_FIELDS = new Set([
+        "stromHeizen", "waermeHeizen", "stromWW", "waermeWW",
+        "stromGesamt", "waermeGesamt", "aussenTemp", "minAt", "maxAt",
+        "vlTemp", "rlTemp", "raumTemp", "takte", "abtauungen", "flaeche"
+      ]);
+
+      const INVALID_SMART_TOKENS = new Set([
+        "unavailable", "unknown", "none", "null", "undefined", "nan", "n/a", "na", "error", "err"
+      ]);
+
       const state = {
-        activeTab: "generator", // "generator" | "archive"
-        periodType: "MAZ",      // "TAZ" | "MAZ" | "JAZ"
-        inputMode: "split",     // "split" | "total"
-        theme: "dark",          // "dark" | "light"
-        editingId: null,        // null im Normalmodus, ID-String im Bearbeitungsmodus
+        activeTab: "generator",
+        periodType: "MAZ",
+        inputMode: "split",
+        editingId: null,
         editingMeta: null,
         archiveData: [],
         filteredArchive: [],
@@ -1696,6 +2392,21 @@
         viewGenerator: document.getElementById("viewGenerator"),
         viewArchive: document.getElementById("viewArchive"),
         saveBadge: document.getElementById("saveBadge"),
+        // Smart-Home-Banner & Accordion
+        smartImportBanner: document.getElementById("smartImportBanner"),
+        smartImportMainText: document.getElementById("smartImportMainText"),
+        smartImportWarnText: document.getElementById("smartImportWarnText"),
+        btnCloseSmartBanner: document.getElementById("btnCloseSmartBanner"),
+        shAccordion: document.getElementById("shAccordion"),
+        shAccordionBtn: document.getElementById("shAccordionBtn"),
+        shAccordionBody: document.getElementById("shAccordionBody"),
+        shImportTextarea: document.getElementById("shImportTextarea"),
+        btnApplyShText: document.getElementById("btnApplyShText"),
+        btnInsertShExample: document.getElementById("btnInsertShExample"),
+        btnCopyMagicLink: document.getElementById("btnCopyMagicLink"),
+        shPanelParams: document.getElementById("shPanelParams"),
+        shPanelHa: document.getElementById("shPanelHa"),
+        shPanelIobroker: document.getElementById("shPanelIobroker"),
         // Bearbeitungsmodus
         editModeBanner: document.getElementById("editModeBanner"),
         editModeBannerText: document.getElementById("editModeBannerText"),
@@ -1708,12 +2419,16 @@
         btnTypeTAZ: document.getElementById("btnTypeTAZ"),
         btnTypeMAZ: document.getElementById("btnTypeMAZ"),
         btnTypeJAZ: document.getElementById("btnTypeJAZ"),
+        btnTypePAZ: document.getElementById("btnTypePAZ"),
         wrapDateTAZ: document.getElementById("wrapDateTAZ"),
         wrapDateMAZ: document.getElementById("wrapDateMAZ"),
         wrapDateJAZ: document.getElementById("wrapDateJAZ"),
+        wrapDatePAZ: document.getElementById("wrapDatePAZ"),
         inputDateTAZ: document.getElementById("inputDateTAZ"),
         inputDateMAZ: document.getElementById("inputDateMAZ"),
         inputDateJAZ: document.getElementById("inputDateJAZ"),
+        inputDatePAZFrom: document.getElementById("inputDatePAZFrom"),
+        inputDatePAZTo: document.getElementById("inputDatePAZTo"),
         lblMesswerteTyp: document.getElementById("lblMesswerteTyp"),
         // Stammdaten
         nickname: document.getElementById("nickname"),
@@ -1726,11 +2441,18 @@
         verteilung: document.getElementById("verteilung"),
         messmethode: document.getElementById("messmethode"),
         btnResetStamm: document.getElementById("btnResetStamm"),
-        // Messwerte
+        // Messwerte & Live-Leiste
         btnModeSplit: document.getElementById("btnModeSplit"),
         btnModeTotal: document.getElementById("btnModeTotal"),
         wrapSplitInputs: document.getElementById("wrapSplitInputs"),
         wrapTotalInputs: document.getElementById("wrapTotalInputs"),
+        liveStromGesamt: document.getElementById("liveStromGesamt"),
+        liveWaermeGesamt: document.getElementById("liveWaermeGesamt"),
+        liveAzHeizenWrap: document.getElementById("liveAzHeizenWrap"),
+        liveAzHeizen: document.getElementById("liveAzHeizen"),
+        liveAzWWWrap: document.getElementById("liveAzWWWrap"),
+        liveAzWW: document.getElementById("liveAzWW"),
+        liveAzGesamt: document.getElementById("liveAzGesamt"),
         stromHeizen: document.getElementById("stromHeizen"),
         waermeHeizen: document.getElementById("waermeHeizen"),
         stromWW: document.getElementById("stromWW"),
@@ -1740,6 +2462,7 @@
         aussenTemp: document.getElementById("aussenTemp"),
         minAt: document.getElementById("minAt"),
         maxAt: document.getElementById("maxAt"),
+        raumTemp: document.getElementById("raumTemp"),
         vlTemp: document.getElementById("vlTemp"),
         rlTemp: document.getElementById("rlTemp"),
         deltaTPill: document.getElementById("deltaTPill"),
@@ -1754,8 +2477,6 @@
         btnTogglePinEye: document.getElementById("btnTogglePinEye"),
         pinHintBox: document.getElementById("pinHintBox"),
         // Vorschau & Export
-        themeLightBtn: document.getElementById("themeLightBtn"),
-        themeDarkBtn: document.getElementById("themeDarkBtn"),
         cardCanvas: document.getElementById("cardCanvas"),
         btnSubmitArchive: document.getElementById("btnSubmitArchive"),
         btnDownloadPng: document.getElementById("btnDownloadPng"),
@@ -1767,11 +2488,10 @@
         btnRefreshArchive: document.getElementById("btnRefreshArchive"),
         fltSearch: document.getElementById("fltSearch"),
         fltTyp: document.getElementById("fltTyp"),
-        fltZeitraum: document.getElementById("fltZeitraum"),
         fltWpTyp: document.getElementById("fltWpTyp"),
-        fltVerteilung: document.getElementById("fltVerteilung"),
-        fltMessung: document.getElementById("fltMessung"),
         fltForum: document.getElementById("fltForum"),
+        fltMessung: document.getElementById("fltMessung"),
+        fltVerteilung: document.getElementById("fltVerteilung"),
         sumCount: document.getElementById("sumCount"),
         sumTotalSub: document.getElementById("sumTotalSub"),
         sumAvgAz: document.getElementById("sumAvgAz"),
@@ -1808,7 +2528,7 @@
       const VALUE_FIELDS = [
         "stromHeizen", "waermeHeizen", "stromWW", "waermeWW",
         "stromGesamtInput", "waermeGesamtInput",
-        "aussenTemp", "minAt", "maxAt", "vlTemp", "rlTemp",
+        "aussenTemp", "minAt", "maxAt", "raumTemp", "vlTemp", "rlTemp",
         "takte", "abtauungen", "zuheizungHinweis", "kommentar"
       ];
 
@@ -1816,7 +2536,7 @@
       let toastTimer = null;
 
       /* ========================================================================
-         2. Standardkonformes SHA-256 (Web Crypto + identischer Pure-JS Fallback)
+         2. Standardkonformes SHA-256 (Web Crypto + reiner JS-Fallback)
          ======================================================================== */
       function utf8ToBytes(str) {
         if (typeof TextEncoder !== "undefined") {
@@ -1825,11 +2545,9 @@
         const bytes = [];
         for (let i = 0; i < str.length; i++) {
           let c = str.charCodeAt(i);
-          if (c < 0x80) {
-            bytes.push(c);
-          } else if (c < 0x800) {
-            bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
-          } else if ((c & 0xfc00) === 0xd800 && i + 1 < str.length && (str.charCodeAt(i + 1) & 0xfc00) === 0xdc00) {
+          if (c < 0x80) bytes.push(c);
+          else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+          else if ((c & 0xfc00) === 0xd800 && i + 1 < str.length && (str.charCodeAt(i + 1) & 0xfc00) === 0xdc00) {
             c = 0x10000 + ((c & 0x3ff) << 10) + (str.charCodeAt(++i) & 0x3ff);
             bytes.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 0x3f), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
           } else {
@@ -1839,7 +2557,6 @@
         return bytes;
       }
 
-      // Exakte FIPS 180-4 SHA-256-Implementierung (identisch zu Google Apps Script)
       function sha256PureJS(str) {
         const K = [
           0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -1881,7 +2598,6 @@
           }
 
           let a = H0, b = H1, c = H2, d = H3, e = H4, f = H5, g = H6, h = H7;
-
           for (let i = 0; i < 64; i++) {
             const S1 = (rotr(6, e) ^ rotr(11, e) ^ rotr(25, e)) >>> 0;
             const ch = ((e & f) ^ ((~e) & g)) >>> 0;
@@ -1900,9 +2616,7 @@
           H4 = (H4 + e) >>> 0; H5 = (H5 + f) >>> 0; H6 = (H6 + g) >>> 0; H7 = (H7 + h) >>> 0;
         }
 
-        return [H0, H1, H2, H3, H4, H5, H6, H7]
-          .map(w => w.toString(16).padStart(8, "0"))
-          .join("");
+        return [H0, H1, H2, H3, H4, H5, H6, H7].map(w => w.toString(16).padStart(8, "0")).join("");
       }
 
       async function sha256Hex(str) {
@@ -1911,50 +2625,65 @@
           if (window.crypto && window.crypto.subtle) {
             const buf = new TextEncoder().encode(str);
             const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
-            return Array.from(new Uint8Array(hashBuf))
-              .map(b => b.toString(16).padStart(2, "0"))
-              .join("");
+            return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
           }
-        } catch (err) {
-          // Fallback greift automatisch (z. B. bei file://)
-        }
+        } catch (err) {}
         return sha256PureJS(str);
       }
 
       /* ========================================================================
-         3. Robuster Zahlen- & Datumsparser, Formatierung & localStorage
+         3. Hilfsfunktionen: Zahlen, Datum, Zwischenablage, Storage
          ======================================================================== */
+      function copyTextToClipboard(text, successMsg) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        temp.style.top = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        temp.setSelectionRange(0, text.length);
+
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(temp);
+
+        if (ok) showToast(successMsg || "In die Zwischenablage kopiert!", "success");
+        else showToast("Automatisches Kopieren blockiert – bitte manuell mit Strg+C kopieren.", "error");
+        return ok;
+      }
+
       function parseNum(val) {
         if (val === null || val === undefined) return null;
         if (typeof val === "number") return Number.isFinite(val) ? val : null;
 
         let s = String(val).trim();
         if (!s || s === "-" || s === "–") return null;
+        if (INVALID_SMART_TOKENS.has(s.toLowerCase())) return null;
 
-        // Leerzeichen & Einheiten entfernen (behält Ziffern, Vorzeichen, Punkt, Komma)
+        // Typische Einheiten entfernen (kWh, °C, C, m², m2, K, %)
+        s = s.replace(/(kWh|MWh|Wh|°C|°|m²|m2|K|%)/gi, "").trim();
         s = s.replace(/\s+/g, "").replace(/[^\d.,+-]/g, "");
-        if (!s) return null;
+        if (!s || s === "+" || s === "-" || s === "." || s === ",") return null;
 
         const hasComma = s.includes(",");
         const hasDot = s.includes(".");
 
         if (hasComma && hasDot) {
-          // Letztes Trennzeichen ist das Dezimalzeichen
           if (s.lastIndexOf(",") > s.lastIndexOf(".")) {
             s = s.replace(/\./g, "").replace(",", ".");
           } else {
             s = s.replace(/,/g, "");
           }
         } else if (hasComma) {
-          // Deutsches Dezimalkomma (z. B. "748,62" oder "3,8")
           const parts = s.split(",");
-          if (parts.length === 2) {
-            s = parts[0] + "." + parts[1];
-          } else {
-            s = s.replace(/,/g, "");
-          }
+          s = parts.length === 2 ? parts[0] + "." + parts[1] : s.replace(/,/g, "");
         } else if (hasDot) {
-          // Mehrere Punkte oder deutsches Tausenderformat wie "1.544" (ohne führende 0)
           if (/^[+-]?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) {
             s = s.replace(/\./g, "");
           }
@@ -1993,7 +2722,7 @@
         if (type === "success") el.toast.classList.add("toast-success");
         el.toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 3200);
+        toastTimer = setTimeout(() => el.toast.classList.remove("show"), 3300);
       }
 
       function showSaveBadge() {
@@ -2002,11 +2731,47 @@
         saveBadgeTimer = setTimeout(() => el.saveBadge.classList.remove("visible"), 2000);
       }
 
+      function isoDateToDe(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return "";
+        const [y, m, d] = iso.split("-");
+        return `${d}.${m}.${y}`;
+      }
+
+      function deDateToIso(de) {
+        const m = String(de || "").trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+        if (!m) return "";
+        return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+      }
+
+      function anyDateToIso(str) {
+        const s = String(str || "").trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        return deDateToIso(s);
+      }
+
+      function parsePazRange(str) {
+        const s = String(str || "").trim();
+        const mDe = s.match(/(\d{1,2}\.\d{1,2}\.\d{4})\s*(?:bis|[–-])\s*(\d{1,2}\.\d{1,2}\.\d{4})/i);
+        if (mDe) return { fromIso: deDateToIso(mDe[1]), toIso: deDateToIso(mDe[2]) };
+
+        const mIso = s.match(/(\d{4}-\d{2}-\d{2})\s*(?:bis|[–-])\s*(\d{4}-\d{2}-\d{2})/i);
+        if (mIso) return { fromIso: mIso[1], toIso: mIso[2] };
+
+        return { fromIso: "", toIso: "" };
+      }
+
       function normalizePeriodRaw(typ, raw) {
         const s = String(raw || "").trim();
         if (!s) return "";
 
-        // ISO-Zeitstempel aus Google Sheets (z. B. 2026-10-31T23:00:00.000Z)
+        if (typ === "PAZ") {
+          const parsed = parsePazRange(s);
+          if (parsed.fromIso && parsed.toIso) {
+            return `${isoDateToDe(parsed.fromIso)} – ${isoDateToDe(parsed.toIso)}`;
+          }
+          return s;
+        }
+
         if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
           const dt = new Date(s);
           if (!Number.isNaN(dt.getTime())) {
@@ -2019,7 +2784,6 @@
           }
         }
 
-        // Deutsches Datum DD.MM.YYYY
         const deMatch = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
         if (deMatch) {
           const d = deMatch[1].padStart(2, "0");
@@ -2036,6 +2800,7 @@
       function formatPeriodDisplay(typ, raw) {
         const clean = normalizePeriodRaw(typ, raw);
         if (!clean) return "–";
+        if (typ === "PAZ") return clean;
         if (typ === "TAZ" && /^\d{4}-\d{2}-\d{2}$/.test(clean)) {
           const [y, m, d] = clean.split("-");
           return `${d}.${m}.${y}`;
@@ -2057,15 +2822,23 @@
         el.inputDateTAZ.value = `${y}-${m}-${d}`;
         el.inputDateJAZ.value = String(y);
 
-        // Standard für MAZ: letzter abgeschlossener Monat (falls Monatsanfang), sonst aktueller Monat
         const prev = new Date(now.getFullYear(), now.getDate() <= 10 ? now.getMonth() - 1 : now.getMonth(), 1);
         el.inputDateMAZ.value = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, "0")}`;
+
+        el.inputDatePAZFrom.value = "";
+        el.inputDatePAZTo.value = "";
       }
 
       function getCurrentPeriodRaw() {
-        if (state.periodType === "TAZ") return el.inputDateTAZ.value || "2026-12-01";
-        if (state.periodType === "MAZ") return el.inputDateMAZ.value || "2026-11";
-        return el.inputDateJAZ.value.trim() || String(new Date().getFullYear());
+        if (state.periodType === "TAZ") return el.inputDateTAZ.value || "";
+        if (state.periodType === "MAZ") return el.inputDateMAZ.value || "";
+        if (state.periodType === "JAZ") return el.inputDateJAZ.value.trim() || String(new Date().getFullYear());
+        const f = isoDateToDe(el.inputDatePAZFrom.value);
+        const t = isoDateToDe(el.inputDatePAZTo.value);
+        if (f && t) return `${f} – ${t}`;
+        if (f) return `ab ${f}`;
+        if (t) return `bis ${t}`;
+        return "Periode (Von – Bis)";
       }
 
       function getSelectedZuheizungList() {
@@ -2075,51 +2848,71 @@
       function setSelectedZuheizung(strOrArr) {
         const rawList = Array.isArray(strOrArr)
           ? strOrArr
-          : String(strOrArr || "").split(",").map(s => s.trim()).filter(Boolean);
-        const inputs = Array.from(el.zuheizungChips.querySelectorAll("input"));
-        inputs.forEach(inp => {
-          const isChecked = rawList.some(v => v.toLowerCase() === inp.value.toLowerCase() || (v.includes("Gas") && inp.value.includes("Gas")));
+          : String(strOrArr || "").split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+        Array.from(el.zuheizungChips.querySelectorAll("input")).forEach(inp => {
+          const vTarget = inp.value.toLowerCase();
+          const isChecked = rawList.some(v => {
+            const vl = v.toLowerCase();
+            if (vl === "keine" || vl === "nein" || vl === "none") return false;
+            return vl === vTarget ||
+              (vl.includes("kachel") || vl.includes("holz")) && vTarget.includes("kachel") ||
+              (vl.includes("klima") || vl.includes("split")) && vTarget.includes("klima") ||
+              vl.includes("heizstab") && vTarget.includes("heizstab") ||
+              (vl.includes("gas") || vl.includes("öl") || vl.includes("hybrid")) && vTarget.includes("hybrid") ||
+              vl.includes("solar") && vTarget.includes("solar");
+          });
           inp.checked = isChecked;
           inp.closest(".chip-label").classList.toggle("active", isChecked);
         });
       }
 
-      // Eigene lokal gemerkte Einträge (id -> pinHash)
-      function getMyEntries() {
+      function setSelectRobust(selectEl, value, fallback) {
+        const opts = Array.from(selectEl.options).map(o => o.value);
+        if (opts.includes(value)) {
+          selectEl.value = value;
+          return true;
+        }
+        const vLower = String(value || "").trim().toLowerCase();
+        if (!vLower) return false;
+        const match = opts.find(o => o.toLowerCase() === vLower || o.toLowerCase().includes(vLower) || vLower.includes(o.toLowerCase()));
+        if (match) {
+          selectEl.value = match;
+          return true;
+        }
+        if (fallback) selectEl.value = fallback;
+        return false;
+      }
+
+      function getMyPins() {
         try {
-          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_MY_ENTRIES) || "{}");
-          // Abwärtskompatibilität mit älterem Storage-Key
-          const legacy = JSON.parse(localStorage.getItem("wp_my_entries") || "{}");
-          return Object.assign({}, legacy, parsed);
+          const pNew = JSON.parse(localStorage.getItem(STORAGE_KEY_PINS) || "{}");
+          const pOld1 = JSON.parse(localStorage.getItem("wp_stats_my_entries_v1") || "{}");
+          const pOld2 = JSON.parse(localStorage.getItem("wp_my_entries") || "{}");
+          return Object.assign({}, pOld2, pOld1, pNew);
         } catch (e) {
           return {};
         }
       }
 
-      function saveMyEntry(id, pinHash) {
+      function saveMyPin(id, pinHash) {
         if (!id || !pinHash) return;
         try {
-          const map = getMyEntries();
+          const map = getMyPins();
           map[String(id)] = pinHash;
-          localStorage.setItem(STORAGE_KEY_MY_ENTRIES, JSON.stringify(map));
+          localStorage.setItem(STORAGE_KEY_PINS, JSON.stringify(map));
         } catch (e) {}
       }
 
-      function removeMyEntry(id) {
+      function removeMyPin(id) {
         try {
-          const map = getMyEntries();
+          const map = getMyPins();
           delete map[String(id)];
-          localStorage.setItem(STORAGE_KEY_MY_ENTRIES, JSON.stringify(map));
-          const legacy = JSON.parse(localStorage.getItem("wp_my_entries") || "{}");
-          if (legacy[String(id)]) {
-            delete legacy[String(id)];
-            localStorage.setItem("wp_my_entries", JSON.stringify(legacy));
-          }
+          localStorage.setItem(STORAGE_KEY_PINS, JSON.stringify(map));
         } catch (e) {}
       }
 
       function saveStammdaten() {
-        if (state.editingId) return; // Im Bearbeitungsmodus fremde Daten nicht ins eigene Profil speichern
+        if (state.editingId) return;
         try {
           const obj = {};
           STAMM_FIELDS.forEach(k => { obj[k] = el[k].value; });
@@ -2130,11 +2923,17 @@
 
       function loadStammdaten() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY_STAMM);
+          const raw =
+            localStorage.getItem(STORAGE_KEY_STAMM) ||
+            localStorage.getItem("wp_stats_stammdaten_v11") ||
+            localStorage.getItem("wp_stats_stammdaten_v3");
           if (!raw) return false;
           const parsed = JSON.parse(raw);
           STAMM_FIELDS.forEach(k => {
-            if (parsed[k] !== undefined && parsed[k] !== null) el[k].value = parsed[k];
+            if (parsed[k] !== undefined && parsed[k] !== null && parsed[k] !== "") {
+              if (el[k].tagName === "SELECT") setSelectRobust(el[k], parsed[k]);
+              else el[k].value = parsed[k];
+            }
           });
           return true;
         } catch (e) {
@@ -2143,7 +2942,362 @@
       }
 
       /* ========================================================================
-         4. Datenerfassung & Live-Berechnung
+         4. NEU IN V1.2: SMART-HOME-PARSER, URL-PARAMETER & MAGISCHER LINK
+         ======================================================================== */
+      function normalizeSmartKey(rawKey) {
+        const clean = String(rawKey || "").trim().toLowerCase().replace(/[\s_-]+/g, "");
+        return PARAM_ALIAS_MAP[clean] || null;
+      }
+
+      /**
+       * Parst flexibel URL-Query, JSON oder Key:Value / Key=Value Text in ein Objekt.
+       */
+      function parseSmartHomeText(rawText) {
+        const text = String(rawText || "").trim();
+        if (!text) return {};
+        const result = {};
+
+        // 1. Kompletter Magischer Link oder Query-String
+        if (
+          /^https?:\/\//i.test(text) ||
+          /^[?#]/.test(text) ||
+          (!text.includes("\n") && text.includes("=") && text.includes("&"))
+        ) {
+          let queryPart = text;
+          const qIdx = text.indexOf("?");
+          if (qIdx >= 0) {
+            queryPart = text.slice(qIdx + 1);
+          } else if (text.startsWith("#")) {
+            queryPart = text.slice(1);
+          }
+          const params = new URLSearchParams(queryPart);
+          params.forEach((v, k) => {
+            result[k] = v;
+          });
+          return result;
+        }
+
+        // 2. JSON-Objekt
+        if (text.startsWith("{") && text.endsWith("}")) {
+          try {
+            const parsed = JSON.parse(text);
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+              return parsed;
+            }
+          } catch (e) {
+            // Fällt auf Zeilen-Parser zurück
+          }
+        }
+
+        // 3. Zeilenweise key: value oder key = value
+        const lines = text.split(/\r?\n/);
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line || line.startsWith("#") || line.startsWith("//") || line.startsWith("```")) continue;
+
+          const sepMatch = line.match(/^([^:=]+)\s*[:=]\s*(.*)$/);
+          if (!sepMatch) continue;
+
+          const key = sepMatch[1].trim().replace(/^["']|["']$/g, "");
+          let val = sepMatch[2].trim();
+          // Nachgestellte Inline-Kommentare mit # entfernen (wenn Leerzeichen davor)
+          val = val.replace(/\s+#.*$/, "").trim();
+          // Anführungszeichen außen entfernen
+          val = val.replace(/^["']|["']$/g, "").trim();
+          if (key) result[key] = val;
+        }
+        return result;
+      }
+
+      /**
+       * Übernimmt geparste Smart-Home-Key/Value-Daten ins Formular,
+       * ignoriert & zählt ungültige Sensorwerte (unavailable, unknown, NaN...).
+       */
+      function applySmartHomeData(rawMap, sourceLabel) {
+        const appliedKeys = [];
+        const skippedInvalid = [];
+        const normalized = {};
+
+        Object.entries(rawMap || {}).forEach(([rawK, rawV]) => {
+          const canonical = normalizeSmartKey(rawK);
+          if (!canonical) return;
+
+          const valStr = rawV === null || rawV === undefined ? "" : String(rawV).trim();
+          if (!valStr) return; // Leerer Wert wird still ignoriert
+
+          if (INVALID_SMART_TOKENS.has(valStr.toLowerCase())) {
+            skippedInvalid.push(`${canonical} (${valStr})`);
+            return;
+          }
+
+          if (NUMERIC_SMART_FIELDS.has(canonical)) {
+            const n = parseNum(valStr);
+            if (n === null) {
+              skippedInvalid.push(`${canonical} (${valStr})`);
+              return;
+            }
+            normalized[canonical] = n;
+          } else {
+            normalized[canonical] = valStr;
+          }
+        });
+
+        // Falls Typ nicht explizit gesetzt, intelligent aus Zeitraum ableiten
+        let targetTyp = normalized.typ ? normalized.typ.toUpperCase() : null;
+        if (targetTyp && !["TAZ", "MAZ", "JAZ", "PAZ"].includes(targetTyp)) {
+          skippedInvalid.push(`typ (${normalized.typ})`);
+          targetTyp = null;
+        }
+
+        if (!targetTyp) {
+          if (normalized.zeitraumVon || normalized.zeitraumBis) {
+            targetTyp = "PAZ";
+          } else if (normalized.zeitraum) {
+            const z = normalized.zeitraum.trim();
+            if (parsePazRange(z).fromIso) targetTyp = "PAZ";
+            else if (/^\d{4}-\d{2}-\d{2}$/.test(z) || /^\d{1,2}\.\d{1,2}\.\d{4}$/.test(z)) targetTyp = "TAZ";
+            else if (/^\d{4}-\d{2}$/.test(z)) targetTyp = "MAZ";
+            else if (/^\d{4}$/.test(z)) targetTyp = "JAZ";
+          }
+        }
+
+        if (targetTyp) {
+          setPeriodType(targetTyp);
+          if (normalized.typ) appliedKeys.push("typ");
+        }
+
+        // Zeitraum setzen
+        if (normalized.zeitraum) {
+          const z = normalized.zeitraum.trim();
+          if (state.periodType === "PAZ") {
+            const pr = parsePazRange(z);
+            if (pr.fromIso) el.inputDatePAZFrom.value = pr.fromIso;
+            if (pr.toIso) el.inputDatePAZTo.value = pr.toIso;
+            if (pr.fromIso || pr.toIso) appliedKeys.push("zeitraum");
+          } else if (state.periodType === "TAZ") {
+            const iso = anyDateToIso(z);
+            if (iso) {
+              el.inputDateTAZ.value = iso;
+              appliedKeys.push("zeitraum");
+            }
+          } else if (state.periodType === "MAZ") {
+            const norm = normalizePeriodRaw("MAZ", z);
+            if (/^\d{4}-\d{2}$/.test(norm)) {
+              el.inputDateMAZ.value = norm;
+              appliedKeys.push("zeitraum");
+            }
+          } else if (state.periodType === "JAZ") {
+            const yr = z.match(/\d{4}/);
+            if (yr) {
+              el.inputDateJAZ.value = yr[0];
+              appliedKeys.push("zeitraum");
+            }
+          }
+        }
+
+        if (normalized.zeitraumVon) {
+          const iso = anyDateToIso(normalized.zeitraumVon);
+          if (iso) {
+            el.inputDatePAZFrom.value = iso;
+            appliedKeys.push("zeitraumVon");
+          } else {
+            skippedInvalid.push(`zeitraumVon (${normalized.zeitraumVon})`);
+          }
+        }
+        if (normalized.zeitraumBis) {
+          const iso = anyDateToIso(normalized.zeitraumBis);
+          if (iso) {
+            el.inputDatePAZTo.value = iso;
+            appliedKeys.push("zeitraumBis");
+          } else {
+            skippedInvalid.push(`zeitraumBis (${normalized.zeitraumBis})`);
+          }
+        }
+
+        // Erfassungsmodus (Getrennt vs. Nur Gesamtwerte) automatisch erkennen
+        const hasSplitEnergy = normalized.stromHeizen !== undefined || normalized.waermeHeizen !== undefined;
+        const hasTotalEnergy = normalized.stromGesamt !== undefined || normalized.waermeGesamt !== undefined;
+        if (hasTotalEnergy && !hasSplitEnergy) {
+          setInputMode("total");
+        } else if (hasSplitEnergy) {
+          setInputMode("split");
+        }
+
+        // Messwerte übertragen
+        const numInputMapping = {
+          stromHeizen: el.stromHeizen,
+          waermeHeizen: el.waermeHeizen,
+          stromWW: el.stromWW,
+          waermeWW: el.waermeWW,
+          stromGesamt: el.stromGesamtInput,
+          waermeGesamt: el.waermeGesamtInput,
+          aussenTemp: el.aussenTemp,
+          minAt: el.minAt,
+          maxAt: el.maxAt,
+          vlTemp: el.vlTemp,
+          rlTemp: el.rlTemp,
+          raumTemp: el.raumTemp,
+          takte: el.takte,
+          abtauungen: el.abtauungen
+        };
+
+        Object.entries(numInputMapping).forEach(([key, inputEl]) => {
+          if (normalized[key] !== undefined) {
+            inputEl.value = String(normalized[key]);
+            appliedKeys.push(key);
+          }
+        });
+
+        // Text-Messfelder
+        if (normalized.kommentar !== undefined) {
+          el.kommentar.value = normalized.kommentar;
+          appliedKeys.push("kommentar");
+        }
+        if (normalized.zuheizung !== undefined) {
+          setSelectedZuheizung(normalized.zuheizung);
+          appliedKeys.push("zuheizung");
+        }
+        if (normalized.zuheizungHinweis !== undefined) {
+          el.zuheizungHinweis.value = normalized.zuheizungHinweis;
+          appliedKeys.push("zuheizungHinweis");
+        }
+
+        // Optionale Stammdaten (überschreiben nur explizit übergebene Felder)
+        const stammTextFields = ["nickname", "wohngegend", "forum", "wpModell", "gebaeude"];
+        stammTextFields.forEach(k => {
+          if (normalized[k] !== undefined) {
+            el[k].value = normalized[k];
+            appliedKeys.push(k);
+          }
+        });
+        if (normalized.flaeche !== undefined) {
+          el.flaeche.value = String(normalized.flaeche);
+          appliedKeys.push("flaeche");
+        }
+        if (normalized.wpTyp !== undefined && setSelectRobust(el.wpTyp, normalized.wpTyp)) {
+          appliedKeys.push("wpTyp");
+        }
+        if (normalized.verteilung !== undefined && setSelectRobust(el.verteilung, normalized.verteilung)) {
+          appliedKeys.push("verteilung");
+        }
+        if (normalized.messmethode !== undefined) {
+          const mLow = normalized.messmethode.toLowerCase();
+          if (mLow.includes("ext") && !mLow.includes("mix")) {
+            el.messmethode.value = "extern";
+            appliedKeys.push("messmethode");
+          } else if (mLow.includes("mix")) {
+            el.messmethode.value = "mix";
+            appliedKeys.push("messmethode");
+          } else if (mLow.includes("int")) {
+            el.messmethode.value = "intern";
+            appliedKeys.push("messmethode");
+          }
+        }
+
+        updateGenerator();
+
+        if (appliedKeys.length > 0 || skippedInvalid.length > 0) {
+          showSmartImportBanner(appliedKeys.length, skippedInvalid, sourceLabel);
+        }
+        return { appliedCount: appliedKeys.length, skippedInvalid };
+      }
+
+      function showSmartImportBanner(count, skippedInvalid, sourceLabel) {
+        const prefix = sourceLabel ? `${sourceLabel}: ` : "";
+        el.smartImportMainText.textContent =
+          `✅ ${prefix}Smart-Home-Daten übernommen (${count} ${count === 1 ? "Feld" : "Felder"}) – bitte kurz prüfen und bei Bedarf ins Archiv eintragen.`;
+
+        if (skippedInvalid && skippedInvalid.length > 0) {
+          el.smartImportWarnText.textContent =
+            `⚠️ Übersprungene ungültige Sensorwerte (${skippedInvalid.length}): ${skippedInvalid.join(", ")}`;
+          el.smartImportWarnText.classList.remove("hidden");
+        } else {
+          el.smartImportWarnText.classList.add("hidden");
+        }
+        el.smartImportBanner.classList.remove("hidden");
+      }
+
+      /**
+       * Prüft beim Seitenstart window.location.search und optional Hash-Query (#?... oder #typ=...).
+       */
+      function importFromCurrentUrl() {
+        const collected = {};
+        let hasAny = false;
+
+        if (window.location.search && window.location.search.length > 1) {
+          const sp = new URLSearchParams(window.location.search);
+          sp.forEach((v, k) => {
+            collected[k] = v;
+            hasAny = true;
+          });
+        }
+
+        if (window.location.hash && window.location.hash.length > 1) {
+          const rawHash = window.location.hash.slice(1);
+          const qIdx = rawHash.indexOf("?");
+          const hashQuery = qIdx >= 0 ? rawHash.slice(qIdx + 1) : (rawHash.includes("=") ? rawHash : "");
+          if (hashQuery) {
+            const hp = new URLSearchParams(hashQuery);
+            hp.forEach((v, k) => {
+              if (collected[k] === undefined) {
+                collected[k] = v;
+                hasAny = true;
+              }
+            });
+          }
+        }
+
+        if (hasAny) {
+          applySmartHomeData(collected, "Magischer Link");
+        }
+      }
+
+      /**
+       * Erzeugt einen fertigen Magischen Link aus allen aktuell ausgefüllten Messwerten.
+       */
+      function buildMagicLinkFromForm() {
+        const d = getComputedData();
+        const params = new URLSearchParams();
+        params.set("typ", d.typ);
+
+        if (d.typ === "PAZ") {
+          if (el.inputDatePAZFrom.value) params.set("zeitraumVon", el.inputDatePAZFrom.value);
+          if (el.inputDatePAZTo.value) params.set("zeitraumBis", el.inputDatePAZTo.value);
+        } else if (d.zeitraum) {
+          params.set("zeitraum", d.zeitraum);
+        }
+
+        if (d.inputMode === "total") {
+          if (d.stromGesamt !== null) params.set("stromGesamt", String(d.stromGesamt));
+          if (d.waermeGesamt !== null) params.set("waermeGesamt", String(d.waermeGesamt));
+        } else {
+          if (d.stromHeizen !== null) params.set("stromHeizen", String(d.stromHeizen));
+          if (d.waermeHeizen !== null) params.set("waermeHeizen", String(d.waermeHeizen));
+          if (d.stromWW !== null) params.set("stromWW", String(d.stromWW));
+          if (d.waermeWW !== null) params.set("waermeWW", String(d.waermeWW));
+        }
+
+        if (d.aussenTemp !== null) params.set("aussenTemp", String(d.aussenTemp));
+        if (d.minAt !== null) params.set("minAt", String(d.minAt));
+        if (d.maxAt !== null) params.set("maxAt", String(d.maxAt));
+        if (d.vlTemp !== null) params.set("vlTemp", String(d.vlTemp));
+        if (d.rlTemp !== null) params.set("rlTemp", String(d.rlTemp));
+        if (d.raumTemp !== null) params.set("raumTemp", String(d.raumTemp));
+        if (d.takte !== null) params.set("takte", String(d.takte));
+        if (d.abtauungen !== null) params.set("abtauungen", String(d.abtauungen));
+        if (d.zuheizung && d.zuheizung !== "Keine") params.set("zuheizung", d.zuheizung);
+        if (d.zuheizungHinweis) params.set("zuheizungHinweis", d.zuheizungHinweis);
+        if (d.kommentar) params.set("kommentar", d.kommentar);
+
+        const useCurrent =
+          window.location.protocol.startsWith("http") &&
+          window.location.hostname.includes("github.io");
+        const base = useCurrent ? (window.location.origin + window.location.pathname) : PUBLIC_TOOL_URL;
+        return `${base}?${params.toString()}`;
+      }
+
+      /* ========================================================================
+         5. Datenerfassung & Live-Berechnung
          ======================================================================== */
       function getComputedData() {
         const isTotalOnly = state.inputMode === "total";
@@ -2168,6 +3322,7 @@
         const aussenTemp = parseNum(el.aussenTemp.value);
         const minAt = parseNum(el.minAt.value);
         const maxAt = parseNum(el.maxAt.value);
+        const raumTemp = parseNum(el.raumTemp.value);
         const vlTemp = parseNum(el.vlTemp.value);
         const rlTemp = parseNum(el.rlTemp.value);
         const takte = parseNum(el.takte.value);
@@ -2223,6 +3378,7 @@
           aussenTemp,
           minAt,
           maxAt,
+          raumTemp,
           vlTemp,
           rlTemp,
           deltaT,
@@ -2237,7 +3393,7 @@
       }
 
       /* ========================================================================
-         5. Retina-Canvas-Renderer (820px logische Breite, 2x DPI)
+         6. Retina-Canvas-Renderer (820px logische Breite, 2x HiDPI, hell)
          ======================================================================== */
       function drawRoundedRect(ctx, x, y, w, h, r) {
         const radius = Math.min(r, w / 2, h / 2);
@@ -2286,16 +3442,7 @@
         return lines;
       }
 
-      function getEfficiencyMeta(az) {
-        if (az === null) return { label: "Keine Daten", color: "#64748b", ratio: 0 };
-        if (az >= 4.2) return { label: "Sehr gut", color: "#10b981", ratio: Math.min(1, 0.78 + (az - 4.2) * 0.15) };
-        if (az >= 3.6) return { label: "Gut", color: "#22c55e", ratio: 0.72 };
-        if (az >= 3.0) return { label: "Solide", color: "#0ea5e9", ratio: 0.56 };
-        return { label: "Ausbaufähig", color: "#f59e0b", ratio: Math.max(0.2, Math.min(0.45, az / 7)) };
-      }
-
       function renderCardToCanvas(d) {
-        const isDark = state.theme === "dark";
         const canvas = el.cardCanvas;
         const ctx = canvas.getContext("2d");
         const fontSans = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
@@ -2304,12 +3451,11 @@
         const padX = 28;
         const innerW = W - padX * 2;
 
-        // Kommentarzeilen vorab messen für dynamische Höhe
         ctx.font = `600 12px ${fontSans}`;
         const commentLines = d.kommentar ? wrapLines(ctx, `💬 ${d.kommentar}`, innerW - 28, 2) : [];
         const commentBoxH = commentLines.length > 1 ? 50 : (commentLines.length === 1 ? 34 : 0);
 
-        let H = 524;
+        let H = 532;
         if (d.hasZuheizung) H += 44;
         if (commentBoxH > 0) H += commentBoxH + 10;
 
@@ -2318,57 +3464,34 @@
         canvas.height = H * scale;
         ctx.scale(scale, scale);
 
-        const C = isDark ? {
-          bgStart: "#0f172a",
-          bgEnd: "#1e293b",
-          cardBg: "rgba(30, 41, 59, 0.88)",
-          heroBg: "rgba(15, 23, 42, 0.8)",
-          cardBorder: "rgba(148, 163, 184, 0.18)",
-          textMain: "#f8fafc",
-          textSub: "#cbd5e1",
-          textMuted: "#94a3b8",
-          accent: "#10b981",
-          accent2: "#38bdf8",
-          accentHeat: "#fb923c",
-          accentWW: "#38bdf8",
-          wpBadgeBg: "rgba(56, 189, 248, 0.16)",
-          wpBadgeBorder: "rgba(56, 189, 248, 0.45)",
-          wpBadgeText: "#38bdf8",
-          zuhBg: "rgba(245, 158, 11, 0.14)",
-          zuhBorder: "rgba(245, 158, 11, 0.45)",
-          zuhText: "#fcd34d",
-          noteBg: "rgba(56, 189, 248, 0.1)",
-          noteBorder: "rgba(56, 189, 248, 0.3)",
-          noteText: "#e0f2fe",
-          divider: "rgba(148, 163, 184, 0.16)",
-          barTrack: "rgba(148, 163, 184, 0.22)"
-        } : {
+        const C = {
           bgStart: "#ffffff",
           bgEnd: "#f8fafc",
           cardBg: "#ffffff",
-          heroBg: "#f1f5f9",
+          heroBg: "#f8fafc",
           cardBorder: "#e2e8f0",
           textMain: "#0f172a",
           textSub: "#334155",
           textMuted: "#64748b",
           accent: "#0284c7",
-          accent2: "#0284c7",
           accentHeat: "#ea580c",
           accentWW: "#0284c7",
           wpBadgeBg: "#e0f2fe",
           wpBadgeBorder: "#7dd3fc",
           wpBadgeText: "#0369a1",
+          forumBadgeBg: "#ede9fe",
+          forumBadgeBorder: "#c4b5fd",
+          forumBadgeText: "#5b21b6",
           zuhBg: "#fff7ed",
           zuhBorder: "#fdba74",
           zuhText: "#9a3412",
           noteBg: "#f0f9ff",
           noteBorder: "#bae6fd",
           noteText: "#0369a1",
-          divider: "#e2e8f0",
-          barTrack: "#e2e8f0"
+          divider: "#e2e8f0"
         };
 
-        // 1. Hintergrund & Außenrahmen
+        // 1. Hintergrund & Rahmen
         const bgGrad = ctx.createLinearGradient(0, 0, W, H);
         bgGrad.addColorStop(0, C.bgStart);
         bgGrad.addColorStop(1, C.bgEnd);
@@ -2381,14 +3504,14 @@
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Oberer Farbakzent
+        // Farbakzent oben
         ctx.save();
         drawRoundedRect(ctx, 0, 0, W, H, 20);
         ctx.clip();
         const topGrad = ctx.createLinearGradient(0, 0, W, 0);
-        topGrad.addColorStop(0, "#10b981");
-        topGrad.addColorStop(0.5, "#0284c7");
-        topGrad.addColorStop(1, "#38bdf8");
+        topGrad.addColorStop(0, "#2563eb");
+        topGrad.addColorStop(0.5, "#16a34a");
+        topGrad.addColorStop(1, "#0284c7");
         ctx.fillStyle = topGrad;
         ctx.fillRect(0, 0, W, 6);
         ctx.restore();
@@ -2398,33 +3521,35 @@
         // 2. Kopfzeile
         ctx.font = `800 11.5px ${fontSans}`;
         ctx.fillStyle = C.accent;
-        ctx.fillText(`${d.wpTyp.toUpperCase()} · ${d.typ}-STATISTIK`, padX, y);
+        ctx.fillText(`${d.wpTyp.toUpperCase()} • ${d.typ}-STATISTIK`, padX, y);
 
-        // Messmethoden-Badge rechts
+        // Badges rechts: Messmethode + WP-Typ + optional Forum
+        let rightCursor = W - padX;
+        const mH = 26;
+        const mY = y - 16;
+
+        // Messmethode-Badge
         const mText = d.messmethode.short;
         ctx.font = `700 12px ${fontSans}`;
         const mW = ctx.measureText(mText).width + 30;
-        const mH = 26;
-        const mX = W - padX - mW;
-        const mY = y - 16;
-
+        const mX = rightCursor - mW;
         drawRoundedRect(ctx, mX, mY, mW, mH, 13);
-        ctx.fillStyle = isDark ? d.messmethode.darkBg : d.messmethode.lightBg;
+        ctx.fillStyle = d.messmethode.lightBg;
         ctx.fill();
-        ctx.strokeStyle = isDark ? d.messmethode.darkBorder : d.messmethode.lightBorder;
+        ctx.strokeStyle = d.messmethode.lightBorder;
         ctx.lineWidth = 1;
         ctx.stroke();
-
         ctx.beginPath();
         ctx.arc(mX + 12, mY + mH / 2, 4, 0, Math.PI * 2);
         ctx.fillStyle = d.messmethode.dot;
         ctx.fill();
-        ctx.fillStyle = isDark ? d.messmethode.darkText : d.messmethode.lightText;
+        ctx.fillStyle = d.messmethode.lightText;
         ctx.fillText(mText, mX + 22, mY + 17);
+        rightCursor = mX - 8;
 
-        // WP-Typ-Badge daneben
+        // WP-Typ-Badge
         const wpW = ctx.measureText(d.wpTyp).width + 22;
-        const wpX = mX - wpW - 10;
+        const wpX = rightCursor - wpW;
         drawRoundedRect(ctx, wpX, mY, wpW, mH, 13);
         ctx.fillStyle = C.wpBadgeBg;
         ctx.fill();
@@ -2432,76 +3557,89 @@
         ctx.stroke();
         ctx.fillStyle = C.wpBadgeText;
         ctx.fillText(d.wpTyp, wpX + 11, mY + 17);
+        rightCursor = wpX - 8;
+
+        // Optionales Forum-Badge
+        if (d.forum) {
+          const fText = truncateText(ctx, d.forum, 175);
+          const fW = ctx.measureText(fText).width + 20;
+          const fX = rightCursor - fW;
+          drawRoundedRect(ctx, fX, mY, fW, mH, 13);
+          ctx.fillStyle = C.forumBadgeBg;
+          ctx.fill();
+          ctx.strokeStyle = C.forumBadgeBorder;
+          ctx.stroke();
+          ctx.fillStyle = C.forumBadgeText;
+          ctx.fillText(fText, fX + 10, mY + 17);
+        }
 
         // Zeitraum
         y += 30;
-        ctx.font = `800 28px ${fontSans}`;
+        ctx.font = `800 26px ${fontSans}`;
         ctx.fillStyle = C.textMain;
-        ctx.fillText(d.periodDisplay, padX, y);
+        ctx.fillText(truncateText(ctx, d.periodDisplay, innerW), padX, y);
 
-        // Meta-Zeile: @Nickname · Wohngegend · Forum (nur ausgefüllte Teile)
+        // Meta-Zeile: @Nickname • Region
         y += 22;
         const metaParts = [
           d.nicknameRaw ? `@${d.nicknameRaw}` : "@Anonym",
-          d.wohngegend || null,
-          d.forum || null
+          d.wohngegend || null
         ].filter(Boolean);
         ctx.font = `600 13.5px ${fontSans}`;
         ctx.fillStyle = C.textSub;
-        ctx.fillText(truncateText(ctx, metaParts.join(" · "), innerW), padX, y);
+        ctx.fillText(truncateText(ctx, metaParts.join(" • "), innerW), padX, y);
 
-        // 3. Haupt-Kacheln (AZ Gesamt + Heizen/WW oder Gesamterfassung)
+        // 3. Haupt-Kacheln (AZ Gesamt im 5-Stufen-Farbstil)
         y += 16;
         const heroH = 112;
         const gap = 14;
-        const eff = getEfficiencyMeta(d.azGesamt);
+        const azStyle = getAzStyle(d.azGesamt);
 
         if (d.inputMode === "total") {
           const mainW = Math.round(innerW * 0.5);
           const rightW = innerW - mainW - gap;
 
-          // Haupt-Kachel AZ Gesamt
           drawRoundedRect(ctx, padX, y, mainW, heroH, 14);
-          ctx.fillStyle = C.heroBg;
+          ctx.fillStyle = azStyle.bg;
           ctx.fill();
-          ctx.strokeStyle = C.cardBorder;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = azStyle.border;
+          ctx.lineWidth = 1.2;
           ctx.stroke();
 
           ctx.font = `700 11px ${fontSans}`;
-          ctx.fillStyle = C.textMuted;
+          ctx.fillStyle = azStyle.text;
           ctx.fillText(`${d.typ} GESAMT`, padX + 18, y + 24);
 
           ctx.font = `800 44px ${fontSans}`;
-          ctx.fillStyle = d.azGesamt !== null ? eff.color : C.textMuted;
+          ctx.fillStyle = d.azGesamt !== null ? azStyle.text : C.textMuted;
           ctx.fillText(fmtNum(d.azGesamt, 2), padX + 16, y + 72);
 
           const barX = padX + 18;
           const barY = y + 86;
-          const barW = 190;
+          const barW = 165;
           drawRoundedRect(ctx, barX, barY, barW, 6, 3);
-          ctx.fillStyle = C.barTrack;
+          ctx.fillStyle = "rgba(15, 23, 42, 0.12)";
           ctx.fill();
-          if (eff.ratio > 0) {
-            drawRoundedRect(ctx, barX, barY, barW * eff.ratio, 6, 3);
-            ctx.fillStyle = eff.color;
+          if (azStyle.ratio > 0) {
+            drawRoundedRect(ctx, barX, barY, barW * azStyle.ratio, 6, 3);
+            ctx.fillStyle = azStyle.accent;
             ctx.fill();
           }
-          ctx.font = `600 11.5px ${fontSans}`;
-          ctx.fillStyle = C.textSub;
-          ctx.fillText(eff.label, barX + barW + 10, barY + 7);
+          ctx.font = `700 11.5px ${fontSans}`;
+          ctx.fillStyle = azStyle.text;
+          ctx.fillText(truncateText(ctx, azStyle.label, mainW - barW - 36), barX + barW + 10, barY + 7);
 
-          // Kompakte Kachel Gesamterfassung
           const rx = padX + mainW + gap;
           drawRoundedRect(ctx, rx, y, rightW, heroH, 14);
           ctx.fillStyle = C.cardBg;
           ctx.fill();
           ctx.strokeStyle = C.cardBorder;
+          ctx.lineWidth = 1;
           ctx.stroke();
 
           ctx.beginPath();
           ctx.arc(rx + 16, y + 20, 4.5, 0, Math.PI * 2);
-          ctx.fillStyle = C.accent2;
+          ctx.fillStyle = C.accent;
           ctx.fill();
           ctx.font = `700 11px ${fontSans}`;
           ctx.fillStyle = C.textMuted;
@@ -2516,39 +3654,38 @@
           ctx.fillStyle = C.textMuted;
           ctx.fillText("Gemeinsamer Zähler ohne Aufteilung Heizen/WW", rx + 16, y + 92);
         } else {
-          const mainW = Math.round(innerW * 0.42);
+          const mainW = Math.round(innerW * 0.43);
           const subW = (innerW - mainW - gap * 2) / 2;
 
-          // Haupt-Kachel AZ Gesamt
           drawRoundedRect(ctx, padX, y, mainW, heroH, 14);
-          ctx.fillStyle = C.heroBg;
+          ctx.fillStyle = azStyle.bg;
           ctx.fill();
-          ctx.strokeStyle = C.cardBorder;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = azStyle.border;
+          ctx.lineWidth = 1.2;
           ctx.stroke();
 
           ctx.font = `700 11px ${fontSans}`;
-          ctx.fillStyle = C.textMuted;
+          ctx.fillStyle = azStyle.text;
           ctx.fillText(`${d.typ} GESAMT`, padX + 18, y + 24);
 
           ctx.font = `800 44px ${fontSans}`;
-          ctx.fillStyle = d.azGesamt !== null ? eff.color : C.textMuted;
+          ctx.fillStyle = d.azGesamt !== null ? azStyle.text : C.textMuted;
           ctx.fillText(fmtNum(d.azGesamt, 2), padX + 16, y + 72);
 
           const barX = padX + 18;
           const barY = y + 86;
-          const barW = 145;
+          const barW = 132;
           drawRoundedRect(ctx, barX, barY, barW, 6, 3);
-          ctx.fillStyle = C.barTrack;
+          ctx.fillStyle = "rgba(15, 23, 42, 0.12)";
           ctx.fill();
-          if (eff.ratio > 0) {
-            drawRoundedRect(ctx, barX, barY, barW * eff.ratio, 6, 3);
-            ctx.fillStyle = eff.color;
+          if (azStyle.ratio > 0) {
+            drawRoundedRect(ctx, barX, barY, barW * azStyle.ratio, 6, 3);
+            ctx.fillStyle = azStyle.accent;
             ctx.fill();
           }
-          ctx.font = `600 11.5px ${fontSans}`;
-          ctx.fillStyle = C.textSub;
-          ctx.fillText(eff.label, barX + barW + 10, barY + 7);
+          ctx.font = `700 11px ${fontSans}`;
+          ctx.fillStyle = azStyle.text;
+          ctx.fillText(truncateText(ctx, azStyle.label, mainW - barW - 36), barX + barW + 9, barY + 7);
 
           // Heizen
           const heatX = padX + mainW + gap;
@@ -2556,6 +3693,7 @@
           ctx.fillStyle = C.cardBg;
           ctx.fill();
           ctx.strokeStyle = C.cardBorder;
+          ctx.lineWidth = 1;
           ctx.stroke();
 
           ctx.beginPath();
@@ -2605,11 +3743,56 @@
           ctx.fillText(truncateText(ctx, wwSub, subW - 32), wwX + 16, y + 92);
         }
 
-        // 4. Kennzahlen-Grid (6 Kacheln: 2 x 3)
+        // 4. Daten-Raster: Reihe 1 (3 Kacheln) + Reihe 2 (3 oder 4 Kacheln je nach RT & Takten)
         y += heroH + 14;
-        const tileW = (innerW - gap * 2) / 3;
-        const tileH = 74;
+        const tileH = 76;
 
+        const row1 = [
+          {
+            label: "STROM GESAMT",
+            value: d.stromGesamt !== null ? `${fmtIntOrDec(d.stromGesamt)} kWh` : "–",
+            sub: "Elektrische Energie"
+          },
+          {
+            label: "WÄRME GESAMT",
+            value: d.waermeGesamt !== null ? `${fmtIntOrDec(d.waermeGesamt)} kWh` : "–",
+            sub: "Thermische Gesamtwärme"
+          },
+          {
+            label: "SPEZ. WÄRMEBEDARF",
+            value: d.spezWaerme !== null ? `${fmtNum(d.spezWaerme, 1)} kWh/m²` : "–",
+            sub: d.flaeche !== null ? `Auf ${fmtIntOrDec(d.flaeche)} m² Wohnfläche` : "Wohnfläche optional"
+          }
+        ];
+
+        const w1 = (innerW - gap * 2) / 3;
+        row1.forEach((t, idx) => {
+          const tx = padX + idx * (w1 + gap);
+          drawRoundedRect(ctx, tx, y, w1, tileH, 12);
+          ctx.fillStyle = C.cardBg;
+          ctx.fill();
+          ctx.strokeStyle = C.cardBorder;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.font = `700 10px ${fontSans}`;
+          ctx.fillStyle = C.textMuted;
+          ctx.fillText(t.label, tx + 14, tyOffset(y, 19));
+
+          ctx.font = `800 18px ${fontSans}`;
+          ctx.fillStyle = C.textMain;
+          ctx.fillText(truncateText(ctx, t.value, w1 - 28), tx + 14, y + 46);
+
+          ctx.font = `500 11px ${fontSans}`;
+          ctx.fillStyle = C.textMuted;
+          ctx.fillText(truncateText(ctx, t.sub, w1 - 28), tx + 14, y + 64);
+        });
+
+        function tyOffset(baseY, off) { return baseY + off; }
+
+        // Reihe 2 dynamisch (mit eigener RT-Kachel sobald RT vorhanden)
+        const y2 = y + tileH + 12;
+        const atVal = d.aussenTemp !== null ? `${fmtNum(d.aussenTemp, 1)} °C` : "–";
         let atSub = "Mittelwert Zeitraum";
         if (d.minAt !== null || d.maxAt !== null) {
           const mm = [];
@@ -2629,29 +3812,15 @@
           vlRlVal = `RL ${fmtNum(d.rlTemp, 1)} °C`;
         }
 
-        const takteAbtVal = (d.takte !== null || d.abtauungen !== null)
+        const hasTakte = d.takte !== null || d.abtauungen !== null;
+        const takteVal = hasTakte
           ? `${d.takte !== null ? fmtIntOrDec(d.takte) : "–"} / ${d.abtauungen !== null ? fmtIntOrDec(d.abtauungen) : "–"}`
           : "–";
 
-        const tiles = [
-          {
-            label: "STROM GESAMT",
-            value: d.stromGesamt !== null ? `${fmtIntOrDec(d.stromGesamt)} kWh` : "–",
-            sub: "Elektrische Energie"
-          },
-          {
-            label: "WÄRME GESAMT",
-            value: d.waermeGesamt !== null ? `${fmtIntOrDec(d.waermeGesamt)} kWh` : "–",
-            sub: "Thermische Gesamtwärme"
-          },
-          {
-            label: "SPEZ. WÄRMEBEDARF",
-            value: d.spezWaerme !== null ? `${fmtNum(d.spezWaerme, 1)} kWh/m²` : "–",
-            sub: d.flaeche !== null ? `Auf ${fmtIntOrDec(d.flaeche)} m² Wohnfläche` : "Wohnfläche optional"
-          },
+        const row2 = [
           {
             label: "Ø AUSSENTEMPERATUR",
-            value: d.aussenTemp !== null ? `${fmtNum(d.aussenTemp, 1)} °C` : "–",
+            value: atVal,
             sub: atSub,
             highlight: (d.minAt !== null || d.maxAt !== null)
           },
@@ -2660,42 +3829,51 @@
             value: vlRlVal,
             sub: vlRlSub,
             highlight: d.deltaT !== null
-          },
-          {
-            label: "TAKTE / ABTAUUNGEN",
-            value: takteAbtVal,
-            sub: "Kompressorstarts / Abtauzyklen"
           }
         ];
 
-        tiles.forEach((t, idx) => {
-          const col = idx % 3;
-          const row = Math.floor(idx / 3);
-          const tx = padX + col * (tileW + gap);
-          const ty = y + row * (tileH + 12);
+        if (d.raumTemp !== null) {
+          row2.push({
+            label: "Ø RAUMTEMP. (RT)",
+            value: `${fmtNum(d.raumTemp, 1)} °C`,
+            sub: "Wohnraum-Mittel",
+            highlight: true
+          });
+        }
+        if (hasTakte || d.raumTemp === null) {
+          row2.push({
+            label: "TAKTE / ABTAUUNGEN",
+            value: takteVal,
+            sub: "Starts / Abtauzyklen",
+            highlight: false
+          });
+        }
 
-          drawRoundedRect(ctx, tx, ty, tileW, tileH, 12);
+        const w2 = (innerW - gap * (row2.length - 1)) / row2.length;
+        row2.forEach((t, idx) => {
+          const tx = padX + idx * (w2 + gap);
+          drawRoundedRect(ctx, tx, y2, w2, tileH, 12);
           ctx.fillStyle = C.cardBg;
           ctx.fill();
           ctx.strokeStyle = C.cardBorder;
           ctx.lineWidth = 1;
           ctx.stroke();
 
-          ctx.font = `700 10px ${fontSans}`;
+          ctx.font = `700 9.8px ${fontSans}`;
           ctx.fillStyle = C.textMuted;
-          ctx.fillText(t.label, tx + 14, ty + 19);
+          ctx.fillText(truncateText(ctx, t.label, w2 - 24), tx + 12, y2 + 19);
 
-          ctx.font = `800 18.5px ${fontSans}`;
+          ctx.font = row2.length === 4 ? `800 16.5px ${fontSans}` : `800 18px ${fontSans}`;
           ctx.fillStyle = C.textMain;
-          ctx.fillText(truncateText(ctx, t.value, tileW - 28), tx + 14, ty + 45);
+          ctx.fillText(truncateText(ctx, t.value, w2 - 24), tx + 12, y2 + 46);
 
-          ctx.font = t.highlight ? `600 11px ${fontSans}` : `500 11px ${fontSans}`;
-          ctx.fillStyle = t.highlight ? C.accent2 : C.textMuted;
-          ctx.fillText(truncateText(ctx, t.sub, tileW - 28), tx + 14, ty + 62);
+          ctx.font = t.highlight ? `600 10.8px ${fontSans}` : `500 10.8px ${fontSans}`;
+          ctx.fillStyle = t.highlight ? C.accent : C.textMuted;
+          ctx.fillText(truncateText(ctx, t.sub, w2 - 24), tx + 12, y2 + 64);
         });
 
         // 5. Anlagen-Infozeile
-        y += tileH * 2 + 12 + 14;
+        let curY = y2 + tileH + 14;
         const anlageParts = [
           d.wpModell,
           d.flaeche !== null ? `${fmtIntOrDec(d.flaeche)} m²` : null,
@@ -2703,7 +3881,7 @@
           d.gebaeude || null
         ].filter(Boolean);
 
-        drawRoundedRect(ctx, padX, y, innerW, 38, 10);
+        drawRoundedRect(ctx, padX, curY, innerW, 38, 10);
         ctx.fillStyle = C.heroBg;
         ctx.fill();
         ctx.strokeStyle = C.cardBorder;
@@ -2711,12 +3889,12 @@
 
         ctx.font = `600 12.5px ${fontSans}`;
         ctx.fillStyle = C.textSub;
-        ctx.fillText(truncateText(ctx, `Anlage: ${anlageParts.join(" · ")}`, innerW - 28), padX + 14, y + 23);
-        y += 46;
+        ctx.fillText(truncateText(ctx, `Anlage: ${anlageParts.join(" • ")}`, innerW - 28), padX + 14, curY + 23);
+        curY += 46;
 
         // 6. Optionaler Zuheizungs-Balken
         if (d.hasZuheizung) {
-          drawRoundedRect(ctx, padX, y, innerW, 34, 9);
+          drawRoundedRect(ctx, padX, curY, innerW, 34, 9);
           ctx.fillStyle = C.zuhBg;
           ctx.fill();
           ctx.strokeStyle = C.zuhBorder;
@@ -2726,13 +3904,13 @@
           const zNote = d.zuheizungHinweis ? ` (${d.zuheizungHinweis})` : "";
           ctx.font = `700 12px ${fontSans}`;
           ctx.fillStyle = C.zuhText;
-          ctx.fillText(truncateText(ctx, `🔥 Zuheizung: ${zMain}${zNote}`, innerW - 28), padX + 14, y + 21);
-          y += 44;
+          ctx.fillText(truncateText(ctx, `🔥 Zuheizung: ${zMain}${zNote}`, innerW - 28), padX + 14, curY + 21);
+          curY += 44;
         }
 
         // 7. Optionale Kommentar-Box
         if (commentBoxH > 0) {
-          drawRoundedRect(ctx, padX, y, innerW, commentBoxH, 9);
+          drawRoundedRect(ctx, padX, curY, innerW, commentBoxH, 9);
           ctx.fillStyle = C.noteBg;
           ctx.fill();
           ctx.strokeStyle = C.noteBorder;
@@ -2741,12 +3919,12 @@
           ctx.font = `600 12px ${fontSans}`;
           ctx.fillStyle = C.noteText;
           commentLines.forEach((line, idx) => {
-            ctx.fillText(line, padX + 14, y + 21 + idx * 17);
+            ctx.fillText(line, padX + 14, curY + 21 + idx * 17);
           });
-          y += commentBoxH + 10;
+          curY += commentBoxH + 10;
         }
 
-        // 8. Neutraler Footer (ohne "Photovoltaikforum")
+        // 8. Neutraler Footer (kein Forenname fest eingebaut)
         const footY = H - 36;
         ctx.beginPath();
         ctx.moveTo(padX, footY);
@@ -2766,7 +3944,7 @@
       }
 
       /* ========================================================================
-         6. Forum-Tabelle (WoltLab [code]-Block)
+         7. Forum-Tabelle (WoltLab [code]) & Generator-Update
          ======================================================================== */
       function buildForumTable(d) {
         const padR = (s, len) => String(s).padEnd(len, " ");
@@ -2813,6 +3991,7 @@
           if (d.maxAt !== null) mm.push(`Max ${fmtNum(d.maxAt, 1)} °C`);
           tempParts.push(mm.join(" / "));
         }
+        if (d.raumTemp !== null) tempParts.push(`Ø RT: ${fmtNum(d.raumTemp, 1)} °C`);
         if (d.vlTemp !== null || d.rlTemp !== null) {
           const vlS = d.vlTemp !== null ? fmtNum(d.vlTemp, 1) : "–";
           const rlS = d.rlTemp !== null ? fmtNum(d.rlTemp, 1) : "–";
@@ -2842,36 +4021,51 @@
 
       function updateGenerator() {
         const d = getComputedData();
+
+        el.liveStromGesamt.textContent = d.stromGesamt !== null ? `${fmtIntOrDec(d.stromGesamt)} kWh` : "–";
+        el.liveWaermeGesamt.textContent = d.waermeGesamt !== null ? `${fmtIntOrDec(d.waermeGesamt)} kWh` : "–";
+        el.liveAzHeizen.textContent = fmtNum(d.azHeizen, 2);
+        el.liveAzWW.textContent = fmtNum(d.azWW, 2);
+        el.liveAzGesamt.textContent = fmtNum(d.azGesamt, 2);
+        const azSt = getAzStyle(d.azGesamt);
+        el.liveAzGesamt.style.color = d.azGesamt !== null ? azSt.text : "var(--text-primary)";
+
+        el.liveAzHeizenWrap.classList.toggle("hidden", d.inputMode === "total");
+        el.liveAzWWWrap.classList.toggle("hidden", d.inputMode === "total");
+
         if (d.deltaT !== null) {
           el.deltaTPill.textContent = `ΔT ${fmtNum(d.deltaT, 1)} K`;
           el.deltaTPill.classList.remove("hidden");
         } else {
           el.deltaTPill.classList.add("hidden");
         }
+
         renderCardToCanvas(d);
         el.forumTextOutput.value = buildForumTable(d);
       }
 
       /* ========================================================================
-         7. Bearbeitungsmodus steuern
+         8. Bearbeitungsmodus
          ======================================================================== */
       function updatePinHintUI() {
         if (!state.editingId) {
           el.pinHintBox.className = "field-hint";
-          el.pinHintBox.textContent = "Deine PIN wird lokal im Browser per SHA-256 verschlüsselt (gehasht), bevor sie gespeichert wird. Niemand sieht sie im Klartext.";
+          el.pinHintBox.style.marginTop = "";
+          el.pinHintBox.style.marginBottom = "";
+          el.pinHintBox.textContent = "Wird lokal im Browser per SHA-256 verschlüsselt – niemand sieht deine PIN im Klartext.";
           return;
         }
-        const myMap = getMyEntries();
+        const myMap = getMyPins();
         if (myMap[String(state.editingId)]) {
           el.pinHintBox.className = "info-box info-box-success";
-          el.pinHintBox.style.marginTop = "0.45rem";
+          el.pinHintBox.style.marginTop = "0.42rem";
           el.pinHintBox.style.marginBottom = "0";
-          el.pinHintBox.textContent = "✅ Eigene PIN aus diesem Browser erkannt – zum Speichern direkt klicken oder manuell eine PIN (z. B. von anderem Gerät / Admin) eingeben.";
+          el.pinHintBox.textContent = "✅ Gespeicherte Browser-PIN erkannt – Feld einfach leer lassen oder optional eine andere / Admin-PIN eingeben.";
         } else {
           el.pinHintBox.className = "info-box info-box-warn";
-          el.pinHintBox.style.marginTop = "0.45rem";
+          el.pinHintBox.style.marginTop = "0.42rem";
           el.pinHintBox.style.marginBottom = "0";
-          el.pinHintBox.textContent = "Bitte die beim Erstellen gewählte PIN eingeben, um Änderungen zu speichern.";
+          el.pinHintBox.textContent = "Bitte die beim Erstellen gewählte Schutz-PIN (oder Admin-PIN) eingeben, um Änderungen zu speichern.";
         }
       }
 
@@ -2882,16 +4076,14 @@
           zeitraum: formatPeriodDisplay(item.typ, item.zeitraum)
         };
 
-        // Felder aus dem Archiv-Eintrag befüllen
         el.nickname.value = item.nickname || "";
         el.wohngegend.value = item.wohngegend || "";
         el.forum.value = item.forum || "";
-        el.wpTyp.value = item.wpTyp || "LWWP";
+        setSelectRobust(el.wpTyp, item.wpTyp, "LWWP");
         el.wpModell.value = item.wpModell || "";
         el.flaeche.value = item.flaeche ?? "";
         el.gebaeude.value = item.gebaeude || "";
 
-        // Select-Werte robust abgleichen
         setSelectRobust(el.verteilung, item.verteilung, "Heizkörper (HK)");
         setSelectRobust(el.messmethode, item.messmethode, "extern");
 
@@ -2908,6 +4100,7 @@
         el.aussenTemp.value = item.aussenTemp ?? "";
         el.minAt.value = item.minAt ?? "";
         el.maxAt.value = item.maxAt ?? "";
+        el.raumTemp.value = item.raumTemp ?? "";
         el.vlTemp.value = item.vlTemp ?? "";
         el.rlTemp.value = item.rlTemp ?? "";
         el.takte.value = item.takte ?? "";
@@ -2921,12 +4114,16 @@
         const normRaw = normalizePeriodRaw(normTyp, item.zeitraum);
         if (normTyp === "TAZ") el.inputDateTAZ.value = normRaw || el.inputDateTAZ.value;
         else if (normTyp === "MAZ") el.inputDateMAZ.value = normRaw || el.inputDateMAZ.value;
-        else el.inputDateJAZ.value = normRaw || el.inputDateJAZ.value;
+        else if (normTyp === "JAZ") el.inputDateJAZ.value = normRaw || el.inputDateJAZ.value;
+        else if (normTyp === "PAZ") {
+          const parsed = parsePazRange(normRaw);
+          el.inputDatePAZFrom.value = parsed.fromIso;
+          el.inputDatePAZTo.value = parsed.toIso;
+        }
 
         setPeriodType(normTyp);
 
-        // UI auf Bearbeitungsmodus umschalten
-        el.editModeBannerText.textContent = `✏️ Bearbeitungsmodus: Eintrag von ${state.editingMeta.nickname} (${state.editingMeta.zeitraum}) wird bearbeitet`;
+        el.editModeBannerText.textContent = `✏️ Bearbeitungsmodus aktiv (Eintrag von ${state.editingMeta.nickname} · ${state.editingMeta.zeitraum})`;
         el.editModeBanner.classList.remove("hidden");
         el.normalActionRow.classList.add("hidden");
         el.editActionRow.classList.remove("hidden");
@@ -2948,7 +4145,6 @@
         updatePinHintUI();
 
         if (restoreOwnStamm) {
-          // Eigene lokal gespeicherte Stammdaten wiederherstellen
           el.nickname.value = "";
           el.wohngegend.value = "";
           el.forum.value = "";
@@ -2965,25 +4161,15 @@
         updateGenerator();
       }
 
-      function setSelectRobust(selectEl, value, fallback) {
-        const opts = Array.from(selectEl.options).map(o => o.value);
-        if (opts.includes(value)) {
-          selectEl.value = value;
-          return;
-        }
-        const vLower = String(value || "").toLowerCase();
-        const match = opts.find(o => o.toLowerCase().includes(vLower) || vLower.includes(o.toLowerCase()));
-        selectEl.value = match || fallback;
-      }
-
       /* ========================================================================
-         8. Export, Erstellen (POST) & Aktualisieren (POST update)
+         9. Export & API-POST (Create / Update)
          ======================================================================== */
       function downloadPng() {
         try {
           const d = getComputedData();
           const safeNick = d.nickname.replace(/[^a-zA-Z0-9_-]/g, "_").replace(/_+/g, "_") || "User";
-          const fileName = `WP-Statistik_${d.typ}_${d.zeitraum}_${safeNick}.png`;
+          const safePer = d.zeitraum.replace(/[^a-zA-Z0-9_-]/g, "_").replace(/_+/g, "_");
+          const fileName = `WP-Statistik_${d.typ}_${safePer}_${safeNick}.png`;
           const link = document.createElement("a");
           link.download = fileName;
           link.href = el.cardCanvas.toDataURL("image/png");
@@ -2994,24 +4180,6 @@
         } catch (err) {
           showToast("Fehler beim PNG-Export.", "error");
         }
-      }
-
-      function copyForumTable() {
-        const text = el.forumTextOutput.value;
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        temp.style.position = "fixed";
-        temp.style.left = "-9999px";
-        document.body.appendChild(temp);
-        temp.select();
-        temp.setSelectionRange(0, text.length);
-
-        let ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-        document.body.removeChild(temp);
-
-        if (ok) showToast("📋 Forum-Tabelle ([code]) kopiert!", "success");
-        else showToast("Bitte Text manuell mit Strg+C kopieren.", "error");
       }
 
       function buildPayloadFields(d, pinHash) {
@@ -3047,7 +4215,8 @@
           minAt: d.minAt,
           maxAt: d.maxAt,
           kommentar: d.kommentar,
-          pinHash: pinHash
+          pinHash: pinHash,
+          raumTemp: d.raumTemp
         };
       }
 
@@ -3057,10 +4226,14 @@
           showToast("Bitte mindestens Strom- und Wärmewerte eintragen.", "error");
           return;
         }
+        if (d.typ === "PAZ" && (!el.inputDatePAZFrom.value || !el.inputDatePAZTo.value)) {
+          showToast("Bitte für PAZ Start- und Enddatum angeben.", "error");
+          return;
+        }
 
         const rawPin = el.deletePin.value.trim();
         const pinHash = rawPin ? await sha256Hex(rawPin) : "";
-        const payload = Object.assign({ action: "create" }, buildPayloadFields(d, pinHash));
+        const payload = buildPayloadFields(d, pinHash);
 
         const origText = el.btnSubmitArchive.textContent;
         el.btnSubmitArchive.disabled = true;
@@ -3081,7 +4254,7 @@
             return;
           }
           if (result && result.id && pinHash) {
-            saveMyEntry(result.id, pinHash);
+            saveMyPin(result.id, pinHash);
           }
           showToast("✅ Erfolgreich ins Community-Archiv eingetragen!", "success");
           loadArchiveData();
@@ -3101,7 +4274,7 @@
           return;
         }
 
-        const myMap = getMyEntries();
+        const myMap = getMyPins();
         const typedPin = el.deletePin.value.trim();
         let submittedPinHash = "";
 
@@ -3110,7 +4283,7 @@
         } else if (myMap[state.editingId]) {
           submittedPinHash = myMap[state.editingId];
         } else {
-          showToast("Bitte gib die beim Erstellen gewählte PIN ein.", "error");
+          showToast("Bitte gib die beim Erstellen gewählte Schutz-PIN ein.", "error");
           el.deletePin.focus();
           return;
         }
@@ -3140,8 +4313,7 @@
             await loadArchiveData();
             switchTab("archive");
           } else {
-            // Eingaben bleiben erhalten!
-            showToast(result.message || "Falsche PIN – Änderungen nicht gespeichert.", "error");
+            showToast(result.message || "Falsche Schutz-PIN – Änderungen nicht gespeichert.", "error");
           }
         } catch (err) {
           showToast("Verbindungsfehler beim Speichern der Änderungen.", "error");
@@ -3152,24 +4324,15 @@
       }
 
       /* ========================================================================
-         9. Community-Archiv: Laden, Dynamische Filter, Sortierung, KPIs
+         10. Community-Archiv: GET, Filter, Sortierung & 3-zeilige Tabelle
          ======================================================================== */
       function populateDynamicFilters(list) {
-        // Foren-Filter
         const curForum = el.fltForum.value;
         const forums = Array.from(new Set(list.map(i => (i.forum || "").trim()).filter(Boolean)))
           .sort((a, b) => a.localeCompare(b, "de"));
         el.fltForum.innerHTML = `<option value="ALL">Alle Foren</option>` +
           forums.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
         if (forums.includes(curForum)) el.fltForum.value = curForum;
-
-        // Zeitraum-Filter
-        const curZeit = el.fltZeitraum.value;
-        const zeiten = Array.from(new Set(list.map(i => i.zeitraum).filter(Boolean)))
-          .sort((a, b) => b.localeCompare(a, "de"));
-        el.fltZeitraum.innerHTML = `<option value="ALL">Alle Zeiträume</option>` +
-          zeiten.map(z => `<option value="${escapeHtml(z)}">${escapeHtml(z)}</option>`).join("");
-        if (zeiten.includes(curZeit)) el.fltZeitraum.value = curZeit;
       }
 
       async function loadArchiveData() {
@@ -3191,6 +4354,7 @@
             const waermeWW = parseNum(r.waermeWW);
             const stromGesamt = parseNum(r.stromGesamt);
             const waermeGesamt = parseNum(r.waermeGesamt);
+            const flaeche = parseNum(r.flaeche);
 
             let azGesamt = parseNum(r.azGesamt);
             if (azGesamt === null && stromGesamt && waermeGesamt) azGesamt = waermeGesamt / stromGesamt;
@@ -3206,6 +4370,10 @@
             let deltaT = parseNum(r.deltaT);
             if (deltaT === null && vlTemp !== null && rlTemp !== null) deltaT = vlTemp - rlTemp;
 
+            // Automatische rückwirkende Berechnung von kWh/m²
+            const spezWaerme = (flaeche !== null && flaeche > 0 && waermeGesamt !== null)
+              ? waermeGesamt / flaeche : null;
+
             return {
               id: String(r.id || ("row-" + i)),
               typ,
@@ -3215,7 +4383,7 @@
               forum: r.forum || "",
               wpTyp: r.wpTyp || "LWWP",
               wpModell: r.wpModell || "",
-              flaeche: parseNum(r.flaeche),
+              flaeche,
               gebaeude: r.gebaeude || "",
               verteilung: r.verteilung || "",
               messmethode: r.messmethode || "extern",
@@ -3225,12 +4393,14 @@
               waermeWW,
               stromGesamt,
               waermeGesamt,
+              spezWaerme,
               azHeizen,
               azWW,
               azGesamt,
               aussenTemp: parseNum(r.aussenTemp),
               minAt: parseNum(r.minAt),
               maxAt: parseNum(r.maxAt),
+              raumTemp: parseNum(r.raumTemp),
               vlTemp,
               rlTemp,
               deltaT,
@@ -3258,15 +4428,13 @@
       function applyArchiveFilters() {
         const q = el.fltSearch.value.trim().toLowerCase();
         const fTyp = el.fltTyp.value;
-        const fZeit = el.fltZeitraum.value;
         const fWp = el.fltWpTyp.value;
-        const fVert = el.fltVerteilung.value;
-        const fMess = el.fltMessung.value;
         const fForum = el.fltForum.value;
+        const fMess = el.fltMessung.value;
+        const fVert = el.fltVerteilung.value;
 
         const filtered = state.archiveData.filter(item => {
           if (fTyp !== "ALL" && item.typ !== fTyp) return false;
-          if (fZeit !== "ALL" && item.zeitraum !== fZeit) return false;
           if (fWp !== "ALL" && item.wpTyp !== fWp) return false;
           if (fForum !== "ALL" && (item.forum || "").trim() !== fForum) return false;
           if (fMess !== "ALL" && item.messmethode !== fMess) return false;
@@ -3276,7 +4444,7 @@
             if (fVert === "FBH" && !v.includes("fußboden") && !v.includes("fbh")) return false;
             if (fVert === "Mix" && !v.includes("mix")) return false;
             if (fVert === "Wand" && !v.includes("wand") && !v.includes("decken")) return false;
-            if (fVert === "Luft" && !v.includes("luft") && !v.includes("sonstige")) return false;
+            if (fVert === "Luft" && !v.includes("luft") && !v.includes("split")) return false;
           }
           if (q) {
             const hay = `${item.nickname} ${item.wpModell} ${item.wohngegend} ${item.forum} ${item.kommentar} ${item.zeitraum} ${item.wpTyp} ${item.zuheizung}`.toLowerCase();
@@ -3290,15 +4458,10 @@
           const va = a[k];
           const vb = b[k];
           let cmp = 0;
-          if (typeof va === "number" && typeof vb === "number") {
-            cmp = va - vb;
-          } else if (va === null && vb !== null) {
-            cmp = -1;
-          } else if (va !== null && vb === null) {
-            cmp = 1;
-          } else {
-            cmp = String(va ?? "").localeCompare(String(vb ?? ""), "de");
-          }
+          if (typeof va === "number" && typeof vb === "number") cmp = va - vb;
+          else if (va === null && vb !== null) cmp = -1;
+          else if (va !== null && vb === null) cmp = 1;
+          else cmp = String(va ?? "").localeCompare(String(vb ?? ""), "de");
           return state.sortDir === "asc" ? cmp : -cmp;
         });
 
@@ -3341,20 +4504,20 @@
         }
 
         el.archiveTableBody.innerHTML = list.map(item => {
-          const azClass = item.azGesamt === null ? "badge-int"
-            : item.azGesamt >= 4.2 ? "badge-az-high"
-            : item.azGesamt >= 3.6 ? "badge-az-mid"
-            : item.azGesamt >= 3.0 ? "badge-az-low" : "badge-az-bad";
-
+          const azSt = getAzStyle(item.azGesamt);
           const mObj = MESSMETHODEN[item.messmethode] || MESSMETHODEN.extern;
           const mClass = item.messmethode === "extern" ? "badge-ext" : (item.messmethode === "mix" ? "badge-mix" : "badge-int");
+          const typeClass = `badge-type-${item.typ}`;
 
-          const minMaxSub = (item.minAt !== null || item.maxAt !== null)
-            ? `<div style="font-size:0.71rem; color:var(--text-muted);">${item.minAt !== null ? fmtNum(item.minAt, 1) + "°" : "–"} / ${item.maxAt !== null ? fmtNum(item.maxAt, 1) + "°" : "–"}</div>`
+          const minMaxLine = (item.minAt !== null || item.maxAt !== null)
+            ? `<div style="font-size:0.7rem; color:var(--text-muted);">${item.minAt !== null ? fmtNum(item.minAt, 1) : "–"} / ${item.maxAt !== null ? fmtNum(item.maxAt, 1) : "–"} °C</div>`
+            : "";
+          const rtLine = item.raumTemp !== null
+            ? `<div style="font-size:0.71rem; color:#0369a1; font-weight:600;">RT ${fmtNum(item.raumTemp, 1)} °C</div>`
             : "";
 
           const vlRl = (item.vlTemp !== null || item.rlTemp !== null)
-            ? `${fmtNum(item.vlTemp, 1)} / ${fmtNum(item.rlTemp, 1)} °C${item.deltaT !== null ? `<div style="font-size:0.71rem; color:var(--text-muted);">ΔT ${fmtNum(item.deltaT, 1)} K</div>` : ""}`
+            ? `${fmtNum(item.vlTemp, 1)} / ${fmtNum(item.rlTemp, 1)} °C${item.deltaT !== null ? `<div style="font-size:0.7rem; color:var(--text-muted);">ΔT ${fmtNum(item.deltaT, 1)} K</div>` : ""}`
             : "–";
 
           const hasZuh = item.zuheizung && item.zuheizung !== "Keine";
@@ -3362,37 +4525,47 @@
             ? `🔥 ${escapeHtml(item.zuheizung)}`
             : `<span style="color:var(--text-muted);">Keine</span>`;
 
+          const spezHtml = item.spezWaerme !== null
+            ? `<div class="spec-line">${fmtNum(item.spezWaerme, 1)} kWh/m²</div>`
+            : "";
+
           return `
             <tr data-id="${escapeHtml(item.id)}">
               <td>
-                <span class="badge badge-type">${escapeHtml(item.typ)}</span>
+                <span class="badge ${typeClass}">${escapeHtml(item.typ)}</span>
                 <div style="font-weight:600; margin-top:2px;">${escapeHtml(formatPeriodDisplay(item.typ, item.zeitraum))}</div>
               </td>
               <td>
                 <strong>${escapeHtml(item.nickname)}</strong>
-                <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(item.wohngegend || "–")}</div>
+                <div style="font-size:0.73rem; color:var(--text-muted);">${escapeHtml(item.wohngegend || "–")}</div>
                 ${item.forum ? `<span class="badge badge-forum">${escapeHtml(item.forum)}</span>` : ""}
               </td>
               <td>
                 <span class="badge badge-wp">${escapeHtml(item.wpTyp)}</span>
-                <div style="font-size:0.78rem; margin-top:2px;">${escapeHtml(item.wpModell)}</div>
+                <div style="font-size:0.77rem; margin-top:2px;">${escapeHtml(item.wpModell)}</div>
               </td>
               <td>${escapeHtml(item.verteilung || "–")}</td>
               <td>
                 <strong>${item.aussenTemp !== null ? fmtNum(item.aussenTemp, 1) + " °C" : "–"}</strong>
-                ${minMaxSub}
+                ${minMaxLine}
+                ${rtLine}
               </td>
               <td>${vlRl}</td>
               <td>
-                ${item.stromGesamt !== null ? fmtIntOrDec(item.stromGesamt) + " kWh" : "–"}
-                <div style="font-size:0.74rem; color:var(--text-muted);">${item.waermeGesamt !== null ? fmtIntOrDec(item.waermeGesamt) + " kWh" : "–"}</div>
+                <div><strong>${item.stromGesamt !== null ? fmtIntOrDec(item.stromGesamt) + " kWh" : "–"}</strong></div>
+                <div style="font-size:0.73rem; color:var(--text-muted);">${item.waermeGesamt !== null ? fmtIntOrDec(item.waermeGesamt) + " kWh" : "–"}</div>
+                ${spezHtml}
               </td>
-              <td><span class="badge ${azClass}">${fmtNum(item.azGesamt, 2)}</span></td>
+              <td>
+                <span class="badge badge-az" style="background:${azSt.bg}; color:${azSt.text}; border-color:${azSt.border};">
+                  ${fmtNum(item.azGesamt, 2)}
+                </span>
+              </td>
               <td><span class="badge ${mClass}">${escapeHtml(mObj.short)}</span></td>
-              <td style="font-size:0.77rem; max-width:170px;">${zuhCell}</td>
+              <td style="font-size:0.76rem; max-width:165px;">${zuhCell}</td>
               <td class="actions-cell">
-                <button type="button" class="btn-icon" data-edit-id="${escapeHtml(item.id)}" title="Eintrag bearbeiten" aria-label="Eintrag bearbeiten">✏️</button>
-                <button type="button" class="btn-icon btn-icon-del" data-del-id="${escapeHtml(item.id)}" title="Eintrag löschen" aria-label="Eintrag löschen">🗑️</button>
+                <button type="button" class="btn-icon" data-edit-id="${escapeHtml(item.id)}" title="Bearbeiten" aria-label="Eintrag bearbeiten">✏️</button>
+                <button type="button" class="btn-icon btn-icon-del" data-del-id="${escapeHtml(item.id)}" title="Löschen" aria-label="Eintrag löschen">🗑️</button>
               </td>
             </tr>
           `;
@@ -3400,21 +4573,13 @@
       }
 
       /* ========================================================================
-         10. Interaktives Streudiagramm (Hover-Tooltip + Klick öffnet Details)
+         11. Interaktives Streudiagramm
          ======================================================================== */
-      function getDistColor(verteilung) {
-        const v = String(verteilung || "").toLowerCase();
-        if (v.includes("mix")) return "#0284c7";
-        if (v.includes("fußboden") || v.includes("fbh")) return "#10b981";
-        if (v.includes("heizkörper") || v.includes("hk")) return "#f97316";
-        return "#8b5cf6";
-      }
-
       function renderScatterPlot(list) {
         const canvas = el.scatterCanvas;
         const rect = canvas.parentElement.getBoundingClientRect();
         const W = Math.max(300, Math.floor(rect.width));
-        const H = Math.max(260, Math.floor(rect.height));
+        const H = Math.max(250, Math.floor(rect.height));
         const dpr = window.devicePixelRatio || 1;
 
         canvas.width = W * dpr;
@@ -3426,7 +4591,7 @@
         const pts = list.filter(i => i.aussenTemp !== null && i.azGesamt !== null);
         state.scatterPoints = [];
 
-        const pad = { top: 22, right: 24, bottom: 44, left: 48 };
+        const pad = { top: 20, right: 24, bottom: 44, left: 48 };
         const plotW = W - pad.left - pad.right;
         const plotH = H - pad.top - pad.bottom;
 
@@ -3487,15 +4652,18 @@
         pts.forEach(item => {
           const px = xToPx(item.aussenTemp);
           const py = yToPx(item.azGesamt);
+          const st = getAzStyle(item.azGesamt);
+
           ctx.beginPath();
           ctx.arc(px, py, 7.5, 0, Math.PI * 2);
-          ctx.fillStyle = getDistColor(item.verteilung);
-          ctx.globalAlpha = 0.88;
+          ctx.fillStyle = st.accent;
+          ctx.globalAlpha = 0.9;
           ctx.fill();
           ctx.globalAlpha = 1;
           ctx.lineWidth = 2;
           ctx.strokeStyle = "#ffffff";
           ctx.stroke();
+
           state.scatterPoints.push({ px, py, item });
         });
       }
@@ -3521,13 +4689,13 @@
         if (nearest) {
           const it = nearest.item;
           el.scatterTooltip.innerHTML = `
-            <strong>${escapeHtml(it.nickname)}</strong> (${escapeHtml(it.wpTyp)})<br>
+            <strong>${escapeHtml(it.nickname)}</strong> (${escapeHtml(it.typ)} · ${escapeHtml(formatPeriodDisplay(it.typ, it.zeitraum))})<br>
             ${escapeHtml(it.wpModell || "Modell k. A.")}<br>
             AZ: <strong>${fmtNum(it.azGesamt, 2)}</strong> · Ø AT: <strong>${fmtNum(it.aussenTemp, 1)} °C</strong><br>
             <span style="color:#94a3b8; font-size:0.7rem;">Klicken für Details</span>
           `;
-          el.scatterTooltip.style.left = Math.min(rect.width - 245, Math.max(10, nearest.px + 14)) + "px";
-          el.scatterTooltip.style.top = Math.max(10, nearest.py - 78) + "px";
+          el.scatterTooltip.style.left = Math.min(rect.width - 255, Math.max(10, nearest.px + 14)) + "px";
+          el.scatterTooltip.style.top = Math.max(10, nearest.py - 82) + "px";
           el.scatterTooltip.classList.remove("hidden");
         } else {
           el.scatterTooltip.classList.add("hidden");
@@ -3536,46 +4704,49 @@
 
       function handleScatterClick(evt) {
         const { nearest } = findNearestScatterPoint(evt);
-        if (nearest) {
-          openDetailModal(nearest.item);
-        }
+        if (nearest) openDetailModal(nearest.item);
       }
 
       /* ========================================================================
-         11. Detail-Modal & Lösch-Modal
+         12. Detail-Modal & Lösch-Modal
          ======================================================================== */
       function openDetailModal(item) {
         state.selectedModalEntry = item;
         el.modalTitle.textContent = `${item.wpTyp} · ${item.typ} ${formatPeriodDisplay(item.typ, item.zeitraum)}`;
-        el.modalSubtitle.textContent = [`@${item.nickname}`, item.wohngegend, item.forum, item.wpModell].filter(Boolean).join(" · ");
+        el.modalSubtitle.textContent = [`@${item.nickname}`, item.wohngegend, item.forum, item.wpModell].filter(Boolean).join(" • ");
 
+        const azSt = getAzStyle(item.azGesamt);
         const mObj = MESSMETHODEN[item.messmethode] || MESSMETHODEN.extern;
         const minMaxStr = (item.minAt !== null || item.maxAt !== null)
           ? `Min ${fmtNum(item.minAt, 1)} °C / Max ${fmtNum(item.maxAt, 1)} °C`
           : "–";
-
-        const spezW = (item.flaeche && item.waermeGesamt !== null)
-          ? `${fmtNum(item.waermeGesamt / item.flaeche, 1)} kWh/m²`
-          : "–";
+        const spezW = item.spezWaerme !== null ? `${fmtNum(item.spezWaerme, 1)} kWh/m²` : "–";
 
         const details = [
-          ["AZ Gesamt", fmtNum(item.azGesamt, 2)],
           ["AZ Heizen / Warmwasser", `${fmtNum(item.azHeizen, 2)} / ${fmtNum(item.azWW, 2)}`],
           ["Strom Gesamt (H / WW)", `${item.stromGesamt !== null ? fmtIntOrDec(item.stromGesamt) + " kWh" : "–"} (${fmtIntOrDec(item.stromHeizen)} / ${fmtIntOrDec(item.stromWW)})`],
           ["Wärme Gesamt (H / WW)", `${item.waermeGesamt !== null ? fmtIntOrDec(item.waermeGesamt) + " kWh" : "–"} (${fmtIntOrDec(item.waermeHeizen)} / ${fmtIntOrDec(item.waermeWW)})`],
-          ["Ø Außentemperatur", item.aussenTemp !== null ? `${fmtNum(item.aussenTemp, 1)} °C` : "–"],
-          ["Kältester / Wärmster Tag", minMaxStr],
-          ["Ø Vorlauf / Rücklauf", item.vlTemp !== null || item.rlTemp !== null ? `${fmtNum(item.vlTemp, 1)} / ${fmtNum(item.rlTemp, 1)} °C${item.deltaT !== null ? ` (ΔT ${fmtNum(item.deltaT, 1)} K)` : ""}` : "–"],
           ["Spez. Wärmebedarf", spezW],
+          ["Ø Außentemperatur", item.aussenTemp !== null ? `${fmtNum(item.aussenTemp, 1)} °C` : "–"],
+          ["Kältester / Wärmster Tag (AT)", minMaxStr],
+          ["Ø Raumtemperatur (RT)", item.raumTemp !== null ? `${fmtNum(item.raumTemp, 1)} °C` : "–"],
+          ["Ø Vorlauf / Rücklauf (ΔT)", item.vlTemp !== null || item.rlTemp !== null ? `${fmtNum(item.vlTemp, 1)} / ${fmtNum(item.rlTemp, 1)} °C${item.deltaT !== null ? ` (ΔT ${fmtNum(item.deltaT, 1)} K)` : ""}` : "–"],
           ["Wohnfläche & Verteilung", `${item.flaeche ? fmtIntOrDec(item.flaeche) + " m²" : "–"} · ${item.verteilung || "–"}`],
           ["Gebäude / Baujahr", item.gebaeude || "–"],
           ["Messmethode", mObj.label],
-          ["Takte / Abtauungen", `${item.takte !== null ? fmtIntOrDec(item.takte) : "–"} / ${item.abtauungen !== null ? fmtIntOrDec(item.abtauungen) : "–"}`],
+          ["Takte / Abtauzyklen", `${item.takte !== null ? fmtIntOrDec(item.takte) : "–"} / ${item.abtauungen !== null ? fmtIntOrDec(item.abtauungen) : "–"}`],
           ["Forum", item.forum || "–"],
           ["Zuheizung", item.zuheizung + (item.zuheizungHinweis ? ` (${item.zuheizungHinweis})` : "")]
         ];
 
-        let html = details.map(([k, v]) => `
+        let html = `
+          <div class="detail-item" style="background:${azSt.bg}; border-color:${azSt.border};">
+            <span style="color:${azSt.text};">AZ Gesamt (${escapeHtml(azSt.label)})</span>
+            <strong style="font-size:1.35rem; color:${azSt.text};">${fmtNum(item.azGesamt, 2)}</strong>
+          </div>
+        `;
+
+        html += details.map(([k, v]) => `
           <div class="detail-item">
             <span>${escapeHtml(k)}</span>
             <strong>${escapeHtml(v)}</strong>
@@ -3602,13 +4773,13 @@
         el.delPinInput.type = "password";
         el.btnToggleDelPinEye.textContent = "👁️";
 
-        const myMap = getMyEntries();
+        const myMap = getMyPins();
         const hasOwnHash = Boolean(myMap[String(item.id)]);
 
         el.delOwnEntryBox.classList.toggle("hidden", !hasOwnHash);
         el.delPinLabel.textContent = hasOwnHash
-          ? "Optional: Andere PIN eingeben (leer lassen für gespeicherte Browser-PIN)"
-          : "Beim Erstellen gewählte PIN eingeben";
+          ? "Optional: Andere / Admin-PIN eingeben (leer lassen für Browser-PIN)"
+          : "Beim Erstellen gewählte Schutz-PIN eingeben";
 
         el.deleteModal.classList.remove("hidden");
       }
@@ -3617,7 +4788,7 @@
         const item = state.deleteTargetEntry;
         if (!item) return;
 
-        const myMap = getMyEntries();
+        const myMap = getMyPins();
         const typedPin = el.delPinInput.value.trim();
         let pinHash = "";
 
@@ -3626,7 +4797,7 @@
         } else if (myMap[String(item.id)]) {
           pinHash = myMap[String(item.id)];
         } else {
-          showToast("Bitte Lösch-PIN eingeben.", "error");
+          showToast("Bitte Schutz-PIN eingeben.", "error");
           el.delPinInput.focus();
           return;
         }
@@ -3646,242 +4817,8 @@
           const data = await res.json().catch(() => ({}));
 
           if (data && data.status === "ok") {
-            removeMyEntry(item.id);
+            removeMyPin(item.id);
             if (state.editingId === String(item.id)) exitEditMode(true);
             el.deleteModal.classList.add("hidden");
             el.detailModal.classList.add("hidden");
-            showToast("🗑️ Eintrag erfolgreich gelöscht.", "success");
-            loadArchiveData();
-          } else {
-            showToast(data.message || "Falsche Lösch-PIN.", "error");
-          }
-        } catch (err) {
-          showToast("Fehler beim Löschen. Bitte später erneut versuchen.", "error");
-        } finally {
-          el.btnConfirmDelete.disabled = false;
-          el.btnConfirmDelete.textContent = orig;
-        }
-      }
-
-      /* ========================================================================
-         12. Navigation, Umschalter & Event-Listener
-         ======================================================================== */
-      function switchTab(tab) {
-        state.activeTab = tab;
-        const isGen = tab === "generator";
-        el.tabGeneratorBtn.classList.toggle("active", isGen);
-        el.tabArchiveBtn.classList.toggle("active", !isGen);
-        el.viewGenerator.classList.toggle("hidden", !isGen);
-        el.viewArchive.classList.toggle("hidden", isGen);
-        if (!isGen) requestAnimationFrame(() => renderScatterPlot(state.filteredArchive));
-      }
-
-      function setPeriodType(type) {
-        state.periodType = type;
-        [el.btnTypeTAZ, el.btnTypeMAZ, el.btnTypeJAZ].forEach(b => {
-          b.classList.toggle("active", b.dataset.type === type);
-        });
-        el.wrapDateTAZ.classList.toggle("hidden", type !== "TAZ");
-        el.wrapDateMAZ.classList.toggle("hidden", type !== "MAZ");
-        el.wrapDateJAZ.classList.toggle("hidden", type !== "JAZ");
-        el.lblMesswerteTyp.textContent = type;
-        updateGenerator();
-      }
-
-      function setInputMode(mode) {
-        state.inputMode = mode;
-        const isSplit = mode === "split";
-        el.btnModeSplit.classList.toggle("active", isSplit);
-        el.btnModeTotal.classList.toggle("active", !isSplit);
-        el.wrapSplitInputs.classList.toggle("hidden", !isSplit);
-        el.wrapTotalInputs.classList.toggle("hidden", isSplit);
-        updateGenerator();
-      }
-
-      // Tabs
-      el.tabGeneratorBtn.addEventListener("click", () => switchTab("generator"));
-      el.tabArchiveBtn.addEventListener("click", () => switchTab("archive"));
-
-      // Zeitraum
-      [el.btnTypeTAZ, el.btnTypeMAZ, el.btnTypeJAZ].forEach(b => {
-        b.addEventListener("click", () => setPeriodType(b.dataset.type));
-      });
-      [el.inputDateTAZ, el.inputDateMAZ, el.inputDateJAZ].forEach(i => {
-        i.addEventListener("input", updateGenerator);
-        i.addEventListener("change", updateGenerator);
-      });
-
-      // Messmodus
-      el.btnModeSplit.addEventListener("click", () => setInputMode("split"));
-      el.btnModeTotal.addEventListener("click", () => setInputMode("total"));
-
-      // Stammdaten
-      STAMM_FIELDS.forEach(k => {
-        const ev = el[k].tagName === "SELECT" ? "change" : "input";
-        el[k].addEventListener(ev, () => {
-          saveStammdaten();
-          updateGenerator();
-        });
-      });
-
-      el.btnResetStamm.addEventListener("click", () => {
-        if (!state.editingId) {
-          try { localStorage.removeItem(STORAGE_KEY_STAMM); } catch (e) {}
-        }
-        el.nickname.value = "";
-        el.wohngegend.value = "";
-        el.forum.value = "";
-        el.wpTyp.value = "LWWP";
-        el.wpModell.value = "";
-        el.flaeche.value = "";
-        el.gebaeude.value = "";
-        el.verteilung.value = "Heizkörper (HK)";
-        el.messmethode.value = "extern";
-        updateGenerator();
-        showToast("Stammdaten zurückgesetzt.");
-      });
-
-      // Messwerte & Chips
-      VALUE_FIELDS.forEach(k => el[k].addEventListener("input", updateGenerator));
-
-      el.zuheizungChips.addEventListener("change", evt => {
-        const inp = evt.target;
-        if (inp.tagName !== "INPUT") return;
-        inp.closest(".chip-label").classList.toggle("active", inp.checked);
-        updateGenerator();
-      });
-
-      el.btnClearValues.addEventListener("click", () => {
-        VALUE_FIELDS.forEach(k => { el[k].value = ""; });
-        setSelectedZuheizung("");
-        updateGenerator();
-        showToast("Messwerte geleert.");
-      });
-
-      // PIN Sichtbarkeit
-      el.btnTogglePinEye.addEventListener("click", () => {
-        const isPw = el.deletePin.type === "password";
-        el.deletePin.type = isPw ? "text" : "password";
-        el.btnTogglePinEye.textContent = isPw ? "🙈" : "👁️";
-      });
-      el.btnToggleDelPinEye.addEventListener("click", () => {
-        const isPw = el.delPinInput.type === "password";
-        el.delPinInput.type = isPw ? "text" : "password";
-        el.btnToggleDelPinEye.textContent = isPw ? "🙈" : "👁️";
-      });
-
-      // Theme
-      el.themeLightBtn.addEventListener("click", () => {
-        state.theme = "light";
-        el.themeLightBtn.classList.add("active");
-        el.themeDarkBtn.classList.remove("active");
-        updateGenerator();
-      });
-      el.themeDarkBtn.addEventListener("click", () => {
-        state.theme = "dark";
-        el.themeDarkBtn.classList.add("active");
-        el.themeLightBtn.classList.remove("active");
-        updateGenerator();
-      });
-
-      // Export & Archiv-Submit / Update
-      el.btnDownloadPng.addEventListener("click", downloadPng);
-      el.btnCopyForum.addEventListener("click", copyForumTable);
-      el.btnSubmitArchive.addEventListener("click", submitNewToArchive);
-      el.btnSaveEditArchive.addEventListener("click", saveEditedEntry);
-      el.btnCancelEditBanner.addEventListener("click", () => {
-        exitEditMode(true);
-        showToast("Bearbeitung abgebrochen.");
-      });
-      el.btnCancelEditAction.addEventListener("click", () => {
-        exitEditMode(true);
-        showToast("Bearbeitung abgebrochen.");
-      });
-
-      // Archiv-Filter & Sortierung
-      [el.fltTyp, el.fltZeitraum, el.fltWpTyp, el.fltVerteilung, el.fltMessung, el.fltForum].forEach(s => {
-        s.addEventListener("change", applyArchiveFilters);
-      });
-      el.fltSearch.addEventListener("input", applyArchiveFilters);
-      el.btnRefreshArchive.addEventListener("click", loadArchiveData);
-      el.btnResetFilters.addEventListener("click", () => {
-        el.fltSearch.value = "";
-        el.fltTyp.value = "ALL";
-        el.fltZeitraum.value = "ALL";
-        el.fltWpTyp.value = "ALL";
-        el.fltVerteilung.value = "ALL";
-        el.fltMessung.value = "ALL";
-        el.fltForum.value = "ALL";
-        applyArchiveFilters();
-      });
-
-      el.archiveTable.querySelectorAll("th[data-sort]").forEach(th => {
-        th.addEventListener("click", () => {
-          const key = th.dataset.sort;
-          if (state.sortKey === key) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
-          else { state.sortKey = key; state.sortDir = "desc"; }
-          applyArchiveFilters();
-        });
-      });
-
-      el.archiveTableBody.addEventListener("click", evt => {
-        const editBtn = evt.target.closest("button[data-edit-id]");
-        if (editBtn) {
-          evt.stopPropagation();
-          const found = state.filteredArchive.find(i => String(i.id) === editBtn.dataset.editId);
-          if (found) enterEditMode(found);
-          return;
-        }
-        const delBtn = evt.target.closest("button[data-del-id]");
-        if (delBtn) {
-          evt.stopPropagation();
-          const found = state.filteredArchive.find(i => String(i.id) === delBtn.dataset.delId);
-          if (found) openDeleteModal(found);
-          return;
-        }
-        const tr = evt.target.closest("tr[data-id]");
-        if (!tr) return;
-        const found = state.filteredArchive.find(i => String(i.id) === tr.dataset.id);
-        if (found) openDetailModal(found);
-      });
-
-      // Streudiagramm Events
-      el.scatterCanvas.addEventListener("mousemove", handleScatterHover);
-      el.scatterCanvas.addEventListener("click", handleScatterClick);
-      el.scatterCanvas.addEventListener("mouseleave", () => el.scatterTooltip.classList.add("hidden"));
-      window.addEventListener("resize", () => {
-        if (state.activeTab === "archive") renderScatterPlot(state.filteredArchive);
-      });
-
-      // Detail-Modal Events
-      const closeDetail = () => el.detailModal.classList.add("hidden");
-      el.modalCloseBtn.addEventListener("click", closeDetail);
-      el.modalCloseBtn2.addEventListener("click", closeDetail);
-      el.detailModal.addEventListener("click", evt => { if (evt.target === el.detailModal) closeDetail(); });
-      el.btnEditFromDetail.addEventListener("click", () => {
-        if (state.selectedModalEntry) enterEditMode(state.selectedModalEntry);
-      });
-      el.btnDeleteFromDetail.addEventListener("click", () => {
-        if (state.selectedModalEntry) openDeleteModal(state.selectedModalEntry);
-      });
-
-      // Lösch-Modal Events
-      const closeDelete = () => el.deleteModal.classList.add("hidden");
-      el.delModalCloseBtn.addEventListener("click", closeDelete);
-      el.delModalCancelBtn.addEventListener("click", closeDelete);
-      el.deleteModal.addEventListener("click", evt => { if (evt.target === el.deleteModal) closeDelete(); });
-      el.btnConfirmDelete.addEventListener("click", confirmDeleteEntry);
-
-      /* ========================================================================
-         13. Initialisierung
-         ======================================================================== */
-      initDefaultDates();
-      loadStammdaten();
-      setPeriodType("MAZ");
-      setInputMode("split");
-      updatePinHintUI();
-      loadArchiveData();
-    })();
-  </script>
-</body>
-</html>
+            showToast("🗑️
