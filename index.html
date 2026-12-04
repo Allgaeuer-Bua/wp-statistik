@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WP-Statistik &amp; Community-Archiv (v1.2)</title>
+  <title>WP-Statistik &amp; Community-Archiv (v1.3)</title>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & BASIS-LAYOUT
@@ -21,6 +21,7 @@
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --primary-soft: #eff6ff;
+      --primary-border: #93c5fd;
       --success: #16a34a;
       --success-hover: #15803d;
       --danger: #dc2626;
@@ -32,7 +33,6 @@
       --radius-md: 12px;
       --radius-lg: 16px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
@@ -49,6 +49,7 @@
       color: var(--text);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .hidden {
@@ -251,6 +252,7 @@
       padding: 1.1rem;
       box-shadow: var(--shadow-sm);
       margin-bottom: 1rem;
+      min-width: 0;
     }
 
     .panel:last-child {
@@ -346,7 +348,6 @@
     }
 
     .code-box {
-      position: relative;
       background: #0f172a;
       color: #e2e8f0;
       border-radius: var(--radius-sm);
@@ -399,7 +400,7 @@
     }
 
     /* ==========================================================================
-       5. FORMULAR-ELEMENTE & BUTTONS
+       5. FORMULAR-ELEMENTE, CHIPS & BUTTONS
        ========================================================================== */
     .form-grid {
       display: grid;
@@ -479,15 +480,25 @@
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
-    .seg-control {
+    /* 5 Typ-Buttons (TAZ, WAZ, MAZ, JAZ, PAZ) */
+    .seg-control-5 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.4rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.38rem;
       margin-bottom: 0.85rem;
     }
 
+    @media (min-width: 520px) {
+      .seg-control-5 {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
     .seg-control-2 {
+      display: grid;
       grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
     }
 
     .seg-btn {
@@ -495,13 +506,14 @@
       background: var(--bg-subtle);
       color: var(--text-sec);
       font-family: inherit;
-      font-size: 0.79rem;
+      font-size: 0.77rem;
       font-weight: 700;
-      padding: 0.52rem 0.4rem;
+      padding: 0.52rem 0.35rem;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.15s ease;
       text-align: center;
+      white-space: nowrap;
     }
 
     .seg-btn:hover {
@@ -514,6 +526,20 @@
       border-color: var(--primary);
       color: #ffffff;
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .waz-preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      color: #0e7490;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.36rem 0.65rem;
+      border-radius: 8px;
+      margin-top: 0.35rem;
     }
 
     .info-box-warn {
@@ -536,6 +562,40 @@
       color: #0369a1;
       font-size: 0.71rem;
       font-weight: 800;
+    }
+
+    /* Klickbare Foren-Chips (Mehrfachauswahl) */
+    .forum-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .forum-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.34rem 0.64rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    .forum-chip:hover {
+      border-color: #8b5cf6;
+      color: #5b21b6;
+    }
+
+    .forum-chip.active {
+      background: #f5f3ff;
+      border-color: #7c3aed;
+      color: #5b21b6;
+      box-shadow: inset 0 0 0 1px #7c3aed;
     }
 
     .checkbox-group {
@@ -602,7 +662,7 @@
 
     .btn-sm {
       font-size: 0.74rem;
-      padding: 0.34rem 0.64rem;
+      padding: 0.36rem 0.66rem;
       border-radius: 7px;
     }
 
@@ -613,6 +673,16 @@
 
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
+    }
+
+    .btn-primary-soft {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-hover);
+    }
+
+    .btn-primary-soft:hover:not(:disabled) {
+      background: #dbeafe;
     }
 
     .btn-success {
@@ -733,34 +803,230 @@
     }
 
     /* ==========================================================================
-       7. COMMUNITY-ARCHIV: FILTER, STREUDIAGRAMM, LEGENDE & TABELLE
+       7. COMMUNITY-ARCHIV: ZWEISTUFIGER FILTER, DIAGRAMM & TABELLE
        ========================================================================== */
-    .filter-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.65rem;
+    .filter-step {
+      margin-bottom: 0.85rem;
     }
 
-    @media (min-width: 600px) {
-      .filter-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .step-label {
+      font-size: 0.71rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.42rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .step-hint {
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .type-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .type-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 0.44rem 0.72rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .type-pill:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .type-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .pill-count {
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 0.04rem 0.4rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .type-pill.active .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .period-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.68rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .period-chip {
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.36rem 0.64rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      transition: all 0.14s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .period-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .period-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .period-chip.chip-all {
+      border-style: dashed;
+    }
+
+    .period-chip.chip-all.active {
+      border-style: solid;
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .date-range-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .date-range-row .field {
+      flex: 1 1 135px;
+      min-width: 130px;
+    }
+
+    .extra-filter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    @media (min-width: 580px) {
+      .extra-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (min-width: 1024px) {
-      .filter-grid {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+      .extra-filter-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
+    }
+
+    .utility-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sync-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sec);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sync-toggle input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .chart-status-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #1e40af;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.24rem 0.62rem;
+      border-radius: 999px;
+      line-height: 1.3;
     }
 
     .scatter-wrap {
       position: relative;
       width: 100%;
-      height: 290px;
+      height: 310px;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .scatter-wrap {
+        height: 340px;
+      }
     }
 
     #scatterCanvas {
@@ -768,20 +1034,31 @@
       height: 100%;
       display: block;
       cursor: crosshair;
+      touch-action: manipulation;
     }
 
     .scatter-tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.96);
       color: #f8fafc;
-      padding: 0.5rem 0.7rem;
-      border-radius: 8px;
+      padding: 0.52rem 0.72rem;
+      border-radius: 9px;
       font-size: 0.75rem;
-      line-height: 1.4;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      line-height: 1.42;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       max-width: 260px;
       z-index: 10;
+    }
+
+    .chart-footnote {
+      margin: 0.5rem 0 0 0;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
     .legend-bar {
@@ -818,6 +1095,17 @@
       margin: 0;
     }
 
+    .unsync-notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+    }
+
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -829,7 +1117,7 @@
     .archive-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1040px;
+      min-width: 1060px;
       font-size: 0.8rem;
     }
 
@@ -871,6 +1159,15 @@
       background: #f8fafc;
     }
 
+    .archive-table tbody tr.row-highlighted {
+      background: #eff6ff;
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .archive-table tbody tr.row-outside-chart {
+      opacity: 0.62;
+    }
+
     .archive-table tbody tr:last-child td {
       border-bottom: none;
     }
@@ -889,6 +1186,7 @@
     }
 
     .badge-typ-TAZ { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .badge-typ-WAZ { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
     .badge-typ-MAZ { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
     .badge-typ-JAZ { background: #ede9fe; color: #5b21b6; border-color: #c4b5fd; }
     .badge-typ-PAZ { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
@@ -897,8 +1195,8 @@
       background: #f5f3ff;
       color: #6d28d9;
       border-color: #ddd6fe;
-      font-size: 0.66rem;
-      padding: 0.08rem 0.42rem;
+      font-size: 0.65rem;
+      padding: 0.08rem 0.4rem;
     }
 
     .az-badge {
@@ -919,7 +1217,7 @@
 
     .action-icons {
       display: inline-flex;
-      gap: 0.32rem;
+      gap: 0.28rem;
     }
 
     .icon-btn {
@@ -1109,9 +1407,9 @@
         <div>
           <div class="brand-title-row">
             <h1>WP-Statistik &amp; Community-Archiv</h1>
-            <span class="version-badge">v1.2</span>
+            <span class="version-badge">v1.3</span>
           </div>
-          <p class="brand-sub">Einheitliche TAZ · MAZ · JAZ · PAZ Karten, Foren-Tabellen &amp; Vergleichsarchiv</p>
+          <p class="brand-sub">Einheitliche TAZ · WAZ · MAZ · JAZ · PAZ Karten, Foren-Tabellen &amp; Vergleichsarchiv</p>
         </div>
       </div>
 
@@ -1166,7 +1464,7 @@
                   <span>Textblock, JSON oder Magischen Link einfügen</span>
                   <span class="field-hint">kWh, °C, Kommas werden automatisch bereinigt</span>
                 </label>
-                <textarea id="inSmartImport" rows="5" placeholder="zeitraum: 2026-11&#10;stromHeizen: 412,5 kWh&#10;waermeHeizen: 1785 kWh&#10;aussenTemp: 3,8 °C"></textarea>
+                <textarea id="inSmartImport" rows="5" placeholder="typ: MAZ&#10;zeitraum: 2026-11&#10;stromHeizen: 412,5 kWh&#10;waermeHeizen: 1785 kWh&#10;aussenTemp: 3,8 °C"></textarea>
               </div>
 
               <div class="btn-row">
@@ -1188,8 +1486,8 @@
                     <tr><th>Schlüssel / URL-Parameter</th><th>Beschreibung &amp; Beispiel</th></tr>
                   </thead>
                   <tbody>
-                    <tr><td><code>typ</code></td><td><code>TAZ</code>, <code>MAZ</code>, <code>JAZ</code> oder <code>PAZ</code></td></tr>
-                    <tr><td><code>zeitraum</code></td><td><code>2026-11</code> (MAZ), <code>2026-11-15</code> (TAZ), <code>2026</code> (JAZ)</td></tr>
+                    <tr><td><code>typ</code></td><td><code>TAZ</code>, <code>WAZ</code>, <code>MAZ</code>, <code>JAZ</code> oder <code>PAZ</code></td></tr>
+                    <tr><td><code>zeitraum</code></td><td><code>2026-11</code> (MAZ), <code>2026-KW49</code> / <code>2026-W49</code> (WAZ), <code>2026-11-15</code> (TAZ), <code>2026</code> (JAZ)</td></tr>
                     <tr><td><code>zeitraumVon</code> / <code>zeitraumBis</code></td><td>Für PAZ, z. B. <code>2025-05-01</code> &amp; <code>2026-04-30</code></td></tr>
                     <tr><td><code>stromHeizen</code> / <code>waermeHeizen</code></td><td>Strom &amp; erzeugte Wärme Heizen (kWh)</td></tr>
                     <tr><td><code>stromWW</code> / <code>waermeWW</code></td><td>Strom &amp; erzeugte Wärme Warmwasser (kWh)</td></tr>
@@ -1270,15 +1568,16 @@ log('WP-Statistik Link: ' + link);</pre>
             </div>
           </div>
 
-          <!-- 2. Typ & Zeitraum -->
+          <!-- 2. Typ & Zeitraum (5 Typen: TAZ, WAZ, MAZ, JAZ, PAZ) -->
           <div class="panel">
             <div class="panel-header">
               <h2 class="panel-title">📅 Typ &amp; Zeitraum</h2>
               <span class="panel-subtitle">Auswertungsart wählen</span>
             </div>
 
-            <div class="seg-control" role="group" aria-label="Auswertungstyp">
+            <div class="seg-control-5" role="group" aria-label="Auswertungstyp">
               <button type="button" class="seg-btn" id="btnTypTAZ" data-typ="TAZ">TAZ (Tag)</button>
+              <button type="button" class="seg-btn" id="btnTypWAZ" data-typ="WAZ">WAZ (Woche)</button>
               <button type="button" class="seg-btn active" id="btnTypMAZ" data-typ="MAZ">MAZ (Monat)</button>
               <button type="button" class="seg-btn" id="btnTypJAZ" data-typ="JAZ">JAZ (Jahr)</button>
               <button type="button" class="seg-btn" id="btnTypPAZ" data-typ="PAZ">PAZ (Periode)</button>
@@ -1287,6 +1586,20 @@ log('WP-Statistik Link: ' + link);</pre>
             <div id="wrapDateTAZ" class="field hidden">
               <label for="inDateTAZ">Datum (Tag)</label>
               <input type="date" id="inDateTAZ">
+            </div>
+
+            <div id="wrapDateWAZ" class="hidden">
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label for="inDateWAZYear">Jahr</label>
+                  <input type="number" id="inDateWAZYear" min="2000" max="2099" step="1" placeholder="z. B. 2026">
+                </div>
+                <div class="field">
+                  <label for="inDateWAZWeek">Kalenderwoche (KW)</label>
+                  <select id="inDateWAZWeek"></select>
+                </div>
+              </div>
+              <div id="wazRangePreview" class="waz-preview-pill">📆 2026-KW49</div>
             </div>
 
             <div id="wrapDateMAZ" class="field">
@@ -1332,9 +1645,13 @@ log('WP-Statistik Link: ' + link);</pre>
                 <input type="text" id="inWohngegend" placeholder="z. B. Region / PLZ-Bereich" maxlength="50">
               </div>
 
-              <div class="field">
-                <label for="inForum">Forum <span class="field-hint">(optional)</span></label>
-                <input type="text" id="inForum" placeholder="z. B. Photovoltaikforum, HTD" maxlength="40">
+              <!-- Foren-Auswahl als klickbare Chips + Freitext -->
+              <div class="field field-full">
+                <label for="inForumCustom">
+                  <span>Forum / Community <span class="field-hint">(Mehrfachauswahl möglich)</span></span>
+                </label>
+                <div id="forumChipsContainer" class="forum-chips-wrap" role="group" aria-label="Foren auswählen"></div>
+                <input type="text" id="inForumCustom" placeholder="Weitere Foren / Sonstiges (optional, kommagetrennt)" maxlength="100">
               </div>
 
               <div class="field">
@@ -1374,7 +1691,7 @@ log('WP-Statistik Link: ' + link);</pre>
                 </select>
               </div>
 
-              <div class="field field-full">
+              <div class="field">
                 <label for="inMessmethode">Messmethode</label>
                 <select id="inMessmethode">
                   <option value="extern">Externer WMZ &amp; Stromzähler (sehr genau)</option>
@@ -1392,14 +1709,15 @@ log('WP-Statistik Link: ' + link);</pre>
               <span class="panel-subtitle">Arbeitszahlen werden live berechnet</span>
             </div>
 
-            <div class="seg-control seg-control-2" role="group" aria-label="Erfassungsmodus">
+            <div class="seg-control-2" role="group" aria-label="Erfassungsmodus">
               <button type="button" id="btnModeSplit" class="seg-btn active">Getrennt (Heizen + WW)</button>
               <button type="button" id="btnModeTotal" class="seg-btn">Nur Gesamtwerte</button>
             </div>
 
             <div class="info-box-warn">
               <strong>⚠️ Hinweis zur Wärmemenge:</strong> Bitte immer die <strong>erzeugte Gesamtwärme</strong> (wie beim externen WMZ) eintragen.
-              Bei manchen Herstellern (z. B. <strong>Vaillant</strong>) zeigt die App nur den <em>Umweltertrag</em> an – hier bitte <strong>Umweltertrag + Stromverbrauch addieren</strong>, sonst liegt die AZ um genau 1,0 zu niedrig.
+              In der Hersteller-App (z. B. myVAILLANT) ist dieser Wert in der Regel bereits aufsummiert – dort einfach direkt die <strong>„Erzeugte Wärme“</strong> übernehmen.
+              Wer seine Daten hingegen direkt an der <strong>Hydraulikstation / am Regler</strong> oder per <strong>eBUS / ebusd</strong> ausliest, bekommt meist nur den reinen <em>Umweltertrag</em> – hier bitte <strong>Umweltertrag + Stromverbrauch addieren</strong>, sonst liegt die AZ um ca. 1,0 zu niedrig.
             </div>
 
             <!-- Getrennte Eingabe -->
@@ -1487,10 +1805,10 @@ log('WP-Statistik Link: ' + link);</pre>
             <div class="field" style="margin-bottom:0.75rem;">
               <label>Zuheizung im Zeitraum <span class="field-hint">(optional)</span></label>
               <div class="checkbox-group" id="zuheizungGroup">
-                <label class="chip-check"><input type="checkbox" value="Kachelofen/Holzofen"> Kachelofen/Holzofen</label>
-                <label class="chip-check"><input type="checkbox" value="Split-Klima"> Split-Klima</label>
+                <label class="chip-check"><input type="checkbox" value="Kachelofen / Holzofen"> Kachelofen / Holzofen</label>
+                <label class="chip-check"><input type="checkbox" value="Klimaanlage (Split)"> Klimaanlage (Split)</label>
                 <label class="chip-check"><input type="checkbox" value="Heizstab"> Heizstab</label>
-                <label class="chip-check"><input type="checkbox" value="Gas/Öl Hybrid"> Gas/Öl Hybrid</label>
+                <label class="chip-check"><input type="checkbox" value="Gas / Öl Hybrid"> Gas / Öl Hybrid</label>
                 <label class="chip-check"><input type="checkbox" value="Solarthermie"> Solarthermie</label>
               </div>
             </div>
@@ -1540,11 +1858,11 @@ log('WP-Statistik Link: ' + link);</pre>
     </section>
 
     <!-- ======================================================================
-         TAB 2: COMMUNITY-ARCHIV
+         TAB 2: COMMUNITY-ARCHIV (ZWEISTUFIGER FILTER + DIAGRAMM + TABELLE)
          ====================================================================== -->
     <section id="viewArchive" class="hidden" aria-label="Community-Archiv">
 
-      <!-- Filterleiste -->
+      <!-- Zweistufige Filter-Card -->
       <div class="panel">
         <div class="panel-header">
           <div>
@@ -1552,23 +1870,32 @@ log('WP-Statistik Link: ' + link);</pre>
             <div id="archiveStatus" class="status-line">Bereit zum Laden…</div>
           </div>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button type="button" id="btnResetFilters" class="btn btn-ghost btn-sm">Filter zurücksetzen</button>
+            <button type="button" id="btnResetSmartDefault" class="btn btn-primary-soft btn-sm">↺ Standard (Aktuelle MAZ)</button>
+            <button type="button" id="btnShowAllArchive" class="btn btn-ghost btn-sm">🌐 Alles anzeigen</button>
             <button type="button" id="btnRefreshArchive" class="btn btn-primary btn-sm">🔄 Aktualisieren</button>
           </div>
         </div>
 
-        <div class="filter-grid">
-          <div class="field">
-            <label for="fltTyp">Typ</label>
-            <select id="fltTyp">
-              <option value="ALL">Alle (TAZ/MAZ/JAZ/PAZ)</option>
-              <option value="TAZ">TAZ (Tag)</option>
-              <option value="MAZ">MAZ (Monat)</option>
-              <option value="JAZ">JAZ (Jahr)</option>
-              <option value="PAZ">PAZ (Periode)</option>
-            </select>
+        <!-- Stufe 1: Auswertungs-Typ -->
+        <div class="filter-step">
+          <div class="step-label">
+            <span>1. Auswertungs-Typ wählen</span>
+            <span class="step-hint">Smart-Default: MAZ · aktuellster Monat mit Einträgen</span>
           </div>
+          <div id="archiveTypePills" class="type-pills" role="group" aria-label="Auswertungstyp filtern"></div>
+        </div>
 
+        <!-- Stufe 2: Dynamische Zeitraum-Chips -->
+        <div class="filter-step">
+          <div class="step-label">
+            <span id="archivePeriodLabel">2. Zeitraum eingrenzen</span>
+            <span id="archivePeriodHint" class="step-hint">Mehrfachauswahl möglich zum direkten Vergleichen</span>
+          </div>
+          <div id="archivePeriodControls" class="period-box"></div>
+        </div>
+
+        <!-- Zusatzfilter (WP-Typ, Verteilung, Messung, Forum, Suche) -->
+        <div class="extra-filter-grid">
           <div class="field">
             <label for="fltWpTyp">WP-Typ</label>
             <select id="fltWpTyp">
@@ -1615,17 +1942,30 @@ log('WP-Statistik Link: ' + link);</pre>
             <input type="text" id="fltSearch" placeholder="Nickname, Modell, Region…">
           </div>
         </div>
+
+        <!-- Sync-Leiste -->
+        <div class="utility-bar">
+          <label class="sync-toggle">
+            <input type="checkbox" id="chkSyncTable" checked>
+            <span id="syncToggleLabel">Tabelle mit Diagramm-Filter synchronisieren</span>
+          </label>
+          <button type="button" id="btnClearExtraFilters" class="btn btn-ghost btn-sm">Zusatzfilter leeren</button>
+        </div>
       </div>
 
       <!-- Streudiagramm -->
       <div class="panel">
         <div class="panel-header">
           <h2 class="panel-title">📈 Vergleichsdiagramm: AZ Gesamt vs. Ø Außentemperatur</h2>
-          <span class="panel-subtitle">Punkt anklicken für alle Details</span>
+          <span id="chartStatusBadge" class="chart-status-badge">Lade…</span>
         </div>
         <div class="scatter-wrap" id="scatterWrap">
           <canvas id="scatterCanvas" aria-label="Streudiagramm Arbeitszahl gegen Außentemperatur"></canvas>
           <div id="scatterTooltip" class="scatter-tooltip hidden"></div>
+        </div>
+        <div class="chart-footnote">
+          <span>💡 Punkt überfahren für Vorschau · Klick öffnet Details · 🎯 in der Tabelle hebt Punkt hervor</span>
+          <span id="chartAvgInfo"></span>
         </div>
       </div>
 
@@ -1648,6 +1988,10 @@ log('WP-Statistik Link: ' + link);</pre>
           <p class="legend-note">
             ℹ️ Grobe optische Orientierung – die erreichbare AZ hängt stark von Außentemperatur, WP-Typ (Sole vs. Luft), Gebäudestandard und Vorlauftemperatur ab.
           </p>
+        </div>
+
+        <div id="unsyncNotice" class="unsync-notice hidden">
+          ℹ️ Synchronisierung deaktiviert: Der Zeitraum-Filter gilt aktuell nur für das Diagramm. Die Tabelle zeigt alle Einträge (gemäß Zusatzfiltern); Punkte außerhalb des Diagramms sind leicht abgeblasst.
         </div>
 
         <div class="table-wrap">
@@ -1677,7 +2021,7 @@ log('WP-Statistik Link: ' + link);</pre>
   </main>
 
   <footer class="site-footer">
-    <span>WP-Statistik &amp; Community-Archiv v1.2 · Forenübergreifendes Community-Tool</span>
+    <span>WP-Statistik &amp; Community-Archiv v1.3 · Forenübergreifendes Community-Tool</span>
     <span>allgaeuer-bua.github.io/wp-statistik</span>
   </footer>
 
@@ -1742,32 +2086,55 @@ log('WP-Statistik Link: ' + link);</pre>
       const API_URL = "https://script.google.com/macros/s/AKfycbxtO2_vKIAWossNfT6zdp_YQBHUEYar7o39sYO7LpUaxTKEpoU11QDQrb4IhcvmziY/exec";
       const PUBLIC_TOOL_URL = "https://allgaeuer-bua.github.io/wp-statistik/";
 
-      const STORAGE_KEY_STAMM = "wp_stats_stammdaten_v12";
+      const STORAGE_KEY_STAMM = "wp_stats_stammdaten_v13";
+      const STORAGE_KEY_STAMM_LEGACY = "wp_stats_stammdaten_v12";
       const STORAGE_KEY_PINS = "wp_my_pins";
       const STORAGE_KEY_CARD_THEME = "wp_card_theme";
+
+      const PRESET_FORUMS = [
+        "Photovoltaikforum",
+        "Wärmepumpenforum",
+        "HTD Forum",
+        "Akkudoktor",
+        "Heizungsforum",
+        "Energiesparhaus.at",
+        "Hausbau-Forum",
+        "simon42 / HA-Community",
+        "ioBroker Forum",
+        "ComputerBase",
+        "Reddit"
+      ];
 
       const MONTHS_DE = [
         "Januar", "Februar", "März", "April", "Mai", "Juni",
         "Juli", "August", "September", "Oktober", "November", "Dezember"
       ];
 
+      const MONTHS_SHORT = [
+        "Jan", "Feb", "Mär", "Apr", "Mai", "Jun",
+        "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"
+      ];
+
+      const ARCHIVE_TYPE_CONFIG = [
+        { key: "MAZ", label: "MAZ", allLabel: "Alle Monate", stepTitle: "2. Monat(e) wählen" },
+        { key: "WAZ", label: "WAZ", allLabel: "Alle Wochen", stepTitle: "2. Kalenderwoche(n) wählen" },
+        { key: "TAZ", label: "TAZ", allLabel: "Alle Tage", stepTitle: "2. Tag(e) oder Datumsbereich wählen" },
+        { key: "JAZ", label: "JAZ", allLabel: "Alle Jahre", stepTitle: "2. Kalenderjahr(e) wählen" },
+        { key: "PAZ", label: "PAZ", allLabel: "Alle Perioden", stepTitle: "2. Heizperiode(n) wählen" },
+        { key: "ALL", label: "Alle Typen", allLabel: "Alle Zeiträume", stepTitle: "2. Zeitraum / Jahr eingrenzen" }
+      ];
+
       const MESS_META = {
         extern: {
-          key: "extern",
-          short: "Externer WMZ",
-          full: "Externer WMZ & Stromzähler",
+          key: "extern", short: "Externer WMZ", full: "Externer WMZ & Stromzähler",
           bg: "#dcfce7", border: "#86efac", text: "#15803d", dot: "#16a34a"
         },
         mix: {
-          key: "mix",
-          short: "Messung: Mix",
-          full: "Mix (Extern + Intern)",
+          key: "mix", short: "Messung: Mix", full: "Mix (Extern + Intern)",
           bg: "#fef9c3", border: "#fde047", text: "#a16207", dot: "#eab308"
         },
         intern: {
-          key: "intern",
-          short: "Interne Werte",
-          full: "Nur interne WP-Sensoren / App",
+          key: "intern", short: "Interne Werte", full: "Nur interne WP-Sensoren / App",
           bg: "#ffedd5", border: "#fdba74", text: "#c2410c", dot: "#f97316"
         }
       };
@@ -1777,15 +2144,30 @@ log('WP-Statistik Link: ' + link);</pre>
         periodType: "MAZ",
         inputMode: "split",
         cardTheme: "dark",
+        selectedForums: new Set(),
         editingId: null,
         editingEntry: null,
+
+        // Archiv-Zustand (v1.3 zweistufiger Filter)
         archiveData: [],
-        filteredArchive: [],
+        archiveInitialized: false,
+        archiveType: "MAZ",
+        selectedPeriods: new Set(), // leer => Alle des aktiven Typs
+        tazFrom: "",
+        tazTo: "",
+        syncTable: true,
+        chartEntries: [],
+        tableEntries: [],
         sortKey: "zeitraum",
         sortDir: "desc",
         scatterPoints: [],
+        highlightedId: null,
+        highlightStart: 0,
+        highlightRaf: null,
+
+        // Modale
         selectedModalEntry: null,
-        pinModalAction: null, // "delete" | "update"
+        pinModalAction: null,
         pinModalTarget: null,
         pinModalPayload: null
       };
@@ -1793,7 +2175,7 @@ log('WP-Statistik Link: ' + link);</pre>
       const $ = id => document.getElementById(id);
 
       /* ======================================================================
-         2. HILFSFUNKTIONEN: PARSING, FORMATIERUNG, SHA-256, CLIPBOARD, TOAST
+         2. HILFSFUNKTIONEN: PARSING, FORMATIERUNG, ISO-KW, SHA-256, TOAST
          ====================================================================== */
       function showToast(message, type = "info") {
         const wrap = $("toastContainer");
@@ -1878,6 +2260,14 @@ log('WP-Statistik Link: ' + link);</pre>
         return "extern";
       }
 
+      function splitForumList(raw) {
+        return String(raw || "")
+          .split(/[,;]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      /* 5-stufige AZ-Farbskala (Hell & Dunkel) */
       function getAzStyle(az) {
         const n = parseNum(az);
         if (n === null) {
@@ -1897,25 +2287,53 @@ log('WP-Statistik Link: ' + link);</pre>
           return { text: "#94a3b8", bg: "#1e293b", border: "#334155", accent: "#64748b", label: "Keine Daten", ratio: 0 };
         }
         const ratio = Math.max(0.12, Math.min(1, (n - 2.2) / 3.0));
-        if (n >= 4.50) return { text: "#60a5fa", bg: "rgba(37, 99, 235, 0.20)", border: "rgba(96, 165, 250, 0.48)", accent: "#60a5fa", label: "Hervorragend", ratio };
-        if (n >= 4.00) return { text: "#4ade80", bg: "rgba(22, 163, 74, 0.20)", border: "rgba(74, 222, 128, 0.48)", accent: "#4ade80", label: "Sehr gut", ratio };
-        if (n >= 3.50) return { text: "#facc15", bg: "rgba(202, 138, 4, 0.20)", border: "rgba(250, 204, 21, 0.48)", accent: "#facc15", label: "Gut", ratio };
-        if (n >= 3.00) return { text: "#fb923c", bg: "rgba(234, 88, 12, 0.20)", border: "rgba(251, 146, 60, 0.48)", accent: "#fb923c", label: "Befriedigend", ratio };
-        return { text: "#f87171", bg: "rgba(220, 38, 38, 0.20)", border: "rgba(248, 113, 113, 0.48)", accent: "#f87171", label: "Optimierungsbedarf", ratio };
+        if (n >= 4.50) return { text: "#60a5fa", bg: "rgba(37, 99, 235, 0.22)", border: "rgba(96, 165, 250, 0.50)", accent: "#60a5fa", label: "Hervorragend", ratio };
+        if (n >= 4.00) return { text: "#4ade80", bg: "rgba(22, 163, 74, 0.22)", border: "rgba(74, 222, 128, 0.50)", accent: "#4ade80", label: "Sehr gut", ratio };
+        if (n >= 3.50) return { text: "#facc15", bg: "rgba(202, 138, 4, 0.22)", border: "rgba(250, 204, 21, 0.50)", accent: "#facc15", label: "Gut", ratio };
+        if (n >= 3.00) return { text: "#fb923c", bg: "rgba(234, 88, 12, 0.22)", border: "rgba(251, 146, 60, 0.50)", accent: "#fb923c", label: "Befriedigend", ratio };
+        return { text: "#f87171", bg: "rgba(220, 38, 38, 0.22)", border: "rgba(248, 113, 113, 0.50)", accent: "#f87171", label: "Optimierungsbedarf", ratio };
       }
 
-      /* Standardkonformes Pure-JS SHA-256 (FIPS 180-4) mit UTF-8-Support */
+      /* ISO-Kalenderwochen-Berechnung (Montag–Sonntag) */
+      function getIsoWeekInfo(date) {
+        const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+        const dayNum = d.getUTCDay() || 7;
+        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        const week = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        return { year: d.getUTCFullYear(), week };
+      }
+
+      function getIsoWeekDateRange(year, week) {
+        const y = parseInt(year, 10);
+        const w = parseInt(week, 10);
+        if (!y || !w || w < 1 || w > 53) return "";
+        const simple = new Date(Date.UTC(y, 0, 1 + (w - 1) * 7));
+        const dow = simple.getUTCDay() || 7;
+        const mon = new Date(simple);
+        mon.setUTCDate(simple.getUTCDate() - dow + 1);
+        const sun = new Date(mon);
+        sun.setUTCDate(mon.getUTCDate() + 6);
+        const f2 = n => String(n).padStart(2, "0");
+        const startStr = `${f2(mon.getUTCDate())}.${f2(mon.getUTCMonth() + 1)}.`;
+        const endStr = `${f2(sun.getUTCDate())}.${f2(sun.getUTCMonth() + 1)}.${sun.getUTCFullYear()}`;
+        return `${startStr}–${endStr}`;
+      }
+
+      function parseWazString(str) {
+        const m = String(str || "").trim().match(/^(\d{4})[-\s]?(?:KW|W)(\d{1,2})/i);
+        if (!m) return null;
+        return { year: parseInt(m[1], 10), week: Math.max(1, Math.min(53, parseInt(m[2], 10))) };
+      }
+
+      /* Standardkonformes Pure-JS SHA-256 (FIPS 180-4) */
       function sha256Pure(ascii) {
         const bytes = typeof TextEncoder !== "undefined"
           ? Array.from(new TextEncoder().encode(ascii))
           : Array.from(unescape(encodeURIComponent(ascii)), c => c.charCodeAt(0));
-
-        const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+        const rightRotate = (v, a) => (v >>> a) | (v << (32 - a));
         const maxWord = Math.pow(2, 32);
-        const hash = [
-          0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
-          0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
-        ];
+        const hash = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
         const k = [
           0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
           0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
@@ -1926,20 +2344,15 @@ log('WP-Statistik Link: ' + link);</pre>
           0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
           0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
         ];
-
         const bitLength = bytes.length * 8;
         bytes.push(0x80);
         while ((bytes.length % 64) !== 56) bytes.push(0x00);
-        const hi = Math.floor(bitLength / maxWord);
-        const lo = bitLength >>> 0;
+        const hi = Math.floor(bitLength / maxWord), lo = bitLength >>> 0;
         bytes.push((hi >>> 24) & 0xff, (hi >>> 16) & 0xff, (hi >>> 8) & 0xff, hi & 0xff);
         bytes.push((lo >>> 24) & 0xff, (lo >>> 16) & 0xff, (lo >>> 8) & 0xff, lo & 0xff);
-
         const w = new Array(64);
         for (let i = 0; i < bytes.length; i += 64) {
-          for (let j = 0; j < 16; j++) {
-            w[j] = ((bytes[i + j * 4] << 24) | (bytes[i + j * 4 + 1] << 16) | (bytes[i + j * 4 + 2] << 8) | bytes[i + j * 4 + 3]) >>> 0;
-          }
+          for (let j = 0; j < 16; j++) w[j] = ((bytes[i + j * 4] << 24) | (bytes[i + j * 4 + 1] << 16) | (bytes[i + j * 4 + 2] << 8) | bytes[i + j * 4 + 3]) >>> 0;
           for (let j = 16; j < 64; j++) {
             const s0 = rightRotate(w[j - 15], 7) ^ rightRotate(w[j - 15], 18) ^ (w[j - 15] >>> 3);
             const s1 = rightRotate(w[j - 2], 17) ^ rightRotate(w[j - 2], 19) ^ (w[j - 2] >>> 10);
@@ -1993,22 +2406,16 @@ log('WP-Statistik Link: ' + link);</pre>
           }
           ta.remove();
         };
-
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(
-            () => showToast(successMsg, "success"),
-            () => fallbackCopy()
-          );
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg, "success"), fallbackCopy);
         } else {
           fallbackCopy();
         }
       }
 
-      /* Lokaler PIN-Speicher pro Eintrags-ID */
       function getSavedPins() {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY_PINS) || "{}") || {};
-        } catch (e) { return {}; }
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY_PINS) || "{}") || {}; }
+        catch (e) { return {}; }
       }
 
       function savePinForId(id, hash) {
@@ -2021,7 +2428,7 @@ log('WP-Statistik Link: ' + link);</pre>
       }
 
       /* ======================================================================
-         3. DATUMS- & ZEITRAUM-LOGIK
+         3. DATUMS-, WAZ- & ZEITRAUM-LOGIK
          ====================================================================== */
       function initDefaultDates() {
         const now = new Date();
@@ -2032,6 +2439,18 @@ log('WP-Statistik Link: ' + link);</pre>
         const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
         const prevYm = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, "0")}`;
 
+        // WAZ Dropdown KW 01 bis KW 53 befüllen
+        const kwSel = $("inDateWAZWeek");
+        kwSel.innerHTML = Array.from({ length: 53 }, (_, i) => {
+          const kw = String(i + 1).padStart(2, "0");
+          return `<option value="${kw}">KW ${kw}</option>`;
+        }).join("");
+
+        const iso = getIsoWeekInfo(now);
+        $("inDateWAZYear").value = String(iso.year);
+        $("inDateWAZWeek").value = String(iso.week).padStart(2, "0");
+        updateWazPreview();
+
         $("inDateTAZ").value = `${yyyy}-${mm}-${dd}`;
         $("inDateMAZ").value = prevYm;
         $("inDateJAZ").value = String(yyyy);
@@ -2039,19 +2458,38 @@ log('WP-Statistik Link: ' + link);</pre>
         $("inDatePAZBis").value = `${yyyy}-04-30`;
       }
 
+      function updateWazPreview() {
+        const y = $("inDateWAZYear").value;
+        const w = $("inDateWAZWeek").value;
+        const range = getIsoWeekDateRange(y, w);
+        $("wazRangePreview").textContent = range
+          ? `📆 ${y}-KW${w} (${range})`
+          : `📆 ${y || "YYYY"}-KW${w || "01"}`;
+      }
+
       function formatIsoDateDe(iso) {
         const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
         return m ? `${m[3]}.${m[2]}.${m[1]}` : String(iso || "");
       }
 
-      function formatPeriodDisplay(typ, rawZeitraum) {
+      function formatPeriodDisplay(typ, rawZeitraum, short = false) {
         const z = String(rawZeitraum || "").trim();
         if (!z) return `${typ} –`;
         if (typ === "MAZ") {
           const m = z.match(/^(\d{4})-(\d{2})$/);
           if (m) {
             const idx = parseInt(m[2], 10) - 1;
-            return `${MONTHS_DE[idx] || m[2]} ${m[1]}`;
+            const list = short ? MONTHS_SHORT : MONTHS_DE;
+            return `${list[idx] || m[2]} ${m[1]}`;
+          }
+        }
+        if (typ === "WAZ") {
+          const pw = parseWazString(z);
+          if (pw) {
+            const kwStr = String(pw.week).padStart(2, "0");
+            if (short) return `${pw.year}-KW${kwStr}`;
+            const range = getIsoWeekDateRange(pw.year, pw.week);
+            return range ? `${pw.year}-KW${kwStr} (${range})` : `${pw.year}-KW${kwStr}`;
           }
         }
         if (typ === "TAZ") {
@@ -2059,7 +2497,7 @@ log('WP-Statistik Link: ' + link);</pre>
           if (m) return `${m[3]}.${m[2]}.${m[1]}`;
         }
         if (typ === "JAZ") {
-          return `Jahr ${z}`;
+          return short ? z : `Jahr ${z}`;
         }
         if (typ === "PAZ") {
           const m = z.match(/^(\d{4}-\d{2}-\d{2})\s*(?:\.\.|–|-|bis)\s*(\d{4}-\d{2}-\d{2})$/i);
@@ -2070,6 +2508,11 @@ log('WP-Statistik Link: ' + link);</pre>
 
       function getCurrentZeitraumValue() {
         if (state.periodType === "TAZ") return $("inDateTAZ").value || "";
+        if (state.periodType === "WAZ") {
+          const y = ($("inDateWAZYear").value || "").trim();
+          const w = $("inDateWAZWeek").value || "01";
+          return y ? `${y}-KW${w}` : "";
+        }
         if (state.periodType === "MAZ") return $("inDateMAZ").value || "";
         if (state.periodType === "JAZ") return ($("inDateJAZ").value || "").trim();
         const von = $("inDatePAZVon").value;
@@ -2085,6 +2528,13 @@ log('WP-Statistik Link: ' + link);</pre>
           const mDe = z.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
           if (mIso) $("inDateTAZ").value = mIso[1];
           else if (mDe) $("inDateTAZ").value = `${mDe[3]}-${mDe[2]}-${mDe[1]}`;
+        } else if (typ === "WAZ") {
+          const pw = parseWazString(z);
+          if (pw) {
+            $("inDateWAZYear").value = String(pw.year);
+            $("inDateWAZWeek").value = String(pw.week).padStart(2, "0");
+            updateWazPreview();
+          }
         } else if (typ === "MAZ") {
           const mIso = z.match(/^(\d{4}-\d{2})/);
           if (mIso) $("inDateMAZ").value = mIso[1];
@@ -2119,12 +2569,40 @@ log('WP-Statistik Link: ' + link);</pre>
       }
 
       /* ======================================================================
-         4. STAMMDATEN SPEICHERN & LADEN
+         4. FOREN-CHIPS & STAMMDATEN (LOCALSTORAGE)
          ====================================================================== */
+      function renderForumChips() {
+        const wrap = $("forumChipsContainer");
+        wrap.innerHTML = PRESET_FORUMS.map(name => {
+          const active = state.selectedForums.has(name) ? "active" : "";
+          return `<button type="button" class="forum-chip ${active}" data-forum="${escapeHtml(name)}">${escapeHtml(name)}</button>`;
+        }).join("");
+      }
+
+      function getCombinedForumString() {
+        const list = Array.from(state.selectedForums);
+        const custom = splitForumList($("inForumCustom").value);
+        custom.forEach(c => {
+          if (!list.some(x => x.toLowerCase() === c.toLowerCase())) list.push(c);
+        });
+        return list.join(", ");
+      }
+
+      function setForumSelectionFromString(rawStr) {
+        state.selectedForums.clear();
+        const customRest = [];
+        splitForumList(rawStr).forEach(item => {
+          const match = PRESET_FORUMS.find(p => p.toLowerCase() === item.toLowerCase());
+          if (match) state.selectedForums.add(match);
+          else customRest.push(item);
+        });
+        $("inForumCustom").value = customRest.join(", ");
+        renderForumChips();
+      }
+
       const STAMM_FIELDS = [
         ["inNickname", "nickname"],
         ["inWohngegend", "wohngegend"],
-        ["inForum", "forum"],
         ["inWpTyp", "wpTyp"],
         ["inWpModell", "wpModell"],
         ["inFlaeche", "flaeche"],
@@ -2134,31 +2612,36 @@ log('WP-Statistik Link: ' + link);</pre>
       ];
 
       function saveStamm() {
-        if (state.editingId) return; // Fremde/bearbeitete Daten nicht als eigene Stammdaten überschreiben
-        const obj = {};
+        if (state.editingId) return;
+        const obj = { forum: getCombinedForumString() };
         STAMM_FIELDS.forEach(([elId, key]) => { obj[key] = $(elId).value; });
         try { localStorage.setItem(STORAGE_KEY_STAMM, JSON.stringify(obj)); } catch (e) {}
       }
 
       function loadStamm() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY_STAMM);
-          if (!raw) return;
+          const raw = localStorage.getItem(STORAGE_KEY_STAMM) || localStorage.getItem(STORAGE_KEY_STAMM_LEGACY);
+          if (!raw) {
+            renderForumChips();
+            return;
+          }
           const obj = JSON.parse(raw);
           STAMM_FIELDS.forEach(([elId, key]) => {
-            if (obj[key] !== undefined && obj[key] !== null) {
-              $(elId).value = obj[key];
-            }
+            if (obj[key] !== undefined && obj[key] !== null) $(elId).value = obj[key];
           });
-        } catch (e) {}
+          setForumSelectionFromString(obj.forum || "");
+        } catch (e) {
+          renderForumChips();
+        }
       }
 
       function resetStamm() {
-        STAMM_FIELDS.forEach(([elId, key]) => {
+        STAMM_FIELDS.forEach(([elId]) => {
           const el = $(elId);
           if (el.tagName === "SELECT") el.selectedIndex = 0;
           else el.value = "";
         });
+        setForumSelectionFromString("");
         try { localStorage.removeItem(STORAGE_KEY_STAMM); } catch (e) {}
         updateGenerator();
         showToast("Stammdaten zurückgesetzt.", "info");
@@ -2170,11 +2653,11 @@ log('WP-Statistik Link: ' + link);</pre>
       function collectFormData() {
         const typ = state.periodType;
         const zeitraum = getCurrentZeitraumValue();
-        const periodDisplay = formatPeriodDisplay(typ, zeitraum);
+        const periodDisplay = formatPeriodDisplay(typ, zeitraum, false);
 
         const nicknameRaw = $("inNickname").value.trim();
         const wohngegend = $("inWohngegend").value.trim();
-        const forum = $("inForum").value.trim();
+        const forum = getCombinedForumString();
         const wpTyp = $("inWpTyp").value || "LWWP";
         const wpModell = $("inWpModell").value.trim() || "Wärmepumpe";
         const flaeche = parseNum($("inFlaeche").value);
@@ -2209,7 +2692,6 @@ log('WP-Statistik Link: ' + link);</pre>
           ? roundTo(waermeWW / stromWW, 2) : null;
         const azGesamt = (stromGesamt !== null && stromGesamt > 0 && waermeGesamt !== null)
           ? roundTo(waermeGesamt / stromGesamt, 2) : null;
-
         const spezWaerme = (waermeGesamt !== null && flaeche !== null && flaeche > 0)
           ? roundTo(waermeGesamt / flaeche, 1) : null;
 
@@ -2259,9 +2741,7 @@ log('WP-Statistik Link: ' + link);</pre>
         const s = String(text ?? "");
         if (ctx.measureText(s).width <= maxW) return s;
         let out = s;
-        while (out.length > 1 && ctx.measureText(out + "…").width > maxW) {
-          out = out.slice(0, -1);
-        }
+        while (out.length > 1 && ctx.measureText(out + "…").width > maxW) out = out.slice(0, -1);
         return out + "…";
       }
 
@@ -2305,41 +2785,32 @@ log('WP-Statistik Link: ' + link);</pre>
           footerLine: "#e2e8f0", footerText: "#64748b"
         };
 
-        // Hintergrund & Rahmen
         const bg = ctx.createLinearGradient(0, 0, W, H);
         bg.addColorStop(0, pal.bg0);
         bg.addColorStop(1, pal.bg1);
         rRect(ctx, 0, 0, W, H, 20);
-        ctx.fillStyle = bg;
-        ctx.fill();
+        ctx.fillStyle = bg; ctx.fill();
         rRect(ctx, 1, 1, W - 2, H - 2, 19);
-        ctx.strokeStyle = pal.outerBorder;
-        ctx.lineWidth = 2;
-        ctx.stroke();
+        ctx.strokeStyle = pal.outerBorder; ctx.lineWidth = 2; ctx.stroke();
 
-        // Obere Farbleiste
+        // Obere Akzentlinie
         ctx.save();
         rRect(ctx, 0, 0, W, H, 20);
         ctx.clip();
         const tg = ctx.createLinearGradient(0, 0, W, 0);
-        tg.addColorStop(0, "#2563eb");
-        tg.addColorStop(0.5, "#16a34a");
-        tg.addColorStop(1, "#0284c7");
-        ctx.fillStyle = tg;
-        ctx.fillRect(0, 0, W, 6);
+        tg.addColorStop(0, "#2563eb"); tg.addColorStop(0.5, "#16a34a"); tg.addColorStop(1, "#0284c7");
+        ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 6);
         ctx.restore();
 
-        // Kopfzeile: Kicker links, Badges rechts
+        // Kopfzeile
         let y = 34;
-        ctx.font = `800 11.5px ${f}`;
-        ctx.fillStyle = pal.kicker;
+        ctx.font = `800 11.5px ${f}`; ctx.fillStyle = pal.kicker;
         ctx.fillText(`${d.wpTyp.toUpperCase()} • ${d.typ}-STATISTIK`, padX, y);
 
         let rx = W - padX;
         const bY = y - 16, bH = 26;
         ctx.font = `700 12px ${f}`;
 
-        // Messmethode-Badge
         const mW = ctx.measureText(d.messmethode.short).width + 30;
         rx -= mW;
         rRect(ctx, rx, bY, mW, bH, 13);
@@ -2350,7 +2821,6 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.fillStyle = pal.messText;
         ctx.fillText(d.messmethode.short, rx + 22, bY + 17);
 
-        // WP-Typ-Badge
         const wpW = ctx.measureText(d.wpTyp).width + 22;
         rx -= (wpW + 8);
         rRect(ctx, rx, bY, wpW, bH, 13);
@@ -2359,9 +2829,8 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.fillStyle = pal.wpText;
         ctx.fillText(d.wpTyp, rx + 11, bY + 17);
 
-        // Optionales Forum-Badge
         if (d.forum) {
-          const ft = trunc(ctx, d.forum, 170);
+          const ft = trunc(ctx, d.forum, 210);
           const fW = ctx.measureText(ft).width + 20;
           rx -= (fW + 8);
           rRect(ctx, rx, bY, fW, bH, 13);
@@ -2373,17 +2842,15 @@ log('WP-Statistik Link: ' + link);</pre>
 
         // Zeitraum & Nickname/Region
         y += 30;
-        ctx.font = `800 26px ${f}`;
-        ctx.fillStyle = pal.title;
+        ctx.font = `800 25px ${f}`; ctx.fillStyle = pal.title;
         ctx.fillText(trunc(ctx, d.periodDisplay, inW), padX, y);
 
         y += 22;
-        ctx.font = `600 13.5px ${f}`;
-        ctx.fillStyle = pal.sub;
+        ctx.font = `600 13.5px ${f}`; ctx.fillStyle = pal.sub;
         const subLine = [d.nicknameRaw ? `@${d.nicknameRaw}` : "@Anonym", d.wohngegend || null].filter(Boolean).join(" • ");
         ctx.fillText(trunc(ctx, subLine, inW), padX, y);
 
-        // Hero-Kacheln (AZ Gesamt + Heizen/WW oder Gesamtinfo)
+        // Hero-Kacheln
         y += 16;
         const heroH = 114, gap = 14;
         const azSt = isDark ? getAzStyleDark(d.azGesamt) : getAzStyle(d.azGesamt);
@@ -2393,8 +2860,7 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.fillStyle = azSt.bg; ctx.fill();
         ctx.strokeStyle = azSt.border; ctx.lineWidth = 1.4; ctx.stroke();
 
-        ctx.font = `800 11px ${f}`;
-        ctx.fillStyle = azSt.text;
+        ctx.font = `800 11px ${f}`; ctx.fillStyle = azSt.text;
         ctx.fillText(`${d.typ} GESAMT`, padX + 18, y + 24);
 
         ctx.font = `800 44px ${f}`;
@@ -2408,8 +2874,7 @@ log('WP-Statistik Link: ' + link);</pre>
           rRect(ctx, padX + 18, y + 88, barW * azSt.ratio, 6, 3);
           ctx.fillStyle = azSt.accent; ctx.fill();
         }
-        ctx.font = `700 11px ${f}`;
-        ctx.fillStyle = azSt.text;
+        ctx.font = `700 11px ${f}`; ctx.fillStyle = azSt.text;
         ctx.fillText(trunc(ctx, azSt.label, mainW - barW - 34), padX + 27 + barW, y + 95);
 
         if (d.inputMode === "total") {
@@ -2430,14 +2895,12 @@ log('WP-Statistik Link: ' + link);</pre>
             {
               title: `${d.typ} HEIZEN`, dot: "#fb923c", az: d.azHeizen,
               sub: (d.stromHeizen !== null || d.waermeHeizen !== null)
-                ? `${fmtIntOrDec(d.stromHeizen)} → ${fmtIntOrDec(d.waermeHeizen)} kWh`
-                : "Keine Heizdaten"
+                ? `${fmtIntOrDec(d.stromHeizen)} → ${fmtIntOrDec(d.waermeHeizen)} kWh` : "Keine Heizdaten"
             },
             {
               title: `${d.typ} WARMWASSER`, dot: "#38bdf8", az: d.azWW,
               sub: (d.stromWW !== null || d.waermeWW !== null)
-                ? `${fmtIntOrDec(d.stromWW)} → ${fmtIntOrDec(d.waermeWW)} kWh`
-                : "Keine WW-Daten"
+                ? `${fmtIntOrDec(d.stromWW)} → ${fmtIntOrDec(d.waermeWW)} kWh` : "Keine WW-Daten"
             }
           ];
           boxes.forEach((b, i) => {
@@ -2456,7 +2919,7 @@ log('WP-Statistik Link: ' + link);</pre>
           });
         }
 
-        // Kachel-Reihe 1 & 2
+        // Kachel-Reihen 1 & 2
         y += heroH + 14;
         const tileH = 76;
         const drawTileRow = (tiles, ry) => {
@@ -2501,8 +2964,7 @@ log('WP-Statistik Link: ' + link);</pre>
           row2.push({
             l: "TAKTE / ABTAUUNGEN",
             v: (d.takte !== null || d.abtauungen !== null)
-              ? `${d.takte !== null ? fmtIntOrDec(d.takte) : "–"} / ${d.abtauungen !== null ? fmtIntOrDec(d.abtauungen) : "–"}`
-              : "–",
+              ? `${d.takte !== null ? fmtIntOrDec(d.takte) : "–"} / ${d.abtauungen !== null ? fmtIntOrDec(d.abtauungen) : "–"}` : "–",
             s: "Starts / Abtauzyklen"
           });
         }
@@ -2523,7 +2985,6 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.fillText(trunc(ctx, `Anlage: ${anlageParts}`, inW - 28), padX + 14, curY + 23);
         curY += 46;
 
-        // Optionale Zuheizung
         if (d.hasZuheizung) {
           rRect(ctx, padX, curY, inW, 34, 9);
           ctx.fillStyle = pal.zuhBg; ctx.fill();
@@ -2534,7 +2995,6 @@ log('WP-Statistik Link: ' + link);</pre>
           curY += 44;
         }
 
-        // Optionaler Kommentar
         if (d.kommentar) {
           rRect(ctx, padX, curY, inW, 34, 9);
           ctx.fillStyle = pal.komBg; ctx.fill();
@@ -2545,15 +3005,10 @@ log('WP-Statistik Link: ' + link);</pre>
 
         // Neutraler Footer
         const fy = H - 36;
-        ctx.beginPath();
-        ctx.moveTo(padX, fy);
-        ctx.lineTo(W - padX, fy);
-        ctx.strokeStyle = pal.footerLine;
-        ctx.lineWidth = 1;
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(padX, fy); ctx.lineTo(W - padX, fy);
+        ctx.strokeStyle = pal.footerLine; ctx.lineWidth = 1; ctx.stroke();
 
-        ctx.font = `700 12px ${f}`;
-        ctx.fillStyle = pal.footerText;
+        ctx.font = `700 12px ${f}`; ctx.fillStyle = pal.footerText;
         ctx.fillText(`WP-Statistik · ${d.wpTyp}`, padX, fy + 22);
 
         const rf = "allgaeuer-bua.github.io/wp-statistik";
@@ -2574,12 +3029,13 @@ log('WP-Statistik Link: ' + link);</pre>
       }
 
       function setPeriodType(typ) {
-        const valid = ["TAZ", "MAZ", "JAZ", "PAZ"].includes(typ) ? typ : "MAZ";
+        const valid = ["TAZ", "WAZ", "MAZ", "JAZ", "PAZ"].includes(typ) ? typ : "MAZ";
         state.periodType = valid;
-        ["TAZ", "MAZ", "JAZ", "PAZ"].forEach(t => {
+        ["TAZ", "WAZ", "MAZ", "JAZ", "PAZ"].forEach(t => {
           $("btnTyp" + t).classList.toggle("active", t === valid);
           $("wrapDate" + t).classList.toggle("hidden", t !== valid);
         });
+        if (valid === "WAZ") updateWazPreview();
         updateGenerator();
       }
 
@@ -2603,11 +3059,11 @@ log('WP-Statistik Link: ' + link);</pre>
       }
 
       /* ======================================================================
-         7. SMART-HOME-IMPORT & MAGISCHER LINK (URL + TEXT + JSON)
+         7. SMART-HOME-IMPORT & MAGISCHER LINK (INKL. WAZ)
          ====================================================================== */
       const KEY_ALIASES = {
         typ: "typ", type: "typ",
-        zeitraum: "zeitraum", period: "zeitraum", datum: "zeitraum", monat: "zeitraum",
+        zeitraum: "zeitraum", period: "zeitraum", datum: "zeitraum", monat: "zeitraum", woche: "zeitraum", kw: "zeitraum",
         zeitraumvon: "zeitraumVon", von: "zeitraumVon", start: "zeitraumVon",
         zeitraumbis: "zeitraumBis", bis: "zeitraumBis", ende: "zeitraumBis",
         nickname: "nickname", nick: "nickname", user: "nickname",
@@ -2619,54 +3075,34 @@ log('WP-Statistik Link: ' + link);</pre>
         gebaeude: "gebaeude", baujahr: "gebaeude",
         verteilung: "verteilung",
         messmethode: "messmethode", messung: "messmethode",
-        stromheizen: "stromHeizen",
-        waermeheizen: "waermeHeizen",
-        stromww: "stromWW",
-        waermeww: "waermeWW",
-        stromgesamt: "stromGesamt",
-        waermegesamt: "waermeGesamt",
+        stromheizen: "stromHeizen", waermeheizen: "waermeHeizen",
+        stromww: "stromWW", waermeww: "waermeWW",
+        stromgesamt: "stromGesamt", waermegesamt: "waermeGesamt",
         aussentemp: "aussenTemp", at: "aussenTemp",
-        minat: "minAt",
-        maxat: "maxAt",
+        minat: "minAt", maxat: "maxAt",
         vltemp: "vlTemp", vl: "vlTemp",
         rltemp: "rlTemp", rl: "rlTemp",
         raumtemp: "raumTemp", rt: "raumTemp",
         takte: "takte", starts: "takte",
         abtauungen: "abtauungen", defrost: "abtauungen",
-        zuheizung: "zuheizung",
-        zuheizunghinweis: "zuheizungHinweis",
+        zuheizung: "zuheizung", zuheizunghinweis: "zuheizungHinweis",
         kommentar: "kommentar", notiz: "kommentar"
       };
 
       const NUM_FIELD_MAP = {
-        flaeche: "inFlaeche",
-        stromHeizen: "inStromHeizen",
-        waermeHeizen: "inWaermeHeizen",
-        stromWW: "inStromWW",
-        waermeWW: "inWaermeWW",
-        stromGesamt: "inStromGesamt",
-        waermeGesamt: "inWaermeGesamt",
-        aussenTemp: "inAussenTemp",
-        minAt: "inMinAt",
-        maxAt: "inMaxAt",
-        vlTemp: "inVlTemp",
-        rlTemp: "inRlTemp",
-        raumTemp: "inRaumTemp",
-        takte: "inTakte",
-        abtauungen: "inAbtauungen"
+        flaeche: "inFlaeche", stromHeizen: "inStromHeizen", waermeHeizen: "inWaermeHeizen",
+        stromWW: "inStromWW", waermeWW: "inWaermeWW", stromGesamt: "inStromGesamt",
+        waermeGesamt: "inWaermeGesamt", aussenTemp: "inAussenTemp", minAt: "inMinAt",
+        maxAt: "inMaxAt", vlTemp: "inVlTemp", rlTemp: "inRlTemp", raumTemp: "inRaumTemp",
+        takte: "inTakte", abtauungen: "inAbtauungen"
       };
 
       const TEXT_FIELD_MAP = {
-        nickname: "inNickname",
-        wohngegend: "inWohngegend",
-        forum: "inForum",
-        wpModell: "inWpModell",
-        gebaeude: "inGebaeude",
-        zuheizungHinweis: "inZuheizungHinweis",
-        kommentar: "inKommentar"
+        nickname: "inNickname", wohngegend: "inWohngegend", wpModell: "inWpModell",
+        gebaeude: "inGebaeude", zuheizungHinweis: "inZuheizungHinweis", kommentar: "inKommentar"
       };
 
-      function applyImportedObject(rawObj, sourceLabel = "Import") {
+      function applyImportedObject(rawObj) {
         const norm = {};
         const ignored = [];
 
@@ -2681,54 +3117,48 @@ log('WP-Statistik Link: ' + link);</pre>
           norm[canonical] = String(v).trim();
         });
 
-        const keysFound = Object.keys(norm);
-        if (keysFound.length === 0 && ignored.length === 0) {
-          return { applied: 0, ignored: [] };
-        }
+        if (Object.keys(norm).length === 0 && ignored.length === 0) return { applied: 0, ignored: [] };
 
         let applied = 0;
 
         if (norm.typ) {
           const tUp = norm.typ.toUpperCase();
-          if (["TAZ", "MAZ", "JAZ", "PAZ"].includes(tUp)) {
+          if (["TAZ", "WAZ", "MAZ", "JAZ", "PAZ"].includes(tUp)) {
             setPeriodType(tUp);
             applied++;
           }
+        } else if (norm.zeitraum && parseWazString(norm.zeitraum)) {
+          setPeriodType("WAZ");
+        } else if (norm.zeitraumVon || norm.zeitraumBis) {
+          setPeriodType("PAZ");
         }
 
         if (norm.zeitraum || norm.zeitraumVon || norm.zeitraumBis) {
-          if ((norm.zeitraumVon || norm.zeitraumBis) && !norm.typ) setPeriodType("PAZ");
           applyZeitraumToInputs(state.periodType, norm.zeitraum, norm.zeitraumVon, norm.zeitraumBis);
           applied++;
         }
 
-        // Modus-Erkennung: Nur Gesamtwerte wenn keine Split-Werte übergeben wurden
         const hasSplit = norm.stromHeizen !== undefined || norm.waermeHeizen !== undefined || norm.stromWW !== undefined || norm.waermeWW !== undefined;
         const hasTotal = norm.stromGesamt !== undefined || norm.waermeGesamt !== undefined;
         if (hasTotal && !hasSplit) setInputMode("total");
         else if (hasSplit) setInputMode("split");
 
-        // Numerische Felder setzen
         Object.entries(NUM_FIELD_MAP).forEach(([key, elId]) => {
           if (norm[key] === undefined) return;
           const n = parseNum(norm[key]);
-          if (n !== null) {
-            $(elId).value = String(n);
-            applied++;
-          } else {
-            ignored.push(`${key} (${norm[key]})`);
-          }
+          if (n !== null) { $(elId).value = String(n); applied++; }
+          else ignored.push(`${key} (${norm[key]})`);
         });
 
-        // Textfelder setzen
         Object.entries(TEXT_FIELD_MAP).forEach(([key, elId]) => {
-          if (norm[key] !== undefined) {
-            $(elId).value = norm[key];
-            applied++;
-          }
+          if (norm[key] !== undefined) { $(elId).value = norm[key]; applied++; }
         });
 
-        // Selects
+        if (norm.forum !== undefined) {
+          setForumSelectionFromString(norm.forum);
+          applied++;
+        }
+
         if (norm.wpTyp) {
           const sel = $("inWpTyp");
           const opt = Array.from(sel.options).find(o => o.value.toLowerCase() === norm.wpTyp.toLowerCase());
@@ -2745,36 +3175,32 @@ log('WP-Statistik Link: ' + link);</pre>
           applied++;
         }
 
-        // Zuheizung Checkboxen
         if (norm.zuheizung) {
           const parts = norm.zuheizung.toLowerCase().split(/[,;+]/).map(s => s.trim()).filter(Boolean);
           document.querySelectorAll("#zuheizungGroup input").forEach(cb => {
             const valLow = cb.value.toLowerCase();
-            cb.checked = parts.some(p => valLow.includes(p) || p.includes(valLow.split("/")[0]));
+            cb.checked = parts.some(p => valLow.includes(p) || p.includes(valLow.split("/")[0].trim()));
           });
           applied++;
         }
 
         updateGenerator();
-        return { applied, ignored, sourceLabel };
+        return { applied, ignored };
       }
 
       function parseSmartHomeInput(rawText) {
         const txt = String(rawText || "").trim();
         if (!txt) return {};
 
-        // 1. Komplette URL oder Query-String
         if (/^https?:\/\//i.test(txt) || (txt.includes("=") && txt.includes("&") && !txt.includes("\n"))) {
           try {
             const queryPart = txt.includes("?") ? txt.split("?").slice(1).join("?").split("#")[0] : txt.replace(/^[?#]/, "");
-            const sp = new URLSearchParams(queryPart);
             const obj = {};
-            sp.forEach((v, k) => { obj[k] = v; });
+            new URLSearchParams(queryPart).forEach((v, k) => { obj[k] = v; });
             return obj;
           } catch (e) {}
         }
 
-        // 2. JSON-Objekt
         if (txt.startsWith("{") && txt.endsWith("}")) {
           try {
             const parsed = JSON.parse(txt);
@@ -2782,16 +3208,13 @@ log('WP-Statistik Link: ' + link);</pre>
           } catch (e) {}
         }
 
-        // 3. Zeilenbasiert (key: value oder key = value)
         const obj = {};
         txt.split(/\r?\n/).forEach(line => {
           const clean = line.trim();
           if (!clean || clean.startsWith("#") || clean.startsWith("//")) return;
           const m = clean.match(/^([^:=]+?)\s*[:=]\s*(.+)$/);
           if (m) {
-            const k = m[1].trim().replace(/^["']|["']$/g, "");
-            const v = m[2].trim().replace(/,$/, "").replace(/^["']|["']$/g, "");
-            obj[k] = v;
+            obj[m[1].trim().replace(/^["']|["']$/g, "")] = m[2].trim().replace(/,$/, "").replace(/^["']|["']$/g, "");
           }
         });
         return obj;
@@ -2801,19 +3224,12 @@ log('WP-Statistik Link: ' + link);</pre>
         const combined = {};
         const searchStr = window.location.search ? window.location.search.slice(1) : "";
         const hashStr = (window.location.hash && window.location.hash.includes("="))
-          ? window.location.hash.replace(/^#\/?\??/, "")
-          : "";
-
-        if (searchStr) {
-          new URLSearchParams(searchStr).forEach((v, k) => { combined[k] = v; });
-        }
-        if (hashStr) {
-          new URLSearchParams(hashStr).forEach((v, k) => { if (!(k in combined)) combined[k] = v; });
-        }
-
+          ? window.location.hash.replace(/^#\/?\??/, "") : "";
+        if (searchStr) new URLSearchParams(searchStr).forEach((v, k) => { combined[k] = v; });
+        if (hashStr) new URLSearchParams(hashStr).forEach((v, k) => { if (!(k in combined)) combined[k] = v; });
         if (Object.keys(combined).length === 0) return;
 
-        const res = applyImportedObject(combined, "Magischer Link");
+        const res = applyImportedObject(combined);
         if (res.applied > 0 || res.ignored.length > 0) {
           let msg = `<strong>🔗 Magischer Link erkannt:</strong> ${res.applied} Feld(er) automatisch übernommen.`;
           if (res.ignored.length > 0) {
@@ -2846,16 +3262,10 @@ log('WP-Statistik Link: ' + link);</pre>
           if (d.waermeWW !== null) params.set("waermeWW", String(d.waermeWW));
         }
 
-        if (d.aussenTemp !== null) params.set("aussenTemp", String(d.aussenTemp));
-        if (d.minAt !== null) params.set("minAt", String(d.minAt));
-        if (d.maxAt !== null) params.set("maxAt", String(d.maxAt));
-        if (d.vlTemp !== null) params.set("vlTemp", String(d.vlTemp));
-        if (d.rlTemp !== null) params.set("rlTemp", String(d.rlTemp));
-        if (d.raumTemp !== null) params.set("raumTemp", String(d.raumTemp));
-        if (d.takte !== null) params.set("takte", String(d.takte));
-        if (d.abtauungen !== null) params.set("abtauungen", String(d.abtauungen));
+        ["aussenTemp", "minAt", "maxAt", "vlTemp", "rlTemp", "raumTemp", "takte", "abtauungen"].forEach(k => {
+          if (d[k] !== null) params.set(k, String(d[k]));
+        });
         if (d.kommentar) params.set("kommentar", d.kommentar);
-
         return `${PUBLIC_TOOL_URL}?${params.toString()}`;
       }
 
@@ -2865,11 +3275,10 @@ log('WP-Statistik Link: ' + link);</pre>
       function downloadPng() {
         const d = collectFormData();
         renderCard(d);
-        const canvas = $("cardCanvas");
         const safePeriod = (d.zeitraum || "aktuell").replace(/[^a-zA-Z0-9_-]/g, "_");
         const a = document.createElement("a");
         a.download = `WP-Statistik_${d.typ}_${safePeriod}_${state.cardTheme}.png`;
-        a.href = canvas.toDataURL("image/png");
+        a.href = $("cardCanvas").toDataURL("image/png");
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -2906,9 +3315,7 @@ log('WP-Statistik Link: ' + link);</pre>
         if (d.takte !== null || d.abtauungen !== null) {
           lines.push(`${padR("Takte / Abtauungen:", 22)} ${d.takte !== null ? fmtIntOrDec(d.takte) : "–"} / ${d.abtauungen !== null ? fmtIntOrDec(d.abtauungen) : "–"}`);
         }
-        if (d.hasZuheizung) {
-          lines.push(`${padR("Zuheizung:", 22)} ${d.zuheizung}${d.zuheizungHinweis ? " (" + d.zuheizungHinweis + ")" : ""}`);
-        }
+        if (d.hasZuheizung) lines.push(`${padR("Zuheizung:", 22)} ${d.zuheizung}${d.zuheizungHinweis ? " (" + d.zuheizungHinweis + ")" : ""}`);
         if (d.kommentar) lines.push(`${padR("Kommentar:", 22)} ${d.kommentar}`);
         lines.push(`Erstellt mit: ${PUBLIC_TOOL_URL}`);
         lines.push(`[/code]`);
@@ -2920,16 +3327,9 @@ log('WP-Statistik Link: ' + link);</pre>
          ====================================================================== */
       function buildBackendPayload(d, pinHash) {
         return {
-          typ: d.typ,
-          zeitraum: d.zeitraum,
-          nickname: d.nickname,
-          wohngegend: d.wohngegend,
-          wpTyp: d.wpTyp,
-          wpModell: d.wpModell,
-          flaeche: d.flaeche !== null ? d.flaeche : "",
-          gebaeude: d.gebaeude,
-          verteilung: d.verteilung,
-          messmethode: d.messmethodeKey,
+          typ: d.typ, zeitraum: d.zeitraum, nickname: d.nickname, wohngegend: d.wohngegend,
+          wpTyp: d.wpTyp, wpModell: d.wpModell, flaeche: d.flaeche !== null ? d.flaeche : "",
+          gebaeude: d.gebaeude, verteilung: d.verteilung, messmethode: d.messmethodeKey,
           stromHeizen: d.stromHeizen !== null ? d.stromHeizen : "",
           waermeHeizen: d.waermeHeizen !== null ? d.waermeHeizen : "",
           stromWW: d.stromWW !== null ? d.stromWW : "",
@@ -2945,13 +3345,11 @@ log('WP-Statistik Link: ' + link);</pre>
           deltaT: d.deltaT !== null ? d.deltaT : "",
           takte: d.takte !== null ? d.takte : "",
           abtauungen: d.abtauungen !== null ? d.abtauungen : "",
-          zuheizung: d.zuheizung,
-          zuheizungHinweis: d.zuheizungHinweis,
+          zuheizung: d.zuheizung, zuheizungHinweis: d.zuheizungHinweis,
           forum: d.forum,
           minAt: d.minAt !== null ? d.minAt : "",
           maxAt: d.maxAt !== null ? d.maxAt : "",
-          kommentar: d.kommentar,
-          pinHash: pinHash || "",
+          kommentar: d.kommentar, pinHash: pinHash || "",
           raumTemp: d.raumTemp !== null ? d.raumTemp : ""
         };
       }
@@ -2969,43 +3367,31 @@ log('WP-Statistik Link: ' + link);</pre>
 
       async function handleSubmitArchive() {
         const d = collectFormData();
-        if (!d.zeitraum) {
-          showToast("Bitte zuerst einen Zeitraum angeben.", "warn");
-          return;
-        }
+        if (!d.zeitraum) { showToast("Bitte zuerst einen Zeitraum angeben.", "warn"); return; }
         if (d.stromGesamt === null || d.waermeGesamt === null || d.stromGesamt <= 0) {
           showToast("Bitte gültige Strom- und Wärmewerte (> 0) eintragen.", "warn");
           return;
         }
 
         const rawPin = $("inPin").value.trim();
-
-        // Fall A: Bearbeiten eines bestehenden Eintrags
         if (state.editingId) {
           const savedHash = getSavedPins()[String(state.editingId)] || "";
-          if (rawPin) {
-            const hash = await sha256Hex(rawPin);
-            await executeUpdate(d, hash);
-          } else if (savedHash) {
-            await executeUpdate(d, savedHash);
-          } else {
-            openPinModal("update", state.editingEntry, d);
-          }
+          if (rawPin) await executeUpdate(d, await sha256Hex(rawPin));
+          else if (savedHash) await executeUpdate(d, savedHash);
+          else openPinModal("update", state.editingEntry, d);
           return;
         }
 
-        // Fall B: Neuer Eintrag
         const btn = $("btnSubmitArchive");
         btn.disabled = true;
         btn.textContent = "⏳ Wird gesendet…";
         try {
           const pinHash = rawPin ? await sha256Hex(rawPin) : "";
-          const payload = buildBackendPayload(d, pinHash);
-          const json = await apiPost(payload);
+          const json = await apiPost(buildBackendPayload(d, pinHash));
           if (json && json.status === "ok") {
             if (json.id && pinHash) savePinForId(json.id, pinHash);
             showToast("Eintrag erfolgreich im Community-Archiv gespeichert!", "success");
-            await loadArchive();
+            await loadArchive(false);
             switchTab("archive");
           } else {
             showToast((json && json.message) || "Speichern fehlgeschlagen.", "error");
@@ -3027,13 +3413,12 @@ log('WP-Statistik Link: ' + link);</pre>
           payload.action = "update";
           payload.id = state.editingId;
           const json = await apiPost(payload);
-
           if (json && json.status === "ok") {
             if (pinHash) savePinForId(state.editingId, pinHash);
             closePinModal();
             exitEditMode();
             showToast("Änderungen erfolgreich gespeichert!", "success");
-            await loadArchive();
+            await loadArchive(false);
             switchTab("archive");
           } else {
             const errMsg = (json && json.message) || "Aktualisierung abgelehnt.";
@@ -3057,17 +3442,13 @@ log('WP-Statistik Link: ' + link);</pre>
         btn.disabled = true;
         btn.textContent = "⏳ Lösche…";
         try {
-          const json = await apiPost({
-            action: "delete",
-            id: entry.id,
-            pinHash: pinHash || ""
-          });
+          const json = await apiPost({ action: "delete", id: entry.id, pinHash: pinHash || "" });
           if (json && json.status === "ok") {
             closePinModal();
             closeDetailModal();
             if (state.editingId && String(state.editingId) === String(entry.id)) exitEditMode();
             showToast("Eintrag wurde gelöscht.", "success");
-            await loadArchive();
+            await loadArchive(false);
           } else {
             $("pinModalError").textContent = (json && json.message) || "Löschen fehlgeschlagen.";
             $("pinModalError").classList.remove("hidden");
@@ -3082,7 +3463,7 @@ log('WP-Statistik Link: ' + link);</pre>
       }
 
       /* ======================================================================
-         10. BEARBEITUNGSMODUS & PIN-/DETAIL-MODALE
+         10. BEARBEITUNGSMODUS & MODALE
          ====================================================================== */
       function updateSubmitButtonLabel() {
         $("btnSubmitArchive").textContent = state.editingId
@@ -3095,14 +3476,13 @@ log('WP-Statistik Link: ' + link);</pre>
         state.editingId = entry.id;
         state.editingEntry = entry;
 
-        const typ = ["TAZ", "MAZ", "JAZ", "PAZ"].includes(String(entry.typ || "").toUpperCase())
-          ? String(entry.typ).toUpperCase() : "MAZ";
+        const typ = ["TAZ", "WAZ", "MAZ", "JAZ", "PAZ"].includes(entry.typ) ? entry.typ : "MAZ";
         setPeriodType(typ);
         applyZeitraumToInputs(typ, entry.zeitraum);
 
         $("inNickname").value = entry.nickname === "Anonym" ? "" : (entry.nickname || "");
         $("inWohngegend").value = entry.wohngegend || "";
-        $("inForum").value = entry.forum || "";
+        setForumSelectionFromString(entry.forum || "");
         $("inWpTyp").value = entry.wpTyp || "LWWP";
         $("inWpModell").value = entry.wpModell || "";
         $("inFlaeche").value = entry.flaecheNum !== null ? String(entry.flaecheNum) : "";
@@ -3111,7 +3491,6 @@ log('WP-Statistik Link: ' + link);</pre>
         const vertSel = $("inVerteilung");
         const vertMatch = Array.from(vertSel.options).find(o => o.value === entry.verteilung);
         if (vertMatch) vertSel.value = vertMatch.value;
-
         $("inMessmethode").value = normalizeMessmethode(entry.messmethode);
 
         const hasSplit = entry.stromHeizenNum !== null || entry.waermeHeizenNum !== null || entry.stromWWNum !== null || entry.waermeWWNum !== null;
@@ -3138,7 +3517,7 @@ log('WP-Statistik Link: ' + link);</pre>
 
         const zuhLow = String(entry.zuheizung || "").toLowerCase();
         document.querySelectorAll("#zuheizungGroup input").forEach(cb => {
-          cb.checked = zuhLow !== "keine" && zuhLow.includes(cb.value.toLowerCase());
+          cb.checked = zuhLow !== "keine" && zuhLow.includes(cb.value.toLowerCase().split("/")[0].trim());
         });
         $("inZuheizungHinweis").value = entry.zuheizungHinweis || "";
         $("inKommentar").value = entry.kommentar || "";
@@ -3169,13 +3548,8 @@ log('WP-Statistik Link: ' + link);</pre>
         const savedHash = entry ? (getSavedPins()[String(entry.id)] || "") : "";
         $("inModalPin").value = "";
         $("pinModalSavedHint").classList.toggle("hidden", !savedHash);
-
-        if (initialError) {
-          $("pinModalError").textContent = initialError;
-          $("pinModalError").classList.remove("hidden");
-        } else {
-          $("pinModalError").classList.add("hidden");
-        }
+        $("pinModalError").textContent = initialError;
+        $("pinModalError").classList.toggle("hidden", !initialError);
 
         const label = entry ? `${entry.typ} ${formatPeriodDisplay(entry.typ, entry.zeitraum)} (${entry.nickname || "Anonym"})` : "Eintrag";
         if (action === "delete") {
@@ -3189,7 +3563,6 @@ log('WP-Statistik Link: ' + link);</pre>
           $("btnConfirmPinModal").textContent = "Änderungen speichern";
           $("btnConfirmPinModal").className = "btn btn-success btn-sm";
         }
-
         $("pinModal").classList.remove("hidden");
         setTimeout(() => $("inModalPin").focus(), 40);
       }
@@ -3206,21 +3579,15 @@ log('WP-Statistik Link: ' + link);</pre>
         const typed = $("inModalPin").value.trim();
         const savedHash = getSavedPins()[String(state.pinModalTarget.id)] || "";
         let hash = "";
-        if (typed) {
-          hash = await sha256Hex(typed);
-        } else if (savedHash) {
-          hash = savedHash;
-        } else {
+        if (typed) hash = await sha256Hex(typed);
+        else if (savedHash) hash = savedHash;
+        else {
           $("pinModalError").textContent = "Bitte gib eine Schutz-PIN ein.";
           $("pinModalError").classList.remove("hidden");
           return;
         }
-
-        if (state.pinModalAction === "delete") {
-          await executeDelete(state.pinModalTarget, hash);
-        } else if (state.pinModalAction === "update") {
-          await executeUpdate(state.pinModalPayload, hash, true);
-        }
+        if (state.pinModalAction === "delete") await executeDelete(state.pinModalTarget, hash);
+        else if (state.pinModalAction === "update") await executeUpdate(state.pinModalPayload, hash, true);
       }
 
       function openDetailModal(entry) {
@@ -3230,17 +3597,18 @@ log('WP-Statistik Link: ' + link);</pre>
         const periodTxt = formatPeriodDisplay(entry.typ, entry.zeitraum);
 
         $("detailModalTitle").textContent = `${entry.typ} ${periodTxt} · ${entry.nickname || "Anonym"}`;
-
         const atRange = [];
         if (entry.minAtNum !== null) atRange.push(`Min ${fmtNum(entry.minAtNum, 1)} °C`);
         if (entry.maxAtNum !== null) atRange.push(`Max ${fmtNum(entry.maxAtNum, 1)} °C`);
+
+        const forumBadges = entry.forumList.map(f => `<span class="badge badge-forum">${escapeHtml(f)}</span>`).join("");
 
         $("detailModalBody").innerHTML = `
           <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.85rem;">
             <span class="badge badge-typ-${escapeHtml(entry.typ)}">${escapeHtml(entry.typ)} · ${escapeHtml(periodTxt)}</span>
             <span class="badge" style="background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;">${escapeHtml(entry.wpTyp || "LWWP")}</span>
             <span class="badge" style="background:${mess.bg}; color:${mess.text}; border-color:${mess.border};">${escapeHtml(mess.short)}</span>
-            ${entry.forum ? `<span class="badge badge-forum">${escapeHtml(entry.forum)}</span>` : ""}
+            ${forumBadges}
             <span class="badge az-badge" style="background:${azSt.bg}; color:${azSt.text}; border-color:${azSt.border};">AZ ${fmtNum(entry.azGesamtNum, 2)} (${azSt.label})</span>
           </div>
 
@@ -3302,7 +3670,6 @@ log('WP-Statistik Link: ' + link);</pre>
               <div style="font-size:0.84rem; color:#0c4a6e; margin-top:0.15rem;">${escapeHtml(entry.kommentar)}</div>
             </div>` : ""}
         `;
-
         $("detailModal").classList.remove("hidden");
       }
 
@@ -3312,9 +3679,17 @@ log('WP-Statistik Link: ' + link);</pre>
       }
 
       /* ======================================================================
-         11. COMMUNITY-ARCHIV: LADEN, FILTERN, SORTIEREN, TABELLE & DIAGRAMM
+         11. COMMUNITY-ARCHIV: NORMALISIERUNG, ZWEISTUFIGER FILTER & SMART-DEFAULT
          ====================================================================== */
+      function extractYearFromEntry(typ, zeitraum) {
+        const m = String(zeitraum || "").match(/(\d{4})/g);
+        if (!m || !m.length) return "Sonstige";
+        return typ === "PAZ" ? m[m.length - 1] : m[0];
+      }
+
       function normalizeArchiveRow(raw) {
+        const typ = String(raw.typ || "MAZ").toUpperCase();
+        const zeitraum = String(raw.zeitraum || "").trim();
         const stromHeizenNum = parseNum(raw.stromHeizen);
         const waermeHeizenNum = parseNum(raw.waermeHeizen);
         const stromWWNum = parseNum(raw.stromWW);
@@ -3346,13 +3721,27 @@ log('WP-Statistik Link: ' + link);</pre>
         const takteNum = parseNum(raw.takte);
         const abtauungenNum = parseNum(raw.abtauungen);
 
+        // Normierter Sortier-/Filter-Key für TAZ (ISO) und WAZ (YYYY-KWww)
+        let periodKey = zeitraum;
+        if (typ === "TAZ") {
+          const mDe = zeitraum.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+          if (mDe) periodKey = `${mDe[3]}-${mDe[2]}-${mDe[1]}`;
+        } else if (typ === "WAZ") {
+          const pw = parseWazString(zeitraum);
+          if (pw) periodKey = `${pw.year}-KW${String(pw.week).padStart(2, "0")}`;
+        }
+
+        const forumStr = String(raw.forum || "").trim();
+        const forumList = splitForumList(forumStr);
+
         return {
           ...raw,
-          typ: String(raw.typ || "MAZ").toUpperCase(),
-          zeitraum: String(raw.zeitraum || ""),
+          typ, zeitraum, periodKey,
+          yearKey: extractYearFromEntry(typ, periodKey),
           nickname: String(raw.nickname || "Anonym"),
           wohngegend: String(raw.wohngegend || ""),
-          forum: String(raw.forum || "").trim(),
+          forum: forumStr,
+          forumList,
           wpTyp: String(raw.wpTyp || "LWWP"),
           wpModell: String(raw.wpModell || ""),
           verteilung: String(raw.verteilung || ""),
@@ -3367,19 +3756,256 @@ log('WP-Statistik Link: ' + link);</pre>
         };
       }
 
-      async function loadArchive() {
+      function getPeriodOptionsForType(type, sourceRows) {
+        if (type === "ALL") {
+          const map = new Map();
+          sourceRows.forEach(r => map.set(r.yearKey, (map.get(r.yearKey) || 0) + 1));
+          return Array.from(map.entries())
+            .sort((a, b) => b[0].localeCompare(a[0]))
+            .map(([yr, count]) => ({ key: yr, shortLabel: `Jahr ${yr}`, fullLabel: `Jahr ${yr}`, count }));
+        }
+        const map = new Map();
+        sourceRows.filter(r => r.typ === type).forEach(r => {
+          if (!map.has(r.periodKey)) {
+            map.set(r.periodKey, {
+              key: r.periodKey,
+              shortLabel: formatPeriodDisplay(type, r.periodKey, true),
+              fullLabel: formatPeriodDisplay(type, r.periodKey, false),
+              count: 0
+            });
+          }
+          map.get(r.periodKey).count++;
+        });
+        return Array.from(map.values()).sort((a, b) => b.key.localeCompare(a.key));
+      }
+
+      function applySmartDefaultToArchive() {
+        clearHighlight();
+        state.tazFrom = "";
+        state.tazTo = "";
+        state.selectedPeriods.clear();
+        const mazOpts = getPeriodOptionsForType("MAZ", state.archiveData);
+        if (mazOpts.length > 0) {
+          state.archiveType = "MAZ";
+          state.selectedPeriods.add(mazOpts[0].key);
+        } else {
+          state.archiveType = "ALL";
+        }
+      }
+
+      function selectArchiveType(type) {
+        clearHighlight();
+        state.archiveType = type;
+        state.selectedPeriods.clear();
+        state.tazFrom = "";
+        state.tazTo = "";
+        if (type !== "ALL") {
+          const opts = getPeriodOptionsForType(type, state.archiveData);
+          if (opts.length > 0) state.selectedPeriods.add(opts[0].key);
+        }
+        applyArchiveFilters();
+      }
+
+      function populateForumFilter() {
+        const sel = $("fltForum");
+        const prev = sel.value;
+        const set = new Set();
+        state.archiveData.forEach(r => r.forumList.forEach(f => set.add(f)));
+        const forums = Array.from(set).sort((a, b) => a.localeCompare(b, "de"));
+        sel.innerHTML = `<option value="ALL">Alle Foren</option>` +
+          forums.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
+        if (forums.includes(prev)) sel.value = prev;
+      }
+
+      function passesExtraFilters(r) {
+        const fWp = $("fltWpTyp").value;
+        const fVert = $("fltVerteilung").value;
+        const fMess = $("fltMessung").value;
+        const fForum = $("fltForum").value;
+        const q = $("fltSearch").value.trim().toLowerCase();
+
+        if (fWp !== "ALL" && r.wpTyp !== fWp) return false;
+        if (fVert !== "ALL" && r.verteilung !== fVert) return false;
+        if (fMess !== "ALL" && r.messmethode !== fMess) return false;
+        if (fForum !== "ALL" && !r.forumList.some(f => f.toLowerCase() === fForum.toLowerCase())) return false;
+        if (q) {
+          const hay = `${r.nickname} ${r.wohngegend} ${r.forum} ${r.wpModell} ${r.wpTyp} ${r.zeitraum} ${r.gebaeude} ${r.kommentar}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function passesPeriodFilter(r) {
+        if (state.archiveType === "ALL") {
+          return state.selectedPeriods.size === 0 || state.selectedPeriods.has(r.yearKey);
+        }
+        if (r.typ !== state.archiveType) return false;
+        if (state.archiveType === "TAZ" && (state.tazFrom || state.tazTo)) {
+          if (state.tazFrom && r.periodKey < state.tazFrom) return false;
+          if (state.tazTo && r.periodKey > state.tazTo) return false;
+          return true;
+        }
+        return state.selectedPeriods.size === 0 || state.selectedPeriods.has(r.periodKey);
+      }
+
+      function sortRows(rows) {
+        const key = state.sortKey;
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        const numKeys = { aussenTemp: "aussenTempNum", vlTemp: "vlTempNum", waermeGesamt: "waermeGesamtNum", azGesamt: "azGesamtNum" };
+        return rows.slice().sort((a, b) => {
+          if (numKeys[key]) {
+            const av = a[numKeys[key]], bv = b[numKeys[key]];
+            if (av === null && bv === null) return 0;
+            if (av === null) return 1;
+            if (bv === null) return -1;
+            return (av - bv) * dir;
+          }
+          const k = key === "zeitraum" ? "periodKey" : key;
+          return String(a[k] || "").localeCompare(String(b[k] || ""), "de") * dir;
+        });
+      }
+
+      function renderArchiveFilterUI(baseExtraRows) {
+        // Stufe 1: Typ-Buttons mit Zählern
+        $("archiveTypePills").innerHTML = ARCHIVE_TYPE_CONFIG.map(cfg => {
+          const cnt = cfg.key === "ALL"
+            ? baseExtraRows.length
+            : baseExtraRows.filter(r => r.typ === cfg.key).length;
+          const active = state.archiveType === cfg.key ? "active" : "";
+          return `
+            <button type="button" class="type-pill ${active}" data-type="${cfg.key}">
+              <span>${cfg.label}</span>
+              <span class="pill-count">${cnt}</span>
+            </button>
+          `;
+        }).join("");
+
+        // Stufe 2: Zeitraum-Chips
+        const cfg = ARCHIVE_TYPE_CONFIG.find(c => c.key === state.archiveType) || ARCHIVE_TYPE_CONFIG[0];
+        const opts = getPeriodOptionsForType(state.archiveType, baseExtraRows);
+        const isRangeActive = state.archiveType === "TAZ" && (state.tazFrom !== "" || state.tazTo !== "");
+        const isAllActive = !isRangeActive && state.selectedPeriods.size === 0;
+        const totalForType = state.archiveType === "ALL"
+          ? baseExtraRows.length
+          : baseExtraRows.filter(r => r.typ === state.archiveType).length;
+
+        $("archivePeriodLabel").textContent = cfg.stepTitle;
+        $("archivePeriodHint").textContent = state.archiveType === "ALL"
+          ? "Alle Zeiträume oder gezielt nach Jahr eingrenzen"
+          : "Mehrere Chips anklickbar zum Vergleichen im Diagramm";
+
+        let html = `<div class="chip-row">`;
+        if (opts.length === 0) {
+          html += `<span class="sub-line">Für diesen Typ sind aktuell keine Einträge vorhanden.</span>`;
+        } else {
+          opts.forEach(opt => {
+            const active = !isRangeActive && state.selectedPeriods.has(opt.key) ? "active" : "";
+            html += `
+              <button type="button" class="period-chip ${active}" data-period="${escapeHtml(opt.key)}">
+                <span>${escapeHtml(opt.shortLabel)}</span>
+                <span style="opacity:0.75;">(${opt.count})</span>
+              </button>
+            `;
+          });
+          html += `
+            <button type="button" class="period-chip chip-all ${isAllActive ? "active" : ""}" data-period="__ALL__">
+              <span>${cfg.allLabel}</span>
+              <span style="opacity:0.8;">(${totalForType})</span>
+            </button>
+          `;
+        }
+        html += `</div>`;
+
+        if (state.archiveType === "TAZ") {
+          html += `
+            <div class="date-range-row">
+              <div class="field">
+                <label for="inFltTazFrom">Oder Zeitraum von</label>
+                <input type="date" id="inFltTazFrom" value="${escapeHtml(state.tazFrom)}">
+              </div>
+              <div class="field">
+                <label for="inFltTazTo">bis</label>
+                <input type="date" id="inFltTazTo" value="${escapeHtml(state.tazTo)}">
+              </div>
+              ${isRangeActive ? `<button type="button" id="btnClearTazRange" class="btn btn-secondary btn-sm">Bereich löschen</button>` : ""}
+            </div>
+          `;
+        }
+
+        $("archivePeriodControls").innerHTML = html;
+
+        if (state.archiveType === "TAZ") {
+          const fEl = $("inFltTazFrom"), tEl = $("inFltTazTo");
+          const onRange = () => {
+            state.tazFrom = fEl.value;
+            state.tazTo = tEl.value;
+            if (state.tazFrom || state.tazTo) state.selectedPeriods.clear();
+            else if (opts[0]) state.selectedPeriods.add(opts[0].key);
+            applyArchiveFilters();
+          };
+          fEl.addEventListener("change", onRange);
+          tEl.addEventListener("change", onRange);
+          const clr = $("btnClearTazRange");
+          if (clr) {
+            clr.addEventListener("click", () => {
+              state.tazFrom = ""; state.tazTo = "";
+              state.selectedPeriods.clear();
+              if (opts[0]) state.selectedPeriods.add(opts[0].key);
+              applyArchiveFilters();
+            });
+          }
+        }
+      }
+
+      function buildChartStatusLabel() {
+        const n = state.chartEntries.length;
+        const tot = state.archiveData.length;
+        if (state.archiveType === "ALL") {
+          if (state.selectedPeriods.size === 0) return `Alle Typen · Alle Zeiträume (${n} von ${tot})`;
+          return `Alle Typen · ${Array.from(state.selectedPeriods).sort().reverse().join(" + ")} (${n} von ${tot})`;
+        }
+        if (state.archiveType === "TAZ" && (state.tazFrom || state.tazTo)) {
+          return `TAZ · ${state.tazFrom ? formatIsoDateDe(state.tazFrom) : "…"} bis ${state.tazTo ? formatIsoDateDe(state.tazTo) : "…"} (${n} von ${tot})`;
+        }
+        const cfg = ARCHIVE_TYPE_CONFIG.find(c => c.key === state.archiveType);
+        if (state.selectedPeriods.size === 0) return `${state.archiveType} · ${cfg.allLabel} (${n} von ${tot})`;
+        const chosen = Array.from(state.selectedPeriods).sort().reverse()
+          .map(k => formatPeriodDisplay(state.archiveType, k, state.selectedPeriods.size > 1));
+        return `${state.archiveType} · ${chosen.join(" + ")} (${n} von ${tot})`;
+      }
+
+      function applyArchiveFilters() {
+        const baseExtra = state.archiveData.filter(passesExtraFilters);
+        renderArchiveFilterUI(baseExtra);
+
+        state.chartEntries = sortRows(baseExtra.filter(passesPeriodFilter));
+        state.tableEntries = state.syncTable ? state.chartEntries : sortRows(baseExtra);
+
+        $("unsyncNotice").classList.toggle("hidden", state.syncTable);
+        $("tableCountInfo").textContent = state.syncTable
+          ? `${state.tableEntries.length} von ${state.archiveData.length} Einträgen angezeigt`
+          : `${state.tableEntries.length} Einträge in Tabelle (${state.chartEntries.length} im Diagramm)`;
+
+        renderArchiveTable();
+        renderScatterPlot();
+      }
+
+      async function loadArchive(applyDefaultOnFirst = true) {
         $("archiveStatus").textContent = "⏳ Lade Einträge aus dem Community-Archiv…";
         try {
-          const res = await fetch(API_URL + "?t=" + Date.now(), {
-            method: "GET",
-            redirect: "follow"
-          });
+          const res = await fetch(API_URL + "?t=" + Date.now(), { method: "GET", redirect: "follow" });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           const list = Array.isArray(data) ? data : [];
           state.archiveData = list.map(normalizeArchiveRow);
           $("archiveCountBadge").textContent = String(state.archiveData.length);
           populateForumFilter();
+
+          if (applyDefaultOnFirst && !state.archiveInitialized) {
+            applySmartDefaultToArchive();
+            state.archiveInitialized = true;
+          }
+
           applyArchiveFilters();
           const timeStr = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
           $("archiveStatus").textContent = `✅ ${state.archiveData.length} Einträge geladen (Stand ${timeStr} Uhr)`;
@@ -3389,68 +4015,21 @@ log('WP-Statistik Link: ' + link);</pre>
         }
       }
 
-      function populateForumFilter() {
-        const sel = $("fltForum");
-        const prev = sel.value;
-        const forums = Array.from(new Set(state.archiveData.map(r => r.forum).filter(Boolean))).sort((a, b) => a.localeCompare(b, "de"));
-        sel.innerHTML = `<option value="ALL">Alle Foren</option>` + forums.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
-        if (forums.includes(prev)) sel.value = prev;
-      }
-
-      function applyArchiveFilters() {
-        const fTyp = $("fltTyp").value;
-        const fWp = $("fltWpTyp").value;
-        const fVert = $("fltVerteilung").value;
-        const fMess = $("fltMessung").value;
-        const fForum = $("fltForum").value;
-        const q = $("fltSearch").value.trim().toLowerCase();
-
-        let rows = state.archiveData.filter(r => {
-          if (fTyp !== "ALL" && r.typ !== fTyp) return false;
-          if (fWp !== "ALL" && r.wpTyp !== fWp) return false;
-          if (fVert !== "ALL" && r.verteilung !== fVert) return false;
-          if (fMess !== "ALL" && r.messmethode !== fMess) return false;
-          if (fForum !== "ALL" && r.forum !== fForum) return false;
-          if (q) {
-            const hay = `${r.nickname} ${r.wohngegend} ${r.forum} ${r.wpModell} ${r.wpTyp} ${r.zeitraum} ${r.gebaeude} ${r.kommentar}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        // Sortieren
-        const key = state.sortKey;
-        const dir = state.sortDir === "asc" ? 1 : -1;
-        const numKeys = { aussenTemp: "aussenTempNum", vlTemp: "vlTempNum", waermeGesamt: "waermeGesamtNum", azGesamt: "azGesamtNum" };
-
-        rows.sort((a, b) => {
-          if (numKeys[key]) {
-            const av = a[numKeys[key]], bv = b[numKeys[key]];
-            if (av === null && bv === null) return 0;
-            if (av === null) return 1;
-            if (bv === null) return -1;
-            return (av - bv) * dir;
-          }
-          return String(a[key] || "").localeCompare(String(b[key] || ""), "de") * dir;
-        });
-
-        state.filteredArchive = rows;
-        $("tableCountInfo").textContent = `${rows.length} von ${state.archiveData.length} Einträgen angezeigt`;
-        renderArchiveTable();
-        renderScatterPlot();
-      }
-
       function renderArchiveTable() {
         const tbody = $("archiveTableBody");
-        if (state.filteredArchive.length === 0) {
+        if (state.tableEntries.length === 0) {
           tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:1.6rem; color:var(--text-muted);">Keine passenden Einträge gefunden.</td></tr>`;
           return;
         }
+        const chartIdSet = new Set(state.chartEntries.map(r => String(r.id)));
 
-        tbody.innerHTML = state.filteredArchive.map((r, idx) => {
+        tbody.innerHTML = state.tableEntries.map((r, idx) => {
           const azSt = getAzStyle(r.azGesamtNum);
           const mess = MESS_META[r.messmethode] || MESS_META.extern;
           const periodTxt = formatPeriodDisplay(r.typ, r.zeitraum);
+          const inChart = chartIdSet.has(String(r.id));
+          const isHi = state.highlightedId && String(state.highlightedId) === String(r.id);
+
           const atSub = [];
           if (r.minAtNum !== null || r.maxAtNum !== null) {
             atSub.push(`${r.minAtNum !== null ? fmtNum(r.minAtNum, 1) : "–"} / ${r.maxAtNum !== null ? fmtNum(r.maxAtNum, 1) : "–"}°`);
@@ -3458,8 +4037,14 @@ log('WP-Statistik Link: ' + link);</pre>
           if (r.raumTempNum !== null) atSub.push(`RT ${fmtNum(r.raumTempNum, 1)} °C`);
 
           const hasZuh = (r.zuheizung && r.zuheizung !== "Keine") || r.zuheizungHinweis;
+          const forumHtml = r.forumList.length
+            ? `<div style="display:flex; flex-wrap:wrap; gap:0.2rem; margin-top:0.18rem;">${r.forumList.map(f => `<span class="badge badge-forum">${escapeHtml(f)}</span>`).join("")}</div>`
+            : "";
+
+          const rowCls = [isHi ? "row-highlighted" : "", !inChart ? "row-outside-chart" : ""].filter(Boolean).join(" ");
+
           return `
-            <tr data-row-idx="${idx}">
+            <tr data-row-idx="${idx}" class="${rowCls}">
               <td>
                 <span class="badge badge-typ-${escapeHtml(r.typ)}">${escapeHtml(r.typ)}</span>
                 <div style="font-weight:700; margin-top:0.15rem;">${escapeHtml(periodTxt)}</div>
@@ -3467,7 +4052,7 @@ log('WP-Statistik Link: ' + link);</pre>
               <td>
                 <strong>${escapeHtml(r.nickname)}</strong>
                 ${r.wohngegend ? `<div class="sub-line">${escapeHtml(r.wohngegend)}</div>` : ""}
-                ${r.forum ? `<div style="margin-top:0.15rem;"><span class="badge badge-forum">${escapeHtml(r.forum)}</span></div>` : ""}
+                ${forumHtml}
               </td>
               <td>
                 <div style="font-weight:700;">${escapeHtml(r.wpModell || "–")}</div>
@@ -3505,8 +4090,9 @@ log('WP-Statistik Link: ' + link);</pre>
                   ? `<span style="color:#c2410c; font-weight:700; font-size:0.75rem;">🔥 ${escapeHtml(r.zuheizung !== "Keine" ? r.zuheizung : "Ja")}</span>`
                   : `<span class="sub-line">Keine</span>`}
               </td>
-              <td class="actions-cell">
+              <td>
                 <div class="action-icons">
+                  <button type="button" class="icon-btn btn-row-focus" data-idx="${idx}" title="Im Diagramm hervorheben" aria-label="Im Diagramm hervorheben">🎯</button>
                   <button type="button" class="icon-btn btn-row-edit" data-idx="${idx}" title="Eintrag bearbeiten" aria-label="Eintrag bearbeiten">✏️</button>
                   <button type="button" class="icon-btn icon-btn-del btn-row-del" data-idx="${idx}" title="Eintrag löschen" aria-label="Eintrag löschen">🗑️</button>
                 </div>
@@ -3516,14 +4102,59 @@ log('WP-Statistik Link: ' + link);</pre>
         }).join("");
       }
 
-      /* Interaktives Streudiagramm: AZ Gesamt vs. Ø AT */
+      /* ======================================================================
+         12. STREUDIAGRAMM (KRÄFTIGE VERTIKALE TEMPERATURLINIEN + HIGHLIGHT)
+         ====================================================================== */
+      function clearHighlight() {
+        state.highlightedId = null;
+        if (state.highlightRaf) cancelAnimationFrame(state.highlightRaf);
+        state.highlightRaf = null;
+      }
+
+      function highlightEntryInChart(entry) {
+        if (!entry || entry.aussenTempNum === null || entry.azGesamtNum === null) {
+          showToast("Dieser Eintrag hat keine Ø Außentemperatur oder AZ fürs Diagramm.", "warn");
+          return;
+        }
+        const exists = state.chartEntries.some(e => String(e.id) === String(entry.id));
+        if (!exists) {
+          showToast("Dieser Eintrag ist im Diagramm aktuell durch den Zeitraum-Filter ausgeblendet.", "info");
+          return;
+        }
+        clearHighlight();
+        state.highlightedId = String(entry.id);
+        state.highlightStart = performance.now();
+        renderArchiveTable();
+
+        const panel = $("scatterWrap").closest(".panel");
+        const rect = panel.getBoundingClientRect();
+        if (rect.top < 0 || rect.bottom > window.innerHeight) {
+          panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        const step = () => {
+          if (state.highlightedId !== String(entry.id)) return;
+          renderScatterPlot();
+          if (performance.now() - state.highlightStart < 2500) {
+            state.highlightRaf = requestAnimationFrame(step);
+          } else {
+            state.highlightedId = null;
+            renderScatterPlot();
+            renderArchiveTable();
+          }
+        };
+        state.highlightRaf = requestAnimationFrame(step);
+      }
+
       function renderScatterPlot() {
         const wrap = $("scatterWrap");
         const canvas = $("scatterCanvas");
         if (!wrap || !canvas || state.activeTab !== "archive") return;
 
+        $("chartStatusBadge").textContent = buildChartStatusLabel();
+
         const rect = wrap.getBoundingClientRect();
-        const W = Math.max(320, Math.floor(rect.width));
+        const W = Math.max(300, Math.floor(rect.width));
         const H = Math.max(240, Math.floor(rect.height));
         const dpr = window.devicePixelRatio || 1;
         canvas.width = W * dpr;
@@ -3533,10 +4164,18 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
 
-        const ptsData = state.filteredArchive.filter(r => r.aussenTempNum !== null && r.azGesamtNum !== null);
+        const ptsData = state.chartEntries.filter(r => r.aussenTempNum !== null && r.azGesamtNum !== null);
         state.scatterPoints = [];
 
-        const pad = { top: 22, right: 24, bottom: 42, left: 52 };
+        if (ptsData.length > 0) {
+          const avgAz = ptsData.reduce((s, r) => s + r.azGesamtNum, 0) / ptsData.length;
+          const avgAt = ptsData.reduce((s, r) => s + r.aussenTempNum, 0) / ptsData.length;
+          $("chartAvgInfo").textContent = `Ø Auswahl: AZ ${fmtNum(avgAz, 2)} bei ${fmtNum(avgAt, 1)} °C`;
+        } else {
+          $("chartAvgInfo").textContent = "";
+        }
+
+        const pad = { top: 22, right: 20, bottom: 42, left: 48 };
         const plotW = W - pad.left - pad.right;
         const plotH = H - pad.top - pad.bottom;
 
@@ -3551,92 +4190,120 @@ log('WP-Statistik Link: ' + link);</pre>
 
         const ats = ptsData.map(p => p.aussenTempNum);
         const azs = ptsData.map(p => p.azGesamtNum);
-        const minX = Math.floor(Math.min(-5, ...ats) - 1);
-        const maxX = Math.ceil(Math.max(15, ...ats) + 1);
-        const minY = Math.max(1.5, Math.floor((Math.min(2.5, ...azs) - 0.3) * 2) / 2);
-        const maxY = Math.ceil((Math.max(5.0, ...azs) + 0.3) * 2) / 2;
+        const rawMinX = Math.min(...ats), rawMaxX = Math.max(...ats);
+        const minX = Math.floor(Math.min(rawMinX - 1.2, rawMinX < 3 ? -3 : rawMinX - 1.5));
+        const maxX = Math.ceil(Math.max(rawMaxX + 1.2, rawMaxX < 2 ? 4 : rawMaxX + 1.5));
+        const minY = Math.max(1.5, Math.floor((Math.min(2.8, ...azs) - 0.35) * 2) / 2);
+        const maxY = Math.ceil((Math.max(4.8, ...azs) + 0.35) * 2) / 2;
 
-        const mapX = x => pad.left + ((x - minX) / (maxX - minX)) * plotW;
-        const mapY = y => pad.top + plotH - ((y - minY) / (maxY - minY)) * plotH;
+        const mapX = x => pad.left + ((x - minX) / Math.max(1, maxX - minX)) * plotW;
+        const mapY = y => pad.top + plotH - ((y - minY) / Math.max(0.5, maxY - minY)) * plotH;
 
-        // Horizontale Gitterlinien (AZ)
-        ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        for (let yv = Math.ceil(minY * 2) / 2; yv <= maxY; yv += 0.5) {
+        // 1. Dezente horizontale AZ-Linien
+        ctx.font = '600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        for (let yv = Math.ceil(minY * 2) / 2; yv <= maxY + 0.001; yv += 0.5) {
           const py = mapY(yv);
           ctx.beginPath();
           ctx.moveTo(pad.left, py);
           ctx.lineTo(W - pad.right, py);
-          ctx.strokeStyle = Math.abs(yv - Math.round(yv)) < 0.01 ? "#cbd5e1" : "#f1f5f9";
+          ctx.strokeStyle = "#e2e8f0";
           ctx.lineWidth = 1;
           ctx.stroke();
 
           ctx.fillStyle = "#64748b";
           ctx.textAlign = "right";
-          ctx.fillText(fmtNum(yv, 1), pad.left - 8, py + 4);
+          ctx.fillText(fmtNum(yv, 1), pad.left - 8, py + 3.5);
         }
 
-        // Vertikale Gitterlinien (AT)
-        const stepX = (maxX - minX) > 22 ? 5 : 2;
+        // 2. Kräftige vertikale Temperaturlinien von unten nach oben (v1.3)
+        const spanX = maxX - minX;
+        const stepX = spanX > 18 ? 4 : (spanX > 8 ? 2 : 1);
         for (let xv = Math.ceil(minX / stepX) * stepX; xv <= maxX; xv += stepX) {
           const px = mapX(xv);
+          const isZero = xv === 0;
           ctx.beginPath();
           ctx.moveTo(px, pad.top);
           ctx.lineTo(px, H - pad.bottom);
-          ctx.strokeStyle = xv === 0 ? "#94a3b8" : "#f1f5f9";
-          ctx.lineWidth = xv === 0 ? 1.2 : 1;
+          ctx.strokeStyle = isZero ? "#64748b" : "#b6c2d1";
+          ctx.lineWidth = isZero ? 2.4 : 1.6;
           ctx.stroke();
 
-          ctx.fillStyle = "#64748b";
+          ctx.fillStyle = isZero ? "#0f172a" : "#475569";
+          ctx.font = isZero
+            ? '800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+            : '600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
           ctx.textAlign = "center";
           ctx.fillText(`${xv}°C`, px, H - pad.bottom + 16);
         }
 
-        // Achsen-Beschriftungen
+        // Falls 0 °C zwischen den Ticks liegt, trotzdem stark hervorheben
+        if (minX < 0 && maxX > 0 && (0 % stepX !== 0)) {
+          const px0 = mapX(0);
+          ctx.beginPath();
+          ctx.moveTo(px0, pad.top);
+          ctx.lineTo(px0, H - pad.bottom);
+          ctx.strokeStyle = "#64748b";
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+        }
+
+        // Achsentitel
         ctx.fillStyle = "#475569";
         ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
         ctx.textAlign = "center";
         ctx.fillText("Ø Außentemperatur (°C)", pad.left + plotW / 2, H - 8);
         ctx.save();
-        ctx.translate(15, pad.top + plotH / 2);
+        ctx.translate(14, pad.top + plotH / 2);
         ctx.rotate(-Math.PI / 2);
         ctx.fillText("Arbeitszahl (AZ)", 0, 0);
         ctx.restore();
         ctx.textAlign = "left";
 
-        // Datenpunkte
+        // 3. Datenpunkte (inkl. Highlight-Ring)
+        const nowTs = performance.now();
         ptsData.forEach(entry => {
           const px = mapX(entry.aussenTempNum);
           const py = mapY(entry.azGesamtNum);
           const st = getAzStyle(entry.azGesamtNum);
+          const isHi = state.highlightedId && String(state.highlightedId) === String(entry.id);
+
+          if (isHi) {
+            const pulse = (Math.sin(((nowTs - state.highlightStart) / 1000) * 7) + 1) / 2;
+            ctx.beginPath();
+            ctx.arc(px, py, 11 + pulse * 7, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(37, 99, 235, ${0.28 - pulse * 0.14})`;
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = "#2563eb";
+            ctx.stroke();
+          }
+
           ctx.beginPath();
-          ctx.arc(px, py, 6.2, 0, Math.PI * 2);
+          ctx.arc(px, py, isHi ? 8.2 : 6.4, 0, Math.PI * 2);
           ctx.fillStyle = st.accent;
           ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = isHi ? 2.6 : 2;
+          ctx.strokeStyle = isHi ? "#0f172a" : "#ffffff";
           ctx.stroke();
-          state.scatterPoints.push({ x: px, y: py, r: 9, entry });
+
+          state.scatterPoints.push({ x: px, y: py, entry });
         });
       }
 
       function findScatterPointAt(ev) {
-        const canvas = $("scatterCanvas");
-        const rect = canvas.getBoundingClientRect();
+        const rect = $("scatterCanvas").getBoundingClientRect();
         const mx = ev.clientX - rect.left;
         const my = ev.clientY - rect.top;
-        let closest = null, bestDist = 14;
+        let closest = null, bestDist = 16;
         for (const p of state.scatterPoints) {
           const dist = Math.hypot(p.x - mx, p.y - my);
-          if (dist < bestDist) {
-            bestDist = dist;
-            closest = p;
-          }
+          if (dist < bestDist) { bestDist = dist; closest = p; }
         }
         return { closest, mx, my, width: rect.width };
       }
 
       /* ======================================================================
-         12. TAB-WECHSEL & EVENT-LISTENER
+         13. TAB-WECHSEL & EVENT-LISTENER
          ====================================================================== */
       function switchTab(tab) {
         state.activeTab = tab;
@@ -3644,12 +4311,9 @@ log('WP-Statistik Link: ' + link);</pre>
         $("tabBtnArchive").classList.toggle("active", tab === "archive");
         $("viewGenerator").classList.toggle("hidden", tab !== "generator");
         $("viewArchive").classList.toggle("hidden", tab !== "archive");
-        if (tab === "archive") {
-          setTimeout(() => renderScatterPlot(), 30);
-        }
+        if (tab === "archive") setTimeout(() => renderScatterPlot(), 30);
       }
 
-      // Navigation
       $("tabBtnGenerator").addEventListener("click", () => switchTab("generator"));
       $("tabBtnArchive").addEventListener("click", () => switchTab("archive"));
       $("btnCloseUrlBanner").addEventListener("click", () => $("urlImportBanner").classList.add("hidden"));
@@ -3680,26 +4344,17 @@ log('WP-Statistik Link: ' + link);</pre>
 
       $("btnInsertExample").addEventListener("click", () => {
         $("inSmartImport").value = [
-          "typ: MAZ",
-          "zeitraum: 2026-11",
-          "stromHeizen: 412,5 kWh",
-          "waermeHeizen: 1785 kWh",
-          "stromWW: 58 kWh",
-          "waermeWW: 182 kWh",
-          "aussenTemp: 3,8 °C",
-          "minAt: -4,2 °C",
-          "maxAt: 13,5 °C",
-          "vlTemp: 34,5 °C",
-          "rlTemp: 29,8 °C",
-          "raumTemp: 21,6 °C",
-          "takte: 38",
-          "abtauungen: 64"
+          "typ: MAZ", "zeitraum: 2026-11",
+          "stromHeizen: 412,5 kWh", "waermeHeizen: 1785 kWh",
+          "stromWW: 58 kWh", "waermeWW: 182 kWh",
+          "aussenTemp: 3,8 °C", "minAt: -4,2 °C", "maxAt: 13,5 °C",
+          "vlTemp: 34,5 °C", "rlTemp: 29,8 °C", "raumTemp: 21,6 °C",
+          "takte: 38", "abtauungen: 64"
         ].join("\n");
       });
 
       $("btnApplySmartImport").addEventListener("click", () => {
-        const parsed = parseSmartHomeInput($("inSmartImport").value);
-        const res = applyImportedObject(parsed, "Smart-Home-Import");
+        const res = applyImportedObject(parseSmartHomeInput($("inSmartImport").value));
         if (res.applied > 0) {
           const extra = res.ignored.length ? ` (ignoriert: ${res.ignored.join(", ")})` : "";
           showToast(`${res.applied} Feld(er) übernommen${extra}`, "success");
@@ -3712,19 +4367,33 @@ log('WP-Statistik Link: ' + link);</pre>
         copyToClipboard(buildMagicLinkFromForm(), "Magischer Link kopiert!");
       });
 
-      // Zeitraum-Typ & Eingabemodus & Karten-Theme
-      ["TAZ", "MAZ", "JAZ", "PAZ"].forEach(t => {
+      // Typ, WAZ, Modus, Theme & Foren-Chips
+      ["TAZ", "WAZ", "MAZ", "JAZ", "PAZ"].forEach(t => {
         $("btnTyp" + t).addEventListener("click", () => setPeriodType(t));
       });
+      $("inDateWAZYear").addEventListener("input", () => { updateWazPreview(); updateGenerator(); });
+      $("inDateWAZWeek").addEventListener("change", () => { updateWazPreview(); updateGenerator(); });
       $("btnModeSplit").addEventListener("click", () => setInputMode("split"));
       $("btnModeTotal").addEventListener("click", () => setInputMode("total"));
       $("btnCardThemeDark").addEventListener("click", () => setCardTheme("dark"));
       $("btnCardThemeLight").addEventListener("click", () => setCardTheme("light"));
       $("btnResetStamm").addEventListener("click", resetStamm);
 
-      // Alle Formular-Eingaben live an Vorschau binden
+      $("forumChipsContainer").addEventListener("click", ev => {
+        const chip = ev.target.closest(".forum-chip[data-forum]");
+        if (!chip) return;
+        const name = chip.dataset.forum;
+        if (state.selectedForums.has(name)) state.selectedForums.delete(name);
+        else state.selectedForums.add(name);
+        renderForumChips();
+        saveStamm();
+        updateGenerator();
+      });
+
+      $("inForumCustom").addEventListener("input", () => { saveStamm(); updateGenerator(); });
+
       document.querySelectorAll("#viewGenerator input, #viewGenerator select").forEach(el => {
-        if (el.id === "inSmartImport" || el.id === "inPin") return;
+        if (["inSmartImport", "inPin", "inForumCustom", "inDateWAZYear", "inDateWAZWeek"].includes(el.id)) return;
         const handler = () => {
           if (STAMM_FIELDS.some(([id]) => id === el.id)) saveStamm();
           updateGenerator();
@@ -3740,14 +4409,53 @@ log('WP-Statistik Link: ' + link);</pre>
       });
       $("btnSubmitArchive").addEventListener("click", handleSubmitArchive);
 
-      // Archiv-Filter, Sortierung & Tabellen-Klicks
-      ["fltTyp", "fltWpTyp", "fltVerteilung", "fltMessung", "fltForum"].forEach(id => {
-        $(id).addEventListener("change", applyArchiveFilters);
+      // Archiv: Stufe 1 (Typ-Buttons) & Stufe 2 (Zeitraum-Chips)
+      $("archiveTypePills").addEventListener("click", ev => {
+        const btn = ev.target.closest(".type-pill[data-type]");
+        if (!btn) return;
+        selectArchiveType(btn.dataset.type);
       });
-      $("fltSearch").addEventListener("input", applyArchiveFilters);
-      $("btnRefreshArchive").addEventListener("click", loadArchive);
-      $("btnResetFilters").addEventListener("click", () => {
-        $("fltTyp").value = "ALL";
+
+      $("archivePeriodControls").addEventListener("click", ev => {
+        const chip = ev.target.closest(".period-chip[data-period]");
+        if (!chip) return;
+        const val = chip.dataset.period;
+        state.tazFrom = "";
+        state.tazTo = "";
+        clearHighlight();
+        if (val === "__ALL__") {
+          state.selectedPeriods.clear();
+        } else {
+          if (state.selectedPeriods.has(val)) state.selectedPeriods.delete(val);
+          else state.selectedPeriods.add(val);
+        }
+        applyArchiveFilters();
+      });
+
+      $("chkSyncTable").addEventListener("change", ev => {
+        state.syncTable = ev.target.checked;
+        $("syncToggleLabel").textContent = state.syncTable
+          ? "Tabelle mit Diagramm-Filter synchronisieren"
+          : "Filter nur fürs Diagramm – Tabelle zeigt alle";
+        applyArchiveFilters();
+      });
+
+      $("btnResetSmartDefault").addEventListener("click", () => {
+        applySmartDefaultToArchive();
+        applyArchiveFilters();
+        showToast("Standard wiederhergestellt (aktuellste MAZ).", "info");
+      });
+
+      $("btnShowAllArchive").addEventListener("click", () => {
+        clearHighlight();
+        state.archiveType = "ALL";
+        state.selectedPeriods.clear();
+        state.tazFrom = "";
+        state.tazTo = "";
+        applyArchiveFilters();
+      });
+
+      $("btnClearExtraFilters").addEventListener("click", () => {
         $("fltWpTyp").value = "ALL";
         $("fltVerteilung").value = "ALL";
         $("fltMessung").value = "ALL";
@@ -3755,6 +4463,12 @@ log('WP-Statistik Link: ' + link);</pre>
         $("fltSearch").value = "";
         applyArchiveFilters();
       });
+
+      ["fltWpTyp", "fltVerteilung", "fltMessung", "fltForum"].forEach(id => {
+        $(id).addEventListener("change", applyArchiveFilters);
+      });
+      $("fltSearch").addEventListener("input", applyArchiveFilters);
+      $("btnRefreshArchive").addEventListener("click", () => loadArchive(false));
 
       document.querySelectorAll(".archive-table th.sortable").forEach(th => {
         th.addEventListener("click", () => {
@@ -3766,23 +4480,29 @@ log('WP-Statistik Link: ' + link);</pre>
       });
 
       $("archiveTableBody").addEventListener("click", ev => {
+        const focusBtn = ev.target.closest(".btn-row-focus");
+        if (focusBtn) {
+          ev.stopPropagation();
+          highlightEntryInChart(state.tableEntries[Number(focusBtn.dataset.idx)]);
+          return;
+        }
         const editBtn = ev.target.closest(".btn-row-edit");
         if (editBtn) {
           ev.stopPropagation();
-          const entry = state.filteredArchive[Number(editBtn.dataset.idx)];
+          const entry = state.tableEntries[Number(editBtn.dataset.idx)];
           if (entry) startEditEntry(entry);
           return;
         }
         const delBtn = ev.target.closest(".btn-row-del");
         if (delBtn) {
           ev.stopPropagation();
-          const entry = state.filteredArchive[Number(delBtn.dataset.idx)];
+          const entry = state.tableEntries[Number(delBtn.dataset.idx)];
           if (entry) openPinModal("delete", entry);
           return;
         }
         const tr = ev.target.closest("tr[data-row-idx]");
         if (tr) {
-          const entry = state.filteredArchive[Number(tr.dataset.rowIdx)];
+          const entry = state.tableEntries[Number(tr.dataset.rowIdx)];
           if (entry) openDetailModal(entry);
         }
       });
@@ -3799,7 +4519,7 @@ log('WP-Statistik Link: ' + link);</pre>
         const e = closest.entry;
         $("scatterCanvas").style.cursor = "pointer";
         tt.innerHTML = `
-          <strong>${escapeHtml(e.nickname)}</strong> · ${escapeHtml(e.typ)} ${escapeHtml(formatPeriodDisplay(e.typ, e.zeitraum))}<br>
+          <strong>${escapeHtml(e.nickname)}</strong> · ${escapeHtml(e.typ)} ${escapeHtml(formatPeriodDisplay(e.typ, e.zeitraum, true))}<br>
           ${escapeHtml(e.wpModell || e.wpTyp)}<br>
           <strong>AZ ${fmtNum(e.azGesamtNum, 2)}</strong> bei Ø AT <strong>${fmtNum(e.aussenTempNum, 1)} °C</strong>
         `;
@@ -3809,18 +4529,13 @@ log('WP-Statistik Link: ' + link);</pre>
         tt.style.top = `${Math.max(8, my - 18)}px`;
       });
 
-      $("scatterCanvas").addEventListener("mouseleave", () => {
-        $("scatterTooltip").classList.add("hidden");
-      });
-
+      $("scatterCanvas").addEventListener("mouseleave", () => $("scatterTooltip").classList.add("hidden"));
       $("scatterCanvas").addEventListener("click", ev => {
         const { closest } = findScatterPointAt(ev);
         if (closest) openDetailModal(closest.entry);
       });
 
-      window.addEventListener("resize", () => {
-        if (state.activeTab === "archive") renderScatterPlot();
-      });
+      window.addEventListener("resize", () => { if (state.activeTab === "archive") renderScatterPlot(); });
 
       // Modale
       $("btnCloseDetailModal").addEventListener("click", closeDetailModal);
@@ -3836,7 +4551,7 @@ log('WP-Statistik Link: ' + link);</pre>
       $("inModalPin").addEventListener("keydown", ev => { if (ev.key === "Enter") confirmPinModal(); });
 
       /* ======================================================================
-         13. INITIALISIERUNG
+         14. INITIALISIERUNG
          ====================================================================== */
       initDefaultDates();
       loadStamm();
@@ -3848,7 +4563,7 @@ log('WP-Statistik Link: ' + link);</pre>
       }
       importFromUrl();
       updateGenerator();
-      loadArchive();
+      loadArchive(true);
     })();
   </script>
 </body>
