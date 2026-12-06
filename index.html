@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WP-Statistik &amp; Community-Archiv (v1.3)</title>
+  <title>WP-Statistik &amp; Community-Archiv (v1.4)</title>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & BASIS-LAYOUT
@@ -1393,6 +1393,281 @@
       flex-wrap: wrap;
       gap: 0.5rem;
     }
+
+    /* ==========================================================================
+       9. V1.4 ERWEITERUNGEN (UMWELTERTRAG, DACH-KARTE, STATS, EXPLORER, PREIS)
+       ========================================================================== */
+    .umwelt-toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-sm);
+      padding: 0.58rem 0.78rem;
+      margin-bottom: 0.75rem;
+    }
+    .umwelt-toggle-box.is-umwelt {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+    .umwelt-switch-wrap {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .umwelt-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.34rem 0.62rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .umwelt-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .umwelt-btn.active[data-umwelt="1"] {
+      background: var(--success);
+    }
+    .preset-info-line {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 6px;
+      padding: 0.28rem 0.55rem;
+      margin-top: 0.25rem;
+    }
+
+    /* V1.4 Archiv-Statistiken & Schnell-Chips */
+    .stats-grid-v14 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+    @media (min-width: 680px) {
+      .stats-grid-v14 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1120px) {
+      .stats-grid-v14 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .stat-kpi-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+    }
+    .stat-kpi-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+    }
+    .stat-kpi-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 0.12rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-kpi-sub {
+      font-size: 0.7rem;
+      color: var(--text-sec);
+      margin-top: 0.08rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .wptyp-compare-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+    .wptyp-comp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 0.34rem 0.65rem;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .wptyp-comp-pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .wptyp-comp-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* V1.4 DACH PLZ-Karte & Data Explorer Split */
+    .archive-viz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 1060px) {
+      .archive-viz-grid {
+        grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+        align-items: stretch;
+      }
+      .archive-viz-grid > .panel {
+        margin-bottom: 0;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+    .explorer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding: 0.5rem 0.65rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.76rem;
+    }
+    .explorer-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      font-weight: 700;
+      color: var(--text-sec);
+    }
+    .explorer-controls select {
+      width: auto;
+      padding: 0.28rem 0.5rem;
+      font-size: 0.76rem;
+    }
+    .explorer-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--text-sec);
+      margin-top: 0.45rem;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 3px;
+    }
+
+    /* DACH Karte Container */
+    .dach-map-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 310px;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0.35rem;
+    }
+    #dachMapSvg {
+      width: 100%;
+      height: 100%;
+      max-height: 350px;
+      display: block;
+    }
+    .plz-bubble {
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .plz-bubble:hover circle.main-dot {
+      stroke: #0f172a;
+      stroke-width: 2.5;
+    }
+    .plz-bubble.active circle.main-dot {
+      stroke: #0f172a;
+      stroke-width: 3;
+    }
+    .plz-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* V1.4 Wärmepreis-Rechner */
+    .fuel-calc-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.85rem;
+      margin-top: 0.75rem;
+    }
+    .fuel-calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin-top: 0.5rem;
+    }
+    @media (min-width: 600px) {
+      .fuel-calc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .fuel-result-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.6rem;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.8rem;
+    }
+    .fuel-pill {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.35rem 0.62rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .fuel-pill.saving-pos {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #15803d;
+    }
+    .fuel-pill.saving-neg {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
   </style>
 </head>
 <body>
@@ -1407,7 +1682,7 @@
         <div>
           <div class="brand-title-row">
             <h1>WP-Statistik &amp; Community-Archiv</h1>
-            <span class="version-badge">v1.3</span>
+            <span class="version-badge">v1.4</span>
           </div>
           <p class="brand-sub">Einheitliche TAZ · WAZ · MAZ · JAZ · PAZ Karten, Foren-Tabellen &amp; Vergleichsarchiv</p>
         </div>
@@ -1641,8 +1916,8 @@ log('WP-Statistik Link: ' + link);</pre>
               </div>
 
               <div class="field">
-                <label for="inWohngegend">Wohngegend / Region</label>
-                <input type="text" id="inWohngegend" placeholder="z. B. Region / PLZ-Bereich" maxlength="50">
+                <label for="inWohngegend">Wohngegend / Region <span class="field-hint">(2-stellige PLZ für Karte)</span></label>
+                <input type="text" id="inWohngegend" placeholder="z. B. Allgäu / 87xxx (oder AT-4020 / CH-8000)" maxlength="50">
               </div>
 
               <!-- Foren-Auswahl als klickbare Chips + Freitext -->
@@ -1652,6 +1927,21 @@ log('WP-Statistik Link: ' + link);</pre>
                 </label>
                 <div id="forumChipsContainer" class="forum-chips-wrap" role="group" aria-label="Foren auswählen"></div>
                 <input type="text" id="inForumCustom" placeholder="Weitere Foren / Sonstiges (optional, kommagetrennt)" maxlength="100">
+              </div>
+
+              <div class="field field-full">
+                <label for="selWpPreset">
+                  <span>WP-Modell Vorauswahl <span class="field-hint">(optional – füllt Modell, Typ &amp; Kältemittel vor)</span></span>
+                </label>
+                <select id="selWpPreset">
+                  <option value="">— Eigenes Modell / Freitext unten eingeben —</option>
+                </select>
+                <div id="wpPresetInfoLine" class="preset-info-line hidden"></div>
+              </div>
+
+              <div class="field">
+                <label for="inWpModell">WP-Modell &amp; Leistung</label>
+                <input type="text" id="inWpModell" placeholder="z. B. Hersteller Modell 7 kW" maxlength="60">
               </div>
 
               <div class="field">
@@ -1666,8 +1956,19 @@ log('WP-Statistik Link: ' + link);</pre>
               </div>
 
               <div class="field">
-                <label for="inWpModell">WP-Modell &amp; Leistung</label>
-                <input type="text" id="inWpModell" placeholder="z. B. Hersteller Modell 7 kW" maxlength="60">
+                <label for="inKaeltemittel">Kältemittel <span class="field-hint">opt.</span></label>
+                <select id="inKaeltemittel">
+                  <option value="">— Keine Angabe —</option>
+                  <option value="R290">R290 (Propan)</option>
+                  <option value="R32">R32</option>
+                  <option value="R410A">R410A</option>
+                  <option value="R454C">R454C</option>
+                  <option value="R454B">R454B</option>
+                  <option value="R407C">R407C</option>
+                  <option value="R134a">R134a</option>
+                  <option value="R744 (CO2)">R744 (CO2)</option>
+                  <option value="Sonstiges">Sonstiges</option>
+                </select>
               </div>
 
               <div class="field">
@@ -1714,10 +2015,21 @@ log('WP-Statistik Link: ' + link);</pre>
               <button type="button" id="btnModeTotal" class="seg-btn">Nur Gesamtwerte</button>
             </div>
 
+            <div id="umweltToggleBox" class="umwelt-toggle-box">
+              <div>
+                <div style="font-size:0.78rem; font-weight:800; color:var(--text);">Eingabeart der Wärmemenge</div>
+                <div id="umweltToggleHint" class="field-hint">Standard: Erzeugte Gesamtwärme (wie externer WMZ / Hersteller-App)</div>
+              </div>
+              <div class="umwelt-switch-wrap" role="group" aria-label="Wärmemengen-Modus">
+                <button type="button" id="btnUmweltOff" class="umwelt-btn active" data-umwelt="0">Erzeugte Gesamtwärme</button>
+                <button type="button" id="btnUmweltOn" class="umwelt-btn" data-umwelt="1">Nur Umweltertrag (+Strom)</button>
+              </div>
+            </div>
+
             <div class="info-box-warn">
-              <strong>⚠️ Hinweis zur Wärmemenge:</strong> Bitte immer die <strong>erzeugte Gesamtwärme</strong> (wie beim externen WMZ) eintragen.
-              In der Hersteller-App (z. B. myVAILLANT) ist dieser Wert in der Regel bereits aufsummiert – dort einfach direkt die <strong>„Erzeugte Wärme“</strong> übernehmen.
-              Wer seine Daten hingegen direkt an der <strong>Hydraulikstation / am Regler</strong> oder per <strong>eBUS / ebusd</strong> ausliest, bekommt meist nur den reinen <em>Umweltertrag</em> – hier bitte <strong>Umweltertrag + Stromverbrauch addieren</strong>, sonst liegt die AZ um ca. 1,0 zu niedrig.
+              <strong>⚠️ Hinweis zur Wärmemenge:</strong> Für das Community-Archiv zählt immer die <strong>erzeugte Gesamtwärme</strong> (wie beim externen WMZ).
+              In der Hersteller-App (z. B. myVAILLANT) ist dieser Wert meist schon aufsummiert.
+              Wer seine Daten hingegen direkt an der <strong>Hydraulikstation / am Regler</strong> oder per <strong>eBUS / ebusd</strong> ausliest, erhält nur den reinen <em>Umweltertrag</em> – einfach oben auf <strong>„Nur Umweltertrag (+Strom)“</strong> schalten, dann wird der Strom automatisch addiert.
             </div>
 
             <!-- Getrennte Eingabe -->
@@ -1852,6 +2164,36 @@ log('WP-Statistik Link: ' + link);</pre>
                 📋 Forum-Tabelle kopieren ([code])
               </button>
             </div>
+
+            <!-- Lokaler Wärmepreis-Rechner (bleibt rein lokal im Browser) -->
+            <div class="fuel-calc-box" aria-label="Lokaler Wärmepreis-Rechner">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+                <span style="font-size:0.8rem; font-weight:800; color:var(--text);">💶 Lokaler Wärmepreis-Rechner</span>
+                <span class="field-hint">Bleibt privat &amp; lokal (wird nicht ans Archiv gesendet)</span>
+              </div>
+              <div class="fuel-calc-grid">
+                <div class="field">
+                  <label for="inStrompreis">Strompreis (ct oder €/kWh)</label>
+                  <input type="text" id="inStrompreis" inputmode="decimal" placeholder="z. B. 28,5 oder 0,285">
+                </div>
+                <div class="field">
+                  <label for="selRefBrennstoff">Vergleichs-Brennstoff</label>
+                  <select id="selRefBrennstoff">
+                    <option value="">— Kein Vergleich —</option>
+                    <option value="gas">Erdgas (Std. 11,0 ct/kWh)</option>
+                    <option value="oel">Heizöl (Std. 10,0 ct/kWh)</option>
+                    <option value="pellets">Pellets (Std. 7,0 ct/kWh)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="inRefPreis">Referenzpreis (ct/kWh)</label>
+                  <input type="text" id="inRefPreis" inputmode="decimal" placeholder="z. B. 11,0">
+                </div>
+              </div>
+              <div id="fuelCalcResult" class="fuel-result-row">
+                <span class="field-hint">Strompreis eintragen, um deinen effektiven Wärmepreis (ct/kWh) &amp; Stromkosten zu berechnen.</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1943,37 +2285,103 @@ log('WP-Statistik Link: ' + link);</pre>
           </div>
         </div>
 
-        <!-- Sync-Leiste -->
+        <!-- Sync-Leiste & Schnell-Chips Messqualität -->
         <div class="utility-bar">
-          <label class="sync-toggle">
-            <input type="checkbox" id="chkSyncTable" checked>
-            <span id="syncToggleLabel">Tabelle mit Diagramm-Filter synchronisieren</span>
-          </label>
-          <button type="button" id="btnClearExtraFilters" class="btn btn-ghost btn-sm">Zusatzfilter leeren</button>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+            <label class="sync-toggle">
+              <input type="checkbox" id="chkSyncTable" checked>
+              <span id="syncToggleLabel">Tabelle mit Diagramm-Filter synchronisieren</span>
+            </label>
+            <span style="color:var(--border-strong);">|</span>
+            <button type="button" id="btnChipExternOnly" class="period-chip" title="Nur Einträge mit externem WMZ & Stromzähler">🔬 Nur externer WMZ</button>
+            <button type="button" id="btnChipNoZuh" class="period-chip" title="Einträge mit Zuheizung ausblenden">🚫 Ohne Zuheizung</button>
+            <span id="activePlzChipWrap"></span>
+          </div>
+          <button type="button" id="btnClearExtraFilters" class="btn btn-ghost btn-sm">Alle Zusatzfilter leeren</button>
         </div>
       </div>
 
-      <!-- Streudiagramm -->
+      <!-- Erweiterte Archiv-Statistiken & WP-Typ-Vergleich (V1.4) -->
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">📈 Vergleichsdiagramm: AZ Gesamt vs. Ø Außentemperatur</h2>
-          <span id="chartStatusBadge" class="chart-status-badge">Lade…</span>
+          <h2 class="panel-title">📊 Kennzahlen &amp; WP-Typ-Vergleich der Auswahl</h2>
+          <span id="statsSelectionInfo" class="panel-subtitle">Basis: gefilterte Einträge</span>
         </div>
-        <div class="scatter-wrap" id="scatterWrap">
-          <canvas id="scatterCanvas" aria-label="Streudiagramm Arbeitszahl gegen Außentemperatur"></canvas>
-          <div id="scatterTooltip" class="scatter-tooltip hidden"></div>
+        <div id="archiveStatsGrid" class="stats-grid-v14"></div>
+        <div id="wpTypCompareBar" class="wptyp-compare-bar" aria-label="Kompakter WP-Typ-Vergleich"></div>
+      </div>
+
+      <!-- Nebeneinander: Data Explorer & Anonyme DACH-PLZ-Karte (V1.4) -->
+      <div class="archive-viz-grid">
+        <!-- Data Explorer -->
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title" id="explorerChartTitle">📈 Data Explorer: AZ vs. Ø Außentemperatur</h2>
+            <span id="chartStatusBadge" class="chart-status-badge">Lade…</span>
+          </div>
+          <div class="explorer-controls">
+            <label>X-Achse:
+              <select id="selExplorerX">
+                <option value="aussenTemp">Ø Außentemperatur (°C)</option>
+                <option value="vlTemp">Ø Vorlauftemperatur (°C)</option>
+                <option value="tempHub">Temperaturhub VL − AT (K)</option>
+              </select>
+            </label>
+            <label>Farbe:
+              <select id="selExplorerColor">
+                <option value="az">Arbeitszahl (AZ)</option>
+                <option value="verteilung">Wärmeverteilung</option>
+                <option value="wpTyp">WP-Typ</option>
+                <option value="messmethode">Messmethode</option>
+              </select>
+            </label>
+            <label style="cursor:pointer;">
+              <input type="checkbox" id="chkExplorerTrend" checked style="width:15px; height:15px; accent-color:var(--primary); margin:0;">
+              <span>OLS-Trendlinie</span>
+            </label>
+          </div>
+          <div class="scatter-wrap" id="scatterWrap" style="flex:1;">
+            <canvas id="scatterCanvas" aria-label="Data Explorer Streudiagramm"></canvas>
+            <div id="scatterTooltip" class="scatter-tooltip hidden"></div>
+          </div>
+          <div id="explorerColorLegend" class="explorer-legend"></div>
+          <div class="chart-footnote">
+            <span>💡 Punkt überfahren für Vorschau · Klick öffnet Details · 🎯 in Tabelle hebt hervor</span>
+            <span id="chartAvgInfo"></span>
+          </div>
         </div>
-        <div class="chart-footnote">
-          <span>💡 Punkt überfahren für Vorschau · Klick öffnet Details · 🎯 in der Tabelle hebt Punkt hervor</span>
-          <span id="chartAvgInfo"></span>
+
+        <!-- Anonyme DACH-PLZ-Karte -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">🗺️ Anonyme DACH-PLZ-Karte</h2>
+              <span class="panel-subtitle" id="dachMapSub">DE 2-stellig + AT/CH · Klick filtert</span>
+            </div>
+            <button type="button" id="btnResetPlzFilter" class="btn btn-ghost btn-sm hidden">PLZ-Filter ✕</button>
+          </div>
+          <div class="dach-map-wrap" id="dachMapWrap">
+            <svg id="dachMapSvg" viewBox="0 0 420 430" role="img" aria-label="Anonyme DACH PLZ-Verteilungskarte"></svg>
+            <div id="dachMapTooltip" class="scatter-tooltip hidden"></div>
+          </div>
+          <div class="chart-footnote">
+            <span>Kreisgröße = Anzahl · Farbe = Ø AZ</span>
+            <span id="dachMapStats">–</span>
+          </div>
         </div>
       </div>
 
       <!-- Legende & Auswertungstabelle -->
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">📋 Auswertungstabelle</h2>
-          <span id="tableCountInfo" class="panel-subtitle">0 Einträge angezeigt</span>
+          <div>
+            <h2 class="panel-title">📋 Auswertungstabelle</h2>
+            <span id="tableCountInfo" class="panel-subtitle">0 Einträge angezeigt</span>
+          </div>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button type="button" id="btnExportCsv" class="btn btn-secondary btn-sm">📥 CSV-Download</button>
+            <button type="button" id="btnCopyExcel" class="btn btn-primary-soft btn-sm">📊 Excel-Kopie (Zwischenablage)</button>
+          </div>
         </div>
 
         <div class="legend-bar" aria-label="AZ-Farblegende">
@@ -2021,7 +2429,7 @@ log('WP-Statistik Link: ' + link);</pre>
   </main>
 
   <footer class="site-footer">
-    <span>WP-Statistik &amp; Community-Archiv v1.3 · Forenübergreifendes Community-Tool</span>
+    <span>WP-Statistik &amp; Community-Archiv v1.4 · Forenübergreifendes Community-Tool</span>
     <span>allgaeuer-bua.github.io/wp-statistik</span>
   </footer>
 
@@ -2086,10 +2494,21 @@ log('WP-Statistik Link: ' + link);</pre>
       const API_URL = "https://script.google.com/macros/s/AKfycbxtO2_vKIAWossNfT6zdp_YQBHUEYar7o39sYO7LpUaxTKEpoU11QDQrb4IhcvmziY/exec";
       const PUBLIC_TOOL_URL = "https://allgaeuer-bua.github.io/wp-statistik/";
 
-      const STORAGE_KEY_STAMM = "wp_stats_stammdaten_v13";
-      const STORAGE_KEY_STAMM_LEGACY = "wp_stats_stammdaten_v12";
+      const STORAGE_KEY_STAMM = "wp_stats_stammdaten_v14";
+      const STORAGE_KEY_STAMM_LEGACY = "wp_stats_stammdaten_v13";
       const STORAGE_KEY_PINS = "wp_my_pins";
       const STORAGE_KEY_CARD_THEME = "wp_card_theme";
+      const STORAGE_KEY_UMWELT = "wp_umweltertrag_mode_v14";
+      const STORAGE_KEY_FUEL = "wp_fuel_calc_v14";
+      const MODELS_URL = "https://allgaeuer-bua.github.io/wp-statistik/wp-models.json";
+
+      const FALLBACK_WP_MODELS = [{"id":"vaillant_arotherm_plus_35_81","brand":"Vaillant","model":"aroTHERM plus VWL 35/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.3,"modMinKw":1.6,"modMaxKw":4.3},{"id":"vaillant_arotherm_plus_55_81","brand":"Vaillant","model":"aroTHERM plus VWL 55/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.6,"modMinKw":2.0,"modMaxKw":5.6},{"id":"vaillant_arotherm_plus_75_81","brand":"Vaillant","model":"aroTHERM plus VWL 75/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":6.9,"modMinKw":2.2,"modMaxKw":7.0},{"id":"vaillant_arotherm_plus_105_81","brand":"Vaillant","model":"aroTHERM plus VWL 105/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.6,"modMinKw":2.8,"modMaxKw":10.6},{"id":"vaillant_arotherm_plus_125_81","brand":"Vaillant","model":"aroTHERM plus VWL 125/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.1,"modMinKw":3.0,"modMaxKw":12.1},{"id":"vaillant_arotherm_plus_35_6","brand":"Vaillant","model":"aroTHERM plus VWL 35/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":3.5,"modMinKw":1.6,"modMaxKw":4.0},{"id":"vaillant_arotherm_plus_55_6","brand":"Vaillant","model":"aroTHERM plus VWL 55/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.4,"modMinKw":2.1,"modMaxKw":5.5},{"id":"vaillant_arotherm_plus_75_6","brand":"Vaillant","model":"aroTHERM plus VWL 75/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.4,"modMaxKw":7.0},{"id":"vaillant_arotherm_plus_105_6","brand":"Vaillant","model":"aroTHERM plus VWL 105/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":3.0,"modMaxKw":10.0},{"id":"vaillant_arotherm_plus_125_6","brand":"Vaillant","model":"aroTHERM plus VWL 125/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.1,"modMinKw":3.3,"modMaxKw":12.1},{"id":"vaillant_arotherm_pro_55_71","brand":"Vaillant","model":"aroTHERM pro VWL 55/7.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.8,"modMinKw":1.6,"modMaxKw":4.8},{"id":"vaillant_arotherm_pro_75_71","brand":"Vaillant","model":"aroTHERM pro VWL 75/7.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":6.4,"modMinKw":1.8,"modMaxKw":6.4},{"id":"vaillant_arotherm_pro_115_71","brand":"Vaillant","model":"aroTHERM pro VWL 115/7.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":11.1,"modMinKw":2.6,"modMaxKw":11.1},{"id":"vaillant_arotherm_perform_155_81","brand":"Vaillant","model":"aroTHERM perform VWL 155/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":15.5,"modMinKw":4.0,"modMaxKw":15.5},{"id":"vaillant_arotherm_perform_205_81","brand":"Vaillant","model":"aroTHERM perform VWL 205/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":19.1,"modMinKw":4.5,"modMaxKw":20.5},{"id":"vaillant_arotherm_split_plus_35_82","brand":"Vaillant","model":"aroTHERM Split plus VWL 35/8.2 AS","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":3.5,"modMinKw":1.5,"modMaxKw":3.6},{"id":"vaillant_arotherm_split_plus_55_82","brand":"Vaillant","model":"aroTHERM Split plus VWL 55/8.2 AS","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":4.9,"modMinKw":1.8,"modMaxKw":4.9},{"id":"vaillant_arotherm_split_plus_75_82","brand":"Vaillant","model":"aroTHERM Split plus VWL 75/8.2 AS","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":6.4,"modMinKw":2.1,"modMaxKw":6.4},{"id":"vaillant_arotherm_split_35_5","brand":"Vaillant","model":"aroTHERM Split VWL 35/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":3.6,"modMinKw":1.6,"modMaxKw":3.6},{"id":"vaillant_arotherm_split_55_5","brand":"Vaillant","model":"aroTHERM Split VWL 55/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":4.9,"modMinKw":1.9,"modMaxKw":4.9},{"id":"vaillant_arotherm_split_75_5","brand":"Vaillant","model":"aroTHERM Split VWL 75/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":6.7,"modMinKw":2.2,"modMaxKw":6.7},{"id":"vaillant_arotherm_split_105_5","brand":"Vaillant","model":"aroTHERM Split VWL 105/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":10.2,"modMinKw":3.0,"modMaxKw":10.2},{"id":"vaillant_arotherm_split_125_5","brand":"Vaillant","model":"aroTHERM Split VWL 125/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":11.9,"modMinKw":3.2,"modMaxKw":11.9},{"id":"vaillant_geocompact_5","brand":"Vaillant","model":"geoCOMPACT exclusive 5 kW","wpTyp":"SWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.5,"modMaxKw":5.0},{"id":"vaillant_flexotherm_57_4","brand":"Vaillant","model":"flexoTHERM / flexoCOMPACT VWF 57/4","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":5.3,"modMinKw":null,"modMaxKw":null},{"id":"vaillant_flexotherm_87_4","brand":"Vaillant","model":"flexoTHERM / flexoCOMPACT VWF 87/4","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":8.8,"modMinKw":null,"modMaxKw":null},{"id":"vaillant_flexotherm_117_4","brand":"Vaillant","model":"flexoTHERM / flexoCOMPACT VWF 117/4","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":11.2,"modMinKw":null,"modMaxKw":null},{"id":"panasonic_j_5","brand":"Panasonic","model":"Aquarea J-Serie 5 kW (WH-MDC05J3E5)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":5.0,"modMinKw":1.8,"modMaxKw":5.0},{"id":"panasonic_j_7","brand":"Panasonic","model":"Aquarea J-Serie 7 kW (WH-MDC07J3E5)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"panasonic_j_9","brand":"Panasonic","model":"Aquarea J-Serie 9 kW (WH-MDC09J3E5)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"panasonic_k_5","brand":"Panasonic","model":"Aquarea K-Serie 5 kW (Split)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":5.0,"modMinKw":1.8,"modMaxKw":5.0},{"id":"panasonic_k_7","brand":"Panasonic","model":"Aquarea K-Serie 7 kW (Split)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"panasonic_k_9","brand":"Panasonic","model":"Aquarea K-Serie 9 kW (Split)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"panasonic_l_5","brand":"Panasonic","model":"Aquarea L-Serie 5 kW (WH-WDG05LE5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.8,"modMaxKw":5.0},{"id":"panasonic_l_7","brand":"Panasonic","model":"Aquarea L-Serie 7 kW (WH-WDG07LE5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"panasonic_l_9","brand":"Panasonic","model":"Aquarea L-Serie 9 kW (WH-WDG09LE5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"panasonic_m_9","brand":"Panasonic","model":"Aquarea M-Serie 9 kW (T-CAP)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":9.0,"modMinKw":2.8,"modMaxKw":9.0},{"id":"panasonic_m_12","brand":"Panasonic","model":"Aquarea M-Serie 12 kW (T-CAP)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.2,"modMaxKw":12.0},{"id":"lambda_eu08l","brand":"Lambda","model":"EU08L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.5},{"id":"lambda_eu10l","brand":"Lambda","model":"EU10L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.2,"modMaxKw":10.5},{"id":"lambda_eu13l","brand":"Lambda","model":"EU13L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":13.0,"modMinKw":2.9,"modMaxKw":13.5},{"id":"lambda_eu15l","brand":"Lambda","model":"EU15L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":15.0,"modMinKw":3.2,"modMaxKw":15.5},{"id":"lambda_eu20l","brand":"Lambda","model":"EU20L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":20.0,"modMinKw":4.5,"modMaxKw":20.0},{"id":"wolf_cha_07","brand":"Wolf","model":"CHA-07/400V","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":1.6,"modMaxKw":6.8},{"id":"wolf_cha_10","brand":"Wolf","model":"CHA-10/400V","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.2,"modMaxKw":9.8},{"id":"wolf_cha_16_20","brand":"Wolf","model":"CHA-16/20","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":4.0,"modMaxKw":16.6},{"id":"viessmann_250a_a08","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A08)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.1,"modMaxKw":8.0},{"id":"viessmann_250a_a10","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A10)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.6,"modMaxKw":9.7},{"id":"viessmann_250a_a13","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A13)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":13.0,"modMinKw":2.6,"modMaxKw":13.4},{"id":"viessmann_250a_a16","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A16)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.6,"modMaxKw":14.9},{"id":"bosch_5800i_4","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 4 (WLW186i-4)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.0,"modMinKw":1.5,"modMaxKw":4.5},{"id":"bosch_5800i_5","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 5 (WLW186i-5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.7,"modMaxKw":5.5},{"id":"bosch_5800i_7","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 7 (WLW186i-7)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"bosch_5800i_10","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 10 (WLW186i-10)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.8,"modMaxKw":10.0},{"id":"bosch_5800i_12","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 12 (WLW186i-12)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.1,"modMaxKw":12.0},{"id":"daikin_a3_mt_8","brand":"Daikin","model":"Altherma 3 H MT (8 kW)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":8.0,"modMinKw":2.4,"modMaxKw":8.0},{"id":"daikin_a3_mt_10","brand":"Daikin","model":"Altherma 3 H MT (10 kW)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":10.0,"modMinKw":2.7,"modMaxKw":10.0},{"id":"daikin_a3_ht_14","brand":"Daikin","model":"Altherma 3 H HT (14 kW)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":14.0,"modMinKw":3.5,"modMaxKw":14.0},{"id":"daikin_a4_8","brand":"Daikin","model":"Altherma 4 H (8 kW)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.0},{"id":"daikin_a4_10","brand":"Daikin","model":"Altherma 4 H (10 kW)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.4,"modMaxKw":10.0},{"id":"daikin_a4_12","brand":"Daikin","model":"Altherma 4 H (12 kW)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.8,"modMaxKw":12.0},{"id":"midea_arctic_4","brand":"Midea","model":"M-Thermal Arctic 4 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.0,"modMinKw":1.6,"modMaxKw":4.3},{"id":"midea_arctic_6","brand":"Midea","model":"M-Thermal Arctic 6 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":6.0,"modMinKw":1.9,"modMaxKw":6.3},{"id":"midea_arctic_8","brand":"Midea","model":"M-Thermal Arctic 8 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.3,"modMaxKw":8.4},{"id":"midea_arctic_10","brand":"Midea","model":"M-Thermal Arctic 10 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.7,"modMaxKw":10.0},{"id":"midea_arctic_12","brand":"Midea","model":"M-Thermal Arctic 12 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.2,"modMaxKw":12.1},{"id":"midea_arctic_14","brand":"Midea","model":"M-Thermal Arctic 14 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":14.0,"modMinKw":3.6,"modMaxKw":14.5},{"id":"midea_arctic_16","brand":"Midea","model":"M-Thermal Arctic 16 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":4.0,"modMaxKw":16.0},{"id":"midea_nature_8","brand":"Midea","model":"M-Thermal Nature 8 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.2,"modMaxKw":8.5},{"id":"midea_nature_12","brand":"Midea","model":"M-Thermal Nature 12 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.0,"modMaxKw":12.0},{"id":"midea_nature_16","brand":"Midea","model":"M-Thermal Nature 16 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.8,"modMaxKw":16.0},{"id":"midea_split_8","brand":"Midea","model":"M-Thermal Split 8 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":8.0,"modMinKw":2.4,"modMaxKw":8.2},{"id":"midea_split_10","brand":"Midea","model":"M-Thermal Split 10 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":10.0,"modMinKw":2.8,"modMaxKw":10.0},{"id":"nibe_s2125_8","brand":"NIBE","model":"S2125-8","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":1.8,"modMaxKw":6.6},{"id":"nibe_s2125_12","brand":"NIBE","model":"S2125-12","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.4,"modMaxKw":9.5},{"id":"nibe_f2120_12","brand":"NIBE","model":"F2120-8 / 12","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":10.0,"modMinKw":2.5,"modMaxKw":10.0},{"id":"nibe_s1155_6","brand":"NIBE","model":"S1155-6 / S1255-6 (Sole)","wpTyp":"SWWP","kaeltemittel":"R407C","nennKw":6.0,"modMinKw":1.5,"modMaxKw":6.0},{"id":"nibe_s1155_12","brand":"NIBE","model":"S1155-12 / S1255-12 (Sole)","wpTyp":"SWWP","kaeltemittel":"R407C","nennKw":12.0,"modMinKw":3.0,"modMaxKw":12.0},{"id":"nibe_s1156_8","brand":"NIBE","model":"S1156-8 / S1256-8 (Sole)","wpTyp":"SWWP","kaeltemittel":"R454B","nennKw":8.0,"modMinKw":1.5,"modMaxKw":8.0},{"id":"stiebel_wpla_05","brand":"Stiebel Eltron","model":"WPL-A 05 HK 230 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":5.0,"modMinKw":1.9,"modMaxKw":5.3},{"id":"stiebel_wpla_07","brand":"Stiebel Eltron","model":"WPL-A 07 HK 230 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":7.0,"modMinKw":2.1,"modMaxKw":7.0},{"id":"stiebel_wpla_10","brand":"Stiebel Eltron","model":"WPL-A 10 HK 230 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":10.0,"modMinKw":3.0,"modMaxKw":10.0},{"id":"stiebel_wpla_13","brand":"Stiebel Eltron","model":"WPL-A 13 HK 400 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":13.0,"modMinKw":3.6,"modMaxKw":13.0},{"id":"lg_therma_v_7","brand":"LG","model":"Therma V R290 Monobloc 7 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"lg_therma_v_9","brand":"LG","model":"Therma V R290 Monobloc 9 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"lg_therma_v_12","brand":"LG","model":"Therma V R290 Monobloc 12 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.8,"modMaxKw":12.0},{"id":"lg_therma_v_14","brand":"LG","model":"Therma V R290 Monobloc 14 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":14.0,"modMinKw":3.2,"modMaxKw":14.0},{"id":"lg_therma_v_16","brand":"LG","model":"Therma V R290 Monobloc 16 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.6,"modMaxKw":16.0},{"id":"samsung_ehs_5","brand":"Samsung","model":"EHS Mono R290 5 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.7,"modMaxKw":5.0},{"id":"samsung_ehs_8","brand":"Samsung","model":"EHS Mono R290 8 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.2,"modMaxKw":8.0},{"id":"samsung_ehs_12","brand":"Samsung","model":"EHS Mono R290 12 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.0,"modMaxKw":12.0},{"id":"samsung_ehs_16","brand":"Samsung","model":"EHS Mono R290 16 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.8,"modMaxKw":16.0},{"id":"ovum_ac208p","brand":"Ovum","model":"AC208P","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":1.8,"modMaxKw":8.0},{"id":"ovum_ac312p","brand":"Ovum","model":"AC312P","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.5,"modMaxKw":12.0},{"id":"ovum_ac417p","brand":"Ovum","model":"AC417P","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":17.0,"modMinKw":3.5,"modMaxKw":17.0},{"id":"weishaupt_wab_8","brand":"Weishaupt","model":"Aeroblock WAB 8","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.0},{"id":"weishaupt_wab_11","brand":"Weishaupt","model":"Aeroblock WAB 11","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":11.0,"modMinKw":2.8,"modMaxKw":11.0},{"id":"weishaupt_wbb_12","brand":"Weishaupt","model":"Biblock WBB 12","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":12.0,"modMinKw":3.0,"modMaxKw":10.0},{"id":"weishaupt_wgb_8","brand":"Weishaupt","model":"Geoblock WGB 8 (Sole)","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.0}];
+
+      const REF_FUEL_DEFAULTS = {
+        gas: { label: "Erdgas", defaultCt: "11,0" },
+        oel: { label: "Heizöl", defaultCt: "10,0" },
+        pellets: { label: "Pellets", defaultCt: "7,0" }
+      };
 
       const PRESET_FORUMS = [
         "Photovoltaikforum",
@@ -2100,9 +2519,7 @@ log('WP-Statistik Link: ' + link);</pre>
         "Energiesparhaus.at",
         "Hausbau-Forum",
         "simon42 / HA-Community",
-        "ioBroker Forum",
-        "ComputerBase",
-        "Reddit"
+        "ioBroker Forum"
       ];
 
       const MONTHS_DE = [
@@ -2143,12 +2560,15 @@ log('WP-Statistik Link: ' + link);</pre>
         activeTab: "generator",
         periodType: "MAZ",
         inputMode: "split",
+        umweltertragMode: false,
         cardTheme: "dark",
         selectedForums: new Set(),
+        wpModels: FALLBACK_WP_MODELS.slice(),
+        selectedPresetId: "",
         editingId: null,
         editingEntry: null,
 
-        // Archiv-Zustand (v1.3 zweistufiger Filter)
+        // Archiv-Zustand (v1.4)
         archiveData: [],
         archiveInitialized: false,
         archiveType: "MAZ",
@@ -2156,6 +2576,11 @@ log('WP-Statistik Link: ' + link);</pre>
         tazFrom: "",
         tazTo: "",
         syncTable: true,
+        onlyNoZuh: false,
+        selectedPlzRegion: "", // z. B. "DE-87", "AT", "CH"
+        explorerX: "aussenTemp",
+        explorerColor: "az",
+        explorerTrend: true,
         chartEntries: [],
         tableEntries: [],
         sortKey: "zeitraum",
@@ -2600,11 +3025,129 @@ log('WP-Statistik Link: ' + link);</pre>
         renderForumChips();
       }
 
+      function formatModelSpecLine(m) {
+        if (!m) return "";
+        const parts = [];
+        if (Number.isFinite(Number(m.nennKw))) parts.push(`Nennleistung: ${fmtNum(Number(m.nennKw), 1)} kW`);
+        if (Number.isFinite(Number(m.modMinKw)) && Number.isFinite(Number(m.modMaxKw))) {
+          parts.push(`Modulation: ${fmtNum(Number(m.modMinKw), 1)}–${fmtNum(Number(m.modMaxKw), 1)} kW`);
+        }
+        if (m.kaeltemittel) parts.push(`Kältemittel: ${m.kaeltemittel}`);
+        return parts.join(" · ");
+      }
+
+      function renderWpPresetDropdown() {
+        const sel = $("selWpPreset");
+        if (!sel) return;
+        const brands = new Map();
+        state.wpModels.forEach(m => {
+          if (!brands.has(m.brand)) brands.set(m.brand, []);
+          brands.get(m.brand).push(m);
+        });
+        let html = `<option value="">— Eigenes Modell / Freitext unten eingeben —</option>`;
+        brands.forEach((items, brand) => {
+          html += `<optgroup label="${escapeHtml(brand)}">`;
+          items.forEach(m => {
+            const kw = Number.isFinite(Number(m.nennKw)) ? ` (${fmtNum(Number(m.nennKw), 1)} kW` : " (";
+            const km = m.kaeltemittel ? ` · ${m.kaeltemittel})` : ")";
+            html += `<option value="${escapeHtml(m.id)}">${escapeHtml(m.model)}${kw}${km}</option>`;
+          });
+          html += `</optgroup>`;
+        });
+        sel.innerHTML = html;
+        if (state.selectedPresetId && state.wpModels.some(m => m.id === state.selectedPresetId)) {
+          sel.value = state.selectedPresetId;
+        }
+        updatePresetInfoLine();
+      }
+
+      function updatePresetInfoLine() {
+        const infoEl = $("wpPresetInfoLine");
+        if (!infoEl) return;
+        const m = state.wpModels.find(x => x.id === state.selectedPresetId);
+        const line = formatModelSpecLine(m);
+        if (line) {
+          infoEl.textContent = "ℹ️ " + line;
+          infoEl.classList.remove("hidden");
+        } else {
+          infoEl.textContent = "";
+          infoEl.classList.add("hidden");
+        }
+      }
+
+      function applyWpPresetById(presetId, skipSave = false) {
+        state.selectedPresetId = presetId || "";
+        const m = state.wpModels.find(x => x.id === state.selectedPresetId);
+        if (m) {
+          $("inWpModell").value = `${m.brand} ${m.model}`;
+          if (m.wpTyp) $("inWpTyp").value = m.wpTyp;
+          if (m.kaeltemittel) {
+            const kmSel = $("inKaeltemittel");
+            const opt = Array.from(kmSel.options).find(o => o.value.toLowerCase() === String(m.kaeltemittel).toLowerCase());
+            kmSel.value = opt ? opt.value : "Sonstiges";
+          }
+        }
+        updatePresetInfoLine();
+        if (!skipSave) saveStamm();
+        updateGenerator();
+      }
+
+      function syncPresetFromModelText(modelText) {
+        const clean = String(modelText || "").trim().toLowerCase();
+        if (!clean) {
+          state.selectedPresetId = "";
+          if ($("selWpPreset")) $("selWpPreset").value = "";
+          updatePresetInfoLine();
+          return;
+        }
+        const match = state.wpModels.find(m => `${m.brand} ${m.model}`.toLowerCase() === clean || m.model.toLowerCase() === clean);
+        state.selectedPresetId = match ? match.id : "";
+        if ($("selWpPreset")) $("selWpPreset").value = state.selectedPresetId;
+        updatePresetInfoLine();
+      }
+
+      async function loadLiveWpModels() {
+        try {
+          const res = await fetch(MODELS_URL + "?t=" + Math.floor(Date.now() / 3600000), { cache: "default" });
+          if (!res.ok) return;
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data?.models) ? data.models : null);
+          if (list && list.length > 0) {
+            state.wpModels = list;
+            renderWpPresetDropdown();
+            syncPresetFromModelText($("inWpModell").value);
+          }
+        } catch (e) {
+          // Eingebetteter Fallback bleibt aktiv
+        }
+      }
+
+      function setUmweltertragMode(enabled, persist = true) {
+        state.umweltertragMode = Boolean(enabled);
+        $("btnUmweltOff").classList.toggle("active", !state.umweltertragMode);
+        $("btnUmweltOn").classList.toggle("active", state.umweltertragMode);
+        $("umweltToggleBox").classList.toggle("is-umwelt", state.umweltertragMode);
+        $("umweltToggleHint").textContent = state.umweltertragMode
+          ? "Aktiv: Eingetragene Wärmewerte = reiner Umweltertrag → Strom wird automatisch addiert!"
+          : "Standard: Erzeugte Gesamtwärme (wie externer WMZ / Hersteller-App)";
+        $("inWaermeHeizen").previousElementSibling.textContent = state.umweltertragMode
+          ? "Umweltertrag Heizen (kWh)" : "Wärme Heizen (kWh)";
+        $("inWaermeWW").previousElementSibling.textContent = state.umweltertragMode
+          ? "Umweltertrag Warmwasser (kWh)" : "Wärme Warmwasser (kWh)";
+        $("inWaermeGesamt").previousElementSibling.textContent = state.umweltertragMode
+          ? "Umweltertrag Gesamt (kWh)" : "Wärme Gesamt (kWh)";
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY_UMWELT, state.umweltertragMode ? "1" : "0"); } catch (e) {}
+        }
+        updateGenerator();
+      }
+
       const STAMM_FIELDS = [
         ["inNickname", "nickname"],
         ["inWohngegend", "wohngegend"],
         ["inWpTyp", "wpTyp"],
         ["inWpModell", "wpModell"],
+        ["inKaeltemittel", "kaeltemittel"],
         ["inFlaeche", "flaeche"],
         ["inGebaeude", "gebaeude"],
         ["inVerteilung", "verteilung"],
@@ -2613,7 +3156,7 @@ log('WP-Statistik Link: ' + link);</pre>
 
       function saveStamm() {
         if (state.editingId) return;
-        const obj = { forum: getCombinedForumString() };
+        const obj = { forum: getCombinedForumString(), presetId: state.selectedPresetId };
         STAMM_FIELDS.forEach(([elId, key]) => { obj[key] = $(elId).value; });
         try { localStorage.setItem(STORAGE_KEY_STAMM, JSON.stringify(obj)); } catch (e) {}
       }
@@ -2630,6 +3173,13 @@ log('WP-Statistik Link: ' + link);</pre>
             if (obj[key] !== undefined && obj[key] !== null) $(elId).value = obj[key];
           });
           setForumSelectionFromString(obj.forum || "");
+          if (obj.presetId) {
+            state.selectedPresetId = obj.presetId;
+            if ($("selWpPreset")) $("selWpPreset").value = obj.presetId;
+            updatePresetInfoLine();
+          } else {
+            syncPresetFromModelText($("inWpModell").value);
+          }
         } catch (e) {
           renderForumChips();
         }
@@ -2641,6 +3191,9 @@ log('WP-Statistik Link: ' + link);</pre>
           if (el.tagName === "SELECT") el.selectedIndex = 0;
           else el.value = "";
         });
+        state.selectedPresetId = "";
+        if ($("selWpPreset")) $("selWpPreset").value = "";
+        updatePresetInfoLine();
         setForumSelectionFromString("");
         try { localStorage.removeItem(STORAGE_KEY_STAMM); } catch (e) {}
         updateGenerator();
@@ -2660,6 +3213,7 @@ log('WP-Statistik Link: ' + link);</pre>
         const forum = getCombinedForumString();
         const wpTyp = $("inWpTyp").value || "LWWP";
         const wpModell = $("inWpModell").value.trim() || "Wärmepumpe";
+        const kaeltemittel = $("inKaeltemittel").value.trim();
         const flaeche = parseNum($("inFlaeche").value);
         const gebaeude = $("inGebaeude").value.trim();
         const verteilung = $("inVerteilung").value || "Heizkörper (HK)";
@@ -2669,14 +3223,24 @@ log('WP-Statistik Link: ' + link);</pre>
         let stromHeizen = null, waermeHeizen = null, stromWW = null, waermeWW = null;
         let stromGesamt = null, waermeGesamt = null;
 
+        const addStromIfUmwelt = (rawWaerme, stromVal) => {
+          if (rawWaerme === null) return null;
+          if (!state.umweltertragMode) return rawWaerme;
+          return roundTo(rawWaerme + (stromVal !== null ? stromVal : 0), 2);
+        };
+
         if (state.inputMode === "total") {
           stromGesamt = parseNum($("inStromGesamt").value);
-          waermeGesamt = parseNum($("inWaermeGesamt").value);
+          const rawWg = parseNum($("inWaermeGesamt").value);
+          waermeGesamt = addStromIfUmwelt(rawWg, stromGesamt);
         } else {
           stromHeizen = parseNum($("inStromHeizen").value);
-          waermeHeizen = parseNum($("inWaermeHeizen").value);
+          const rawWh = parseNum($("inWaermeHeizen").value);
+          waermeHeizen = addStromIfUmwelt(rawWh, stromHeizen);
+
           stromWW = parseNum($("inStromWW").value);
-          waermeWW = parseNum($("inWaermeWW").value);
+          const rawWww = parseNum($("inWaermeWW").value);
+          waermeWW = addStromIfUmwelt(rawWww, stromWW);
 
           if (stromHeizen !== null || stromWW !== null) {
             stromGesamt = roundTo((stromHeizen || 0) + (stromWW || 0), 2);
@@ -2714,7 +3278,7 @@ log('WP-Statistik Link: ' + link);</pre>
         return {
           typ, zeitraum, periodDisplay, inputMode: state.inputMode,
           nicknameRaw, nickname: nicknameRaw || "Anonym",
-          wohngegend, forum, wpTyp, wpModell, flaeche, gebaeude, verteilung,
+          wohngegend, forum, wpTyp, wpModell, kaeltemittel, flaeche, gebaeude, verteilung,
           messmethodeKey, messmethode,
           stromHeizen, waermeHeizen, stromWW, waermeWW, stromGesamt, waermeGesamt,
           azHeizen, azWW, azGesamt, spezWaerme,
@@ -2977,6 +3541,7 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.strokeStyle = pal.anlageBorder; ctx.lineWidth = 1; ctx.stroke();
         const anlageParts = [
           d.wpModell,
+          d.kaeltemittel || null,
           d.flaeche !== null ? `${fmtIntOrDec(d.flaeche)} m²` : null,
           d.verteilung,
           d.gebaeude || null
@@ -3016,6 +3581,87 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.fillText(rf, W - padX - ctx.measureText(rf).width, fy + 22);
       }
 
+      function parsePriceCt(rawStr) {
+        if (rawStr === null || rawStr === undefined) return null;
+        const s = String(rawStr).trim();
+        if (!s) return null;
+        const low = s.toLowerCase();
+        const isExplicitCent = /(ct|cent)/.test(low) || low.includes("ct/");
+        const isExplicitEur = (low.includes("€") || low.includes("eur")) && !isExplicitCent;
+        const n = parseNum(s.replace(/\s*(ct\/kwh|cent\/kwh|eur\/kwh|€\/kwh|ct|cent|eur|€)/gi, ""));
+        if (n === null || n <= 0) return null;
+        let ct = n;
+        if (isExplicitEur) ct = n * 100;
+        else if (!isExplicitCent && n < 2.0) ct = n * 100;
+        return (ct > 0 && ct <= 250) ? ct : null;
+      }
+
+      function saveFuelPrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEY_FUEL, JSON.stringify({
+            strompreis: $("inStrompreis").value,
+            refBrennstoff: $("selRefBrennstoff").value,
+            refPreis: $("inRefPreis").value
+          }));
+        } catch (e) {}
+      }
+
+      function loadFuelPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_FUEL);
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          if (obj.strompreis !== undefined) $("inStrompreis").value = obj.strompreis;
+          if (obj.refBrennstoff !== undefined) $("selRefBrennstoff").value = obj.refBrennstoff;
+          if (obj.refPreis !== undefined) $("inRefPreis").value = obj.refPreis;
+        } catch (e) {}
+      }
+
+      function updateFuelCalculator(d) {
+        const resEl = $("fuelCalcResult");
+        if (!resEl) return;
+        const stromCt = parsePriceCt($("inStrompreis").value);
+        if (stromCt === null) {
+          resEl.innerHTML = `<span class="field-hint">Strompreis eintragen (z. B. 28,5 ct oder 0,285 €), um Wärmepreis (ct/kWh) &amp; Stromkosten lokal zu berechnen.</span>`;
+          return;
+        }
+        const pills = [];
+        pills.push(`<span class="fuel-pill">⚡ Strom: ${fmtNum(stromCt, 1)} ct/kWh</span>`);
+
+        if (d.stromGesamt !== null && d.stromGesamt > 0) {
+          const kostenEur = (d.stromGesamt * stromCt) / 100;
+          pills.push(`<span class="fuel-pill">💶 Stromkosten: ${fmtNum(kostenEur, 2)} €</span>`);
+        }
+
+        if (d.azGesamt !== null && d.azGesamt > 0) {
+          const wpCt = stromCt / d.azGesamt;
+          pills.push(`<span class="fuel-pill" style="border-color:#93c5fd; background:#eff6ff; color:#1e40af;">🔥 Wärmepreis: ${fmtNum(wpCt, 2)} ct/kWh</span>`);
+
+          const refType = $("selRefBrennstoff").value;
+          const refInfo = REF_FUEL_DEFAULTS[refType];
+          if (refInfo) {
+            const refCt = parsePriceCt($("inRefPreis").value || refInfo.defaultCt);
+            if (refCt !== null && refCt > 0) {
+              const diffPct = ((refCt - wpCt) / refCt) * 100;
+              const isCheaper = diffPct >= 0;
+              let diffEurTxt = "";
+              if (d.waermeGesamt !== null && d.waermeGesamt > 0) {
+                const diffEur = ((refCt - wpCt) * d.waermeGesamt) / 100;
+                diffEurTxt = ` (${diffEur >= 0 ? "Ersparnis " : "Mehrkosten "}${fmtNum(Math.abs(diffEur), 2)} €)`;
+              }
+              pills.push(
+                `<span class="fuel-pill ${isCheaper ? "saving-pos" : "saving-neg"}">` +
+                `${isCheaper ? "✅ −" : "⚠️ +"}${fmtNum(Math.abs(diffPct), 0)} % vs. ${escapeHtml(refInfo.label)} (${fmtNum(refCt, 1)} ct)${diffEurTxt}` +
+                `</span>`
+              );
+            }
+          }
+        } else {
+          pills.push(`<span class="field-hint">Für Wärmepreis bitte oben Strom &amp; Wärme eintragen.</span>`);
+        }
+        resEl.innerHTML = pills.join("");
+      }
+
       function updateGenerator() {
         const d = collectFormData();
         const deltaBadge = $("liveDeltaBadge");
@@ -3026,6 +3672,7 @@ log('WP-Statistik Link: ' + link);</pre>
           deltaBadge.classList.add("hidden");
         }
         renderCard(d);
+        updateFuelCalculator(d);
       }
 
       function setPeriodType(typ) {
@@ -3071,6 +3718,10 @@ log('WP-Statistik Link: ' + link);</pre>
         forum: "forum",
         wptyp: "wpTyp",
         wpmodell: "wpModell", modell: "wpModell",
+        kaeltemittel: "kaeltemittel", refrigerant: "kaeltemittel",
+        strompreis: "strompreis",
+        refbrennstoff: "refBrennstoff",
+        refpreis: "refPreis",
         flaeche: "flaeche", wohnflaeche: "flaeche",
         gebaeude: "gebaeude", baujahr: "gebaeude",
         verteilung: "verteilung",
@@ -3159,10 +3810,32 @@ log('WP-Statistik Link: ' + link);</pre>
           applied++;
         }
 
+        if (norm.wpModell) {
+          syncPresetFromModelText(norm.wpModell);
+        }
         if (norm.wpTyp) {
           const sel = $("inWpTyp");
           const opt = Array.from(sel.options).find(o => o.value.toLowerCase() === norm.wpTyp.toLowerCase());
           if (opt) { sel.value = opt.value; applied++; }
+        }
+        if (norm.kaeltemittel) {
+          const kmSel = $("inKaeltemittel");
+          const opt = Array.from(kmSel.options).find(o => o.value.toLowerCase() === norm.kaeltemittel.toLowerCase());
+          kmSel.value = opt ? opt.value : "Sonstiges";
+          applied++;
+        }
+        if (norm.strompreis) {
+          $("inStrompreis").value = norm.strompreis;
+          applied++;
+        }
+        if (norm.refBrennstoff) {
+          const rbSel = $("selRefBrennstoff");
+          const opt = Array.from(rbSel.options).find(o => o.value.toLowerCase() === norm.refBrennstoff.toLowerCase());
+          if (opt) { rbSel.value = opt.value; applied++; }
+        }
+        if (norm.refPreis) {
+          $("inRefPreis").value = norm.refPreis;
+          applied++;
         }
         if (norm.verteilung) {
           const sel = $("inVerteilung");
@@ -3184,6 +3857,7 @@ log('WP-Statistik Link: ' + link);</pre>
           applied++;
         }
 
+        saveFuelPrefs();
         updateGenerator();
         return { applied, ignored };
       }
@@ -3229,11 +3903,21 @@ log('WP-Statistik Link: ' + link);</pre>
         if (hashStr) new URLSearchParams(hashStr).forEach((v, k) => { if (!(k in combined)) combined[k] = v; });
         if (Object.keys(combined).length === 0) return;
 
+        // Schutz vor Doppel-Addition: Magische Links aus HA-Card/Web-Tool liefern bereits erzeugte Gesamtwärme
+        const hasImportedHeat = combined.waermeHeizen !== undefined || combined.waermeWW !== undefined || combined.waermeGesamt !== undefined;
+        let autoResetUmwelt = false;
+        if (hasImportedHeat && state.umweltertragMode) {
+          setUmweltertragMode(false, false);
+          autoResetUmwelt = true;
+        }
         const res = applyImportedObject(combined);
         if (res.applied > 0 || res.ignored.length > 0) {
           let msg = `<strong>🔗 Magischer Link erkannt:</strong> ${res.applied} Feld(er) automatisch übernommen.`;
           if (res.ignored.length > 0) {
             msg += ` <span style="color:#9a3412;">Ignorierte ungültige Sensorwerte: ${escapeHtml(res.ignored.join(", "))}.</span>`;
+          }
+          if (autoResetUmwelt) {
+            msg += ` <span style="color:#15803d;">(Umweltertrag-Addition automatisch deaktiviert, da der Link bereits Gesamtwärme enthält.)</span>`;
           }
           msg += " Bitte Werte kurz prüfen und bei Bedarf ins Archiv eintragen.";
           $("urlImportText").innerHTML = msg;
@@ -3265,6 +3949,13 @@ log('WP-Statistik Link: ' + link);</pre>
         ["aussenTemp", "minAt", "maxAt", "vlTemp", "rlTemp", "raumTemp", "takte", "abtauungen"].forEach(k => {
           if (d[k] !== null) params.set(k, String(d[k]));
         });
+        if (d.kaeltemittel) params.set("kaeltemittel", d.kaeltemittel);
+        const sp = $("inStrompreis").value.trim();
+        const rb = $("selRefBrennstoff").value.trim();
+        const rp = $("inRefPreis").value.trim();
+        if (sp) params.set("strompreis", sp);
+        if (rb) params.set("refBrennstoff", rb);
+        if (rp) params.set("refPreis", rp);
         if (d.kommentar) params.set("kommentar", d.kommentar);
         return `${PUBLIC_TOOL_URL}?${params.toString()}`;
       }
@@ -3291,7 +3982,7 @@ log('WP-Statistik Link: ' + link);</pre>
         lines.push(`[code]`);
         lines.push(`=== WP-STATISTIK (${d.typ}: ${d.periodDisplay}) ===`);
         lines.push(`${padR("Nutzer / Region:", 22)} ${d.nickname}${d.wohngegend ? " (" + d.wohngegend + ")" : ""}${d.forum ? " [" + d.forum + "]" : ""}`);
-        lines.push(`${padR("Anlage:", 22)} ${d.wpTyp} · ${d.wpModell}${d.flaeche !== null ? " · " + fmtIntOrDec(d.flaeche) + " m²" : ""} · ${d.verteilung}`);
+        lines.push(`${padR("Anlage:", 22)} ${d.wpTyp} · ${d.wpModell}${d.kaeltemittel ? " (" + d.kaeltemittel + ")" : ""}${d.flaeche !== null ? " · " + fmtIntOrDec(d.flaeche) + " m²" : ""} · ${d.verteilung}`);
         if (d.gebaeude) lines.push(`${padR("Gebäude:", 22)} ${d.gebaeude}`);
         lines.push(`${padR("Messmethode:", 22)} ${d.messmethode.full}`);
         lines.push(`------------------------------------------------------`);
@@ -3350,7 +4041,8 @@ log('WP-Statistik Link: ' + link);</pre>
           minAt: d.minAt !== null ? d.minAt : "",
           maxAt: d.maxAt !== null ? d.maxAt : "",
           kommentar: d.kommentar, pinHash: pinHash || "",
-          raumTemp: d.raumTemp !== null ? d.raumTemp : ""
+          raumTemp: d.raumTemp !== null ? d.raumTemp : "",
+          kaeltemittel: d.kaeltemittel || ""
         };
       }
 
@@ -3483,8 +4175,16 @@ log('WP-Statistik Link: ' + link);</pre>
         $("inNickname").value = entry.nickname === "Anonym" ? "" : (entry.nickname || "");
         $("inWohngegend").value = entry.wohngegend || "";
         setForumSelectionFromString(entry.forum || "");
+        // Schutz vor Doppel-Addition: Im Archiv gespeicherte Werte sind immer Gesamtwärme
+        if (state.umweltertragMode) {
+          setUmweltertragMode(false, false);
+        }
         $("inWpTyp").value = entry.wpTyp || "LWWP";
         $("inWpModell").value = entry.wpModell || "";
+        syncPresetFromModelText(entry.wpModell || "");
+        const kmSel = $("inKaeltemittel");
+        const kmMatch = Array.from(kmSel.options).find(o => o.value.toLowerCase() === String(entry.kaeltemittel || "").toLowerCase());
+        kmSel.value = kmMatch ? kmMatch.value : (entry.kaeltemittel ? "Sonstiges" : "");
         $("inFlaeche").value = entry.flaecheNum !== null ? String(entry.flaecheNum) : "";
         $("inGebaeude").value = entry.gebaeude || "";
 
@@ -3607,6 +4307,7 @@ log('WP-Statistik Link: ' + link);</pre>
           <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.85rem;">
             <span class="badge badge-typ-${escapeHtml(entry.typ)}">${escapeHtml(entry.typ)} · ${escapeHtml(periodTxt)}</span>
             <span class="badge" style="background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;">${escapeHtml(entry.wpTyp || "LWWP")}</span>
+            ${entry.kaeltemittel ? `<span class="badge" style="background:#f0fdf4; color:#15803d; border-color:#86efac;">❄️ ${escapeHtml(entry.kaeltemittel)}</span>` : ""}
             <span class="badge" style="background:${mess.bg}; color:${mess.text}; border-color:${mess.border};">${escapeHtml(mess.short)}</span>
             ${forumBadges}
             <span class="badge az-badge" style="background:${azSt.bg}; color:${azSt.text}; border-color:${azSt.border};">AZ ${fmtNum(entry.azGesamtNum, 2)} (${azSt.label})</span>
@@ -3710,6 +4411,10 @@ log('WP-Statistik Link: ' + link);</pre>
         const azGesamtNum = parseNum(raw.azGesamt) ?? (stromGesamtNum > 0 && waermeGesamtNum !== null ? roundTo(waermeGesamtNum / stromGesamtNum, 2) : null);
         const spezWaermeNum = (waermeGesamtNum !== null && flaecheNum !== null && flaecheNum > 0)
           ? roundTo(waermeGesamtNum / flaecheNum, 1) : null;
+        const spezStromNum = (stromGesamtNum !== null && flaecheNum !== null && flaecheNum > 0)
+          ? roundTo(stromGesamtNum / flaecheNum, 1) : null;
+        const wwAnteilNum = (waermeWWNum !== null && waermeGesamtNum !== null && waermeGesamtNum > 0)
+          ? roundTo((waermeWWNum / waermeGesamtNum) * 100, 1) : null;
 
         const aussenTempNum = parseNum(raw.aussenTemp);
         const minAtNum = parseNum(raw.minAt);
@@ -3717,6 +4422,7 @@ log('WP-Statistik Link: ' + link);</pre>
         const vlTempNum = parseNum(raw.vlTemp);
         const rlTempNum = parseNum(raw.rlTemp);
         const deltaTNum = parseNum(raw.deltaT) ?? (vlTempNum !== null && rlTempNum !== null ? roundTo(vlTempNum - rlTempNum, 1) : null);
+        const tempHubNum = (vlTempNum !== null && aussenTempNum !== null) ? roundTo(vlTempNum - aussenTempNum, 1) : null;
         const raumTempNum = parseNum(raw.raumTemp);
         const takteNum = parseNum(raw.takte);
         const abtauungenNum = parseNum(raw.abtauungen);
@@ -3733,17 +4439,22 @@ log('WP-Statistik Link: ' + link);</pre>
 
         const forumStr = String(raw.forum || "").trim();
         const forumList = splitForumList(forumStr);
+        const wohngegend = String(raw.wohngegend || "");
+        const plzInfo = parseDachPlzFromRegion(wohngegend);
 
         return {
           ...raw,
           typ, zeitraum, periodKey,
           yearKey: extractYearFromEntry(typ, periodKey),
           nickname: String(raw.nickname || "Anonym"),
-          wohngegend: String(raw.wohngegend || ""),
+          wohngegend,
+          plzKey: plzInfo ? plzInfo.key : "",
+          plzLabel: plzInfo ? plzInfo.label : "",
           forum: forumStr,
           forumList,
           wpTyp: String(raw.wpTyp || "LWWP"),
           wpModell: String(raw.wpModell || ""),
+          kaeltemittel: String(raw.kaeltemittel || "").trim(),
           verteilung: String(raw.verteilung || ""),
           messmethode: normalizeMessmethode(raw.messmethode),
           zuheizung: String(raw.zuheizung || "Keine"),
@@ -3751,9 +4462,138 @@ log('WP-Statistik Link: ' + link);</pre>
           kommentar: String(raw.kommentar || ""),
           flaecheNum, stromHeizenNum, waermeHeizenNum, stromWWNum, waermeWWNum,
           stromGesamtNum, waermeGesamtNum, azHeizenNum, azWWNum, azGesamtNum,
-          spezWaermeNum, aussenTempNum, minAtNum, maxAtNum,
-          vlTempNum, rlTempNum, deltaTNum, raumTempNum, takteNum, abtauungenNum
+          spezWaermeNum, spezStromNum, wwAnteilNum,
+          aussenTempNum, minAtNum, maxAtNum,
+          vlTempNum, rlTempNum, deltaTNum, tempHubNum, raumTempNum, takteNum, abtauungenNum
         };
+      }
+
+      /* ======================================================================
+         11b. DACH-PLZ PARSING & SVG-KARTE (DE 2-STELLIG + AT / CH)
+         ====================================================================== */
+      // Koordinaten-Lookup im SVG-Raum (viewBox 0 0 420 430) für DE 2-stellige PLZ-Leitbereiche + AT + CH
+      const DE_PLZ2_COORDS = {
+        "01":[295,212],"02":[318,205],"03":[312,182],"04":[268,204],"06":[248,195],"07":[246,224],"08":[258,232],"09":[274,225],
+        "10":[288,152],"12":[292,158],"13":[286,144],"14":[274,158],"15":[308,162],"16":[286,132],"17":[286,102],"18":[254,84],"19":[232,110],
+        "20":[196,106],"21":[194,118],"22":[200,98],"23":[216,88],"24":[186,66],"25":[166,72],"26":[132,108],"27":[162,112],"28":[162,124],"29":[206,138],
+        "30":[186,154],"31":[184,164],"32":[156,164],"33":[154,176],"34":[176,198],"35":[162,222],"36":[192,216],"37":[198,186],"38":[216,162],"39":[238,164],
+        "40":[108,194],"41":[98,202],"42":[118,196],"44":[124,184],"45":[114,184],"46":[106,174],"47":[98,186],"48":[126,156],"49":[136,142],
+        "50":[104,214],"51":[116,212],"52":[90,218],"53":[112,226],"54":[96,252],"55":[134,252],"56":[122,236],"57":[136,212],"58":[128,196],"59":[142,184],
+        "60":[154,244],"61":[152,236],"63":[166,246],"64":[154,256],"65":[142,242],"66":[114,274],"67":[140,268],"68":[152,272],"69":[160,272],
+        "70":[168,302],"71":[160,302],"72":[162,318],"73":[182,302],"74":[172,286],"75":[152,296],"76":[144,292],"77":[136,316],"78":[154,334],"79":[134,338],
+        "80":[226,334],"81":[228,338],"82":[220,348],"83":[246,346],"84":[248,324],"85":[232,322],"86":[204,324],"87":[194,346],"88":[176,338],"89":[188,316],
+        "90":[214,272],"91":[206,276],"92":[238,274],"93":[242,294],"94":[264,306],"95":[232,248],"96":[212,246],"97":[186,254],"98":[216,226],"99":[224,208]
+      };
+
+      const COUNTRY_FALLBACK_COORDS = {
+        AT: { x: 295, y: 365, label: "Österreich (AT)" },
+        CH: { x: 145, y: 378, label: "Schweiz (CH)" }
+      };
+
+      function parseDachPlzFromRegion(raw) {
+        const s = String(raw || "").trim();
+        if (!s) return null;
+        // Explizit AT / Österreich (z. B. AT-4020, A-5020, Österreich, Wien, Linz, Graz, Tirol, Salzburg)
+        if (/(at|a)[-\s]?\d{4}/i.test(s) || /(österreich|austria|wien|linz|graz|salzburg|tirol|vorarlberg|kärnten|steiermark)/i.test(s)) {
+          return { key: "AT", label: "Österreich (AT)", x: COUNTRY_FALLBACK_COORDS.AT.x, y: COUNTRY_FALLBACK_COORDS.AT.y };
+        }
+        // Explizit CH / Schweiz (z. B. CH-8000, Schweiz, Zürich, Bern, Basel)
+        if (/ch[-\s]?\d{4}/i.test(s) || /(schweiz|switzerland|zürich|bern|basel|luzern|aargau|st\.?\s*gallen)/i.test(s)) {
+          return { key: "CH", label: "Schweiz (CH)", x: COUNTRY_FALLBACK_COORDS.CH.x, y: COUNTRY_FALLBACK_COORDS.CH.y };
+        }
+        // 4-stellige PLZ ohne Länderpräfix -> AT oder CH
+        const m4 = s.match(/(?:^|\D)(\d{4})(?:\D|$)/);
+        if (m4 && !/\d{5}/.test(s)) {
+          return { key: "AT", label: "AT / CH (4-stellig)", x: COUNTRY_FALLBACK_COORDS.AT.x, y: COUNTRY_FALLBACK_COORDS.AT.y };
+        }
+        // DE 2- bis 5-stellige PLZ (z. B. 87xxx, 87650, PLZ 87, 01xxx)
+        const mDe = s.match(/(?:^|\D)(\d{2})(?:\d{0,3}|x{1,3}|X{1,3}|\*{1,3})(?:\D|$)/);
+        if (mDe) {
+          const p2 = mDe[1];
+          const coords = DE_PLZ2_COORDS[p2];
+          if (coords) {
+            return { key: `DE-${p2}`, label: `PLZ ${p2}xxx (DE)`, x: coords[0], y: coords[1] };
+          }
+        }
+        return null;
+      }
+
+      function renderDachMap(entriesForMap) {
+        const svg = $("dachMapSvg");
+        if (!svg) return;
+
+        // Gruppieren nach PLZ-Region
+        const groups = new Map();
+        let mappedCount = 0;
+        entriesForMap.forEach(r => {
+          if (!r.plzKey) return;
+          mappedCount++;
+          if (!groups.has(r.plzKey)) {
+            const info = parseDachPlzFromRegion(r.wohngegend);
+            groups.set(r.plzKey, {
+              key: r.plzKey,
+              label: r.plzLabel || r.plzKey,
+              x: info ? info.x : 210,
+              y: info ? info.y : 210,
+              count: 0,
+              azSum: 0,
+              azCount: 0
+            });
+          }
+          const g = groups.get(r.plzKey);
+          g.count++;
+          if (r.azGesamtNum !== null) {
+            g.azSum += r.azGesamtNum;
+            g.azCount++;
+          }
+        });
+
+        $("dachMapStats").textContent = `${mappedCount} von ${entriesForMap.length} mit PLZ/Land (${groups.size} Regionen)`;
+        $("btnResetPlzFilter").classList.toggle("hidden", !state.selectedPlzRegion);
+
+        // Stilisierte DACH-Umrisse (DE, AT, CH) als reines Inline-SVG
+        const basePolygons = `
+          <defs>
+            <linearGradient id="deFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+          </defs>
+          <!-- Deutschland (schematischer Umriss passend zum PLZ-Koordinatennetz) -->
+          <path d="M 168 48 L 196 54 L 218 82 L 262 80 L 296 98 L 314 146 L 328 198 L 312 222 L 268 238 L 246 266 L 274 304 L 254 348 L 222 354 L 194 352 L 166 344 L 130 344 L 134 302 L 110 278 L 88 256 L 88 214 L 100 172 L 132 104 L 160 106 L 164 72 Z"
+                fill="url(#deFill)" stroke="#94a3b8" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Schweiz (CH) -->
+          <path d="M 112 354 L 168 350 L 182 368 L 172 396 L 122 400 L 104 380 Z"
+                fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
+          <text x="145" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">CH</text>
+          <!-- Österreich (AT) -->
+          <path d="M 184 354 L 256 352 L 272 326 L 336 330 L 348 368 L 316 394 L 250 390 L 186 374 Z"
+                fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4" stroke-linejoin="round"/>
+          <text x="295" y="385" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">AT</text>
+          <text x="210" y="32" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">DE · AT · CH (2-stellige PLZ-Bereiche)</text>
+        `;
+
+        const maxCount = Math.max(1, ...Array.from(groups.values()).map(g => g.count));
+        const sortedGroups = Array.from(groups.values()).sort((a, b) => b.count - a.count);
+
+        const bubblesHtml = sortedGroups.map(g => {
+          const avgAz = g.azCount > 0 ? g.azSum / g.azCount : null;
+          const st = getAzStyle(avgAz);
+          const radius = 8 + Math.round((Math.sqrt(g.count) / Math.sqrt(maxCount)) * 13);
+          const isSelected = state.selectedPlzRegion === g.key;
+          const dimmed = state.selectedPlzRegion && !isSelected ? 0.38 : 0.92;
+          return `
+            <g class="plz-bubble ${isSelected ? "active" : ""}" data-plz-key="${escapeHtml(g.key)}"
+               data-plz-label="${escapeHtml(g.label)}" data-plz-count="${g.count}"
+               data-plz-az="${avgAz !== null ? fmtNum(avgAz, 2) : "–"}" style="opacity:${dimmed};">
+              ${isSelected ? `<circle cx="${g.x}" cy="${g.y}" r="${radius + 5}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="3,2"/>` : ""}
+              <circle class="main-dot" cx="${g.x}" cy="${g.y}" r="${radius}" fill="${st.accent}" stroke="#ffffff" stroke-width="1.8"/>
+              <text x="${g.x}" y="${g.y + 3.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff" pointer-events="none">${g.count}</text>
+            </g>
+          `;
+        }).join("");
+
+        svg.innerHTML = basePolygons + bubblesHtml;
       }
 
       function getPeriodOptionsForType(type, sourceRows) {
@@ -3817,7 +4657,7 @@ log('WP-Statistik Link: ' + link);</pre>
         if (forums.includes(prev)) sel.value = prev;
       }
 
-      function passesExtraFilters(r) {
+      function passesExtraFilters(r, ignorePlz = false) {
         const fWp = $("fltWpTyp").value;
         const fVert = $("fltVerteilung").value;
         const fMess = $("fltMessung").value;
@@ -3827,9 +4667,11 @@ log('WP-Statistik Link: ' + link);</pre>
         if (fWp !== "ALL" && r.wpTyp !== fWp) return false;
         if (fVert !== "ALL" && r.verteilung !== fVert) return false;
         if (fMess !== "ALL" && r.messmethode !== fMess) return false;
+        if (state.onlyNoZuh && ((r.zuheizung && r.zuheizung !== "Keine") || r.zuheizungHinweis)) return false;
+        if (!ignorePlz && state.selectedPlzRegion && r.plzKey !== state.selectedPlzRegion) return false;
         if (fForum !== "ALL" && !r.forumList.some(f => f.toLowerCase() === fForum.toLowerCase())) return false;
         if (q) {
-          const hay = `${r.nickname} ${r.wohngegend} ${r.forum} ${r.wpModell} ${r.wpTyp} ${r.zeitraum} ${r.gebaeude} ${r.kommentar}`.toLowerCase();
+          const hay = `${r.nickname} ${r.wohngegend} ${r.forum} ${r.wpModell} ${r.wpTyp} ${r.kaeltemittel} ${r.zeitraum} ${r.gebaeude} ${r.kommentar}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -3974,12 +4816,134 @@ log('WP-Statistik Link: ' + link);</pre>
         return `${state.archiveType} · ${chosen.join(" + ")} (${n} von ${tot})`;
       }
 
+      function computeQuantile(sortedArr, q) {
+        if (!sortedArr.length) return null;
+        if (sortedArr.length === 1) return sortedArr[0];
+        const pos = (sortedArr.length - 1) * q;
+        const base = Math.floor(pos);
+        const rest = pos - base;
+        if (sortedArr[base + 1] !== undefined) {
+          return sortedArr[base] + rest * (sortedArr[base + 1] - sortedArr[base]);
+        }
+        return sortedArr[base];
+      }
+
+      function renderArchiveExtendedStats(rows) {
+        const grid = $("archiveStatsGrid");
+        const compBar = $("wpTypCompareBar");
+        if (!grid || !compBar) return;
+
+        $("statsSelectionInfo").textContent = `Basis: ${rows.length} gefilterte Einträge`;
+
+        const validAz = rows.map(r => r.azGesamtNum).filter(v => v !== null && v > 0).sort((a, b) => a - b);
+        const anlagenSchnitt = validAz.length ? validAz.reduce((s, v) => s + v, 0) / validAz.length : null;
+
+        let sumStrom = 0, sumWaerme = 0;
+        rows.forEach(r => {
+          if (r.stromGesamtNum > 0 && r.waermeGesamtNum > 0) {
+            sumStrom += r.stromGesamtNum;
+            sumWaerme += r.waermeGesamtNum;
+          }
+        });
+        const energieGewSchnitt = sumStrom > 0 ? sumWaerme / sumStrom : null;
+
+        const medianAz = computeQuantile(validAz, 0.5);
+        const q20Az = computeQuantile(validAz, 0.2);
+        const q80Az = computeQuantile(validAz, 0.8);
+
+        const stromQmArr = rows.map(r => r.spezStromNum).filter(v => v !== null && v > 0);
+        const avgStromQm = stromQmArr.length ? stromQmArr.reduce((s, v) => s + v, 0) / stromQmArr.length : null;
+
+        const waermeQmArr = rows.map(r => r.spezWaermeNum).filter(v => v !== null && v > 0);
+        const avgWaermeQm = waermeQmArr.length ? waermeQmArr.reduce((s, v) => s + v, 0) / waermeQmArr.length : null;
+
+        const wwAnteilArr = rows.map(r => r.wwAnteilNum).filter(v => v !== null && v >= 0 && v <= 100);
+        const avgWwAnteil = wwAnteilArr.length ? wwAnteilArr.reduce((s, v) => s + v, 0) / wwAnteilArr.length : null;
+
+        grid.innerHTML = `
+          <div class="stat-kpi-card">
+            <div class="stat-kpi-label">Anlagen-Schnitt (Ø AZ)</div>
+            <div class="stat-kpi-val">${fmtNum(anlagenSchnitt, 2)}</div>
+            <div class="stat-kpi-sub">${validAz.length} Anlagen gewertet</div>
+          </div>
+          <div class="stat-kpi-card">
+            <div class="stat-kpi-label">Energiegewichtet</div>
+            <div class="stat-kpi-val">${fmtNum(energieGewSchnitt, 2)}</div>
+            <div class="stat-kpi-sub">Σ Wärme / Σ Strom</div>
+          </div>
+          <div class="stat-kpi-card">
+            <div class="stat-kpi-label">Median &amp; Q.20–80</div>
+            <div class="stat-kpi-val">${fmtNum(medianAz, 2)}</div>
+            <div class="stat-kpi-sub">${q20Az !== null ? `Q20: ${fmtNum(q20Az, 2)} · Q80: ${fmtNum(q80Az, 2)}` : "–"}</div>
+          </div>
+          <div class="stat-kpi-card">
+            <div class="stat-kpi-label">Ø Strom / m²</div>
+            <div class="stat-kpi-val">${avgStromQm !== null ? fmtNum(avgStromQm, 1) + " kWh/m²" : "–"}</div>
+            <div class="stat-kpi-sub">${stromQmArr.length} mit Wohnfläche</div>
+          </div>
+          <div class="stat-kpi-card">
+            <div class="stat-kpi-label">Ø Wärme / m²</div>
+            <div class="stat-kpi-val">${avgWaermeQm !== null ? fmtNum(avgWaermeQm, 1) + " kWh/m²" : "–"}</div>
+            <div class="stat-kpi-sub">Spez. Wärmebedarf</div>
+          </div>
+          <div class="stat-kpi-card">
+            <div class="stat-kpi-label">Ø WW-Anteil</div>
+            <div class="stat-kpi-val">${avgWwAnteil !== null ? fmtNum(avgWwAnteil, 1) + " %" : "–"}</div>
+            <div class="stat-kpi-sub">${wwAnteilArr.length} getrennt erfasst</div>
+          </div>
+        `;
+
+        // Kompakter WP-Typ-Vergleich (LWWP / SWWP / WWWP) auf Basis der aktuellen Zeitraum-Auswahl (ohne WP-Typ-Filter)
+        const activeWpFlt = $("fltWpTyp").value;
+        const coreTypes = ["LWWP", "SWWP", "WWWP"];
+        compBar.innerHTML = `<span style="font-size:0.74rem; font-weight:800; color:var(--text-sec); align-self:center;">WP-Typ-Vergleich:</span>` +
+          coreTypes.map(wt => {
+            const sub = rows.filter(r => r.wpTyp === wt && r.azGesamtNum !== null && r.azGesamtNum > 0);
+            const avg = sub.length ? sub.reduce((s, r) => s + r.azGesamtNum, 0) / sub.length : null;
+            const st = getAzStyle(avg);
+            const isAct = activeWpFlt === wt ? "active" : "";
+            return `
+              <button type="button" class="wptyp-comp-pill ${isAct}" data-wptyp-quick="${wt}" title="Auf ${wt} filtern / Filter aufheben">
+                <strong>${wt}</strong>
+                <span class="badge" style="background:${st.bg}; color:${st.text}; border-color:${st.border};">Ø ${fmtNum(avg, 2)}</span>
+                <span class="sub-line">(${sub.length})</span>
+              </button>
+            `;
+          }).join("");
+      }
+
+      function syncQuickFilterChipsUI() {
+        const extBtn = $("btnChipExternOnly");
+        if (extBtn) extBtn.classList.toggle("active", $("fltMessung").value === "extern");
+        const zuhBtn = $("btnChipNoZuh");
+        if (zuhBtn) zuhBtn.classList.toggle("active", state.onlyNoZuh);
+
+        const plzWrap = $("activePlzChipWrap");
+        if (plzWrap) {
+          if (state.selectedPlzRegion) {
+            const sample = state.archiveData.find(r => r.plzKey === state.selectedPlzRegion);
+            const lbl = sample ? sample.plzLabel : state.selectedPlzRegion;
+            plzWrap.innerHTML = `<button type="button" id="btnResetPlzChip" class="plz-filter-chip" title="PLZ-Filter zurücksetzen">📍 ${escapeHtml(lbl)} ✕</button>`;
+          } else {
+            plzWrap.innerHTML = "";
+          }
+        }
+      }
+
       function applyArchiveFilters() {
-        const baseExtra = state.archiveData.filter(passesExtraFilters);
+        const baseExtra = state.archiveData.filter(r => passesExtraFilters(r, false));
+        const baseExtraNoPlz = state.archiveData.filter(r => passesExtraFilters(r, true));
         renderArchiveFilterUI(baseExtra);
 
         state.chartEntries = sortRows(baseExtra.filter(passesPeriodFilter));
         state.tableEntries = state.syncTable ? state.chartEntries : sortRows(baseExtra);
+
+        // Für die DACH-Karte zeigen wir alle Punkte des aktiven Zeitraums (ohne PLZ-Filter, damit andere Regionen klickbar bleiben)
+        const mapEntries = baseExtraNoPlz.filter(passesPeriodFilter);
+        renderDachMap(mapEntries);
+
+        syncQuickFilterChipsUI();
+        renderArchiveExtendedStats(state.chartEntries);
 
         $("unsyncNotice").classList.toggle("hidden", state.syncTable);
         $("tableCountInfo").textContent = state.syncTable
@@ -4056,7 +5020,7 @@ log('WP-Statistik Link: ' + link);</pre>
               </td>
               <td>
                 <div style="font-weight:700;">${escapeHtml(r.wpModell || "–")}</div>
-                <div class="sub-line">${escapeHtml(r.wpTyp)}${r.flaecheNum !== null ? " · " + fmtIntOrDec(r.flaecheNum) + " m²" : ""}</div>
+                <div class="sub-line">${escapeHtml(r.wpTyp)}${r.kaeltemittel ? " · " + escapeHtml(r.kaeltemittel) : ""}${r.flaecheNum !== null ? " · " + fmtIntOrDec(r.flaecheNum) + " m²" : ""}</div>
               </td>
               <td>
                 <div>${escapeHtml(r.verteilung || "–")}</div>
@@ -4112,8 +5076,9 @@ log('WP-Statistik Link: ' + link);</pre>
       }
 
       function highlightEntryInChart(entry) {
-        if (!entry || entry.aussenTempNum === null || entry.azGesamtNum === null) {
-          showToast("Dieser Eintrag hat keine Ø Außentemperatur oder AZ fürs Diagramm.", "warn");
+        const xMeta = EXPLORER_X_META[state.explorerX] || EXPLORER_X_META.aussenTemp;
+        if (!entry || xMeta.getVal(entry) === null || entry.azGesamtNum === null) {
+          showToast(`Dieser Eintrag hat keinen Wert für „${xMeta.title}“ oder AZ.`, "warn");
           return;
         }
         const exists = state.chartEntries.some(e => String(e.id) === String(entry.id));
@@ -4146,12 +5111,112 @@ log('WP-Statistik Link: ' + link);</pre>
         state.highlightRaf = requestAnimationFrame(step);
       }
 
+      const EXPLORER_X_META = {
+        aussenTemp: {
+          title: "Ø Außentemperatur (°C)",
+          unit: "°C",
+          getVal: r => r.aussenTempNum,
+          emptyMsg: "Keine Einträge mit Ø Außentemperatur & AZ im aktuellen Filter."
+        },
+        vlTemp: {
+          title: "Ø Vorlauftemperatur (°C)",
+          unit: "°C",
+          getVal: r => r.vlTempNum,
+          emptyMsg: "Keine Einträge mit Ø Vorlauftemperatur & AZ im aktuellen Filter."
+        },
+        tempHub: {
+          title: "Temperaturhub VL − AT (K)",
+          unit: "K",
+          getVal: r => r.tempHubNum,
+          emptyMsg: "Keine Einträge mit Ø Vorlauf & Ø Außentemperatur im aktuellen Filter."
+        }
+      };
+
+      const VERTEILUNG_COLORS = {
+        "Fußbodenheizung (FBH)": "#16a34a",
+        "Heizkörper (HK)": "#ea580c",
+        "Mix (HK + FBH)": "#2563eb",
+        "Wand-/Deckenheizung": "#8b5cf6",
+        "Luft (Split)": "#06b6d4"
+      };
+
+      const WPTYP_COLORS = {
+        LWWP: "#2563eb",
+        SWWP: "#16a34a",
+        WWWP: "#0891b2",
+        LLWP: "#f59e0b",
+        BWWP: "#8b5cf6"
+      };
+
+      function getExplorerPointColor(entry) {
+        const mode = state.explorerColor;
+        if (mode === "verteilung") {
+          return VERTEILUNG_COLORS[entry.verteilung] || "#64748b";
+        }
+        if (mode === "wpTyp") {
+          return WPTYP_COLORS[entry.wpTyp] || "#64748b";
+        }
+        if (mode === "messmethode") {
+          return (MESS_META[entry.messmethode] || MESS_META.extern).dot;
+        }
+        return getAzStyle(entry.azGesamtNum).accent;
+      }
+
+      function updateExplorerLegend() {
+        const leg = $("explorerColorLegend");
+        if (!leg) return;
+        const mode = state.explorerColor;
+        if (mode === "verteilung") {
+          leg.innerHTML = Object.entries(VERTEILUNG_COLORS).map(([k, col]) =>
+            `<span><span class="legend-dot" style="background:${col};"></span>${escapeHtml(k)}</span>`
+          ).join("");
+        } else if (mode === "wpTyp") {
+          leg.innerHTML = Object.entries(WPTYP_COLORS).map(([k, col]) =>
+            `<span><span class="legend-dot" style="background:${col};"></span>${escapeHtml(k)}</span>`
+          ).join("");
+        } else if (mode === "messmethode") {
+          leg.innerHTML = Object.values(MESS_META).map(m =>
+            `<span><span class="legend-dot" style="background:${m.dot};"></span>${escapeHtml(m.short)}</span>`
+          ).join("");
+        } else {
+          leg.innerHTML = `<span>Farbcodierung: <strong>5-stufige AZ-Skala</strong> (Blau ≥ 4,50 · Grün ≥ 4,00 · Gelb ≥ 3,50 · Orange ≥ 3,00 · Rot &lt; 3,00)</span>`;
+        }
+      }
+
+      function computeOlsRegression(points) {
+        const n = points.length;
+        if (n < 2) return null;
+        let sumX = 0, sumY = 0, sumXY = 0, sumXX = 0;
+        for (const p of points) {
+          sumX += p.xVal;
+          sumY += p.yVal;
+          sumXY += p.xVal * p.yVal;
+          sumXX += p.xVal * p.xVal;
+        }
+        const denom = n * sumXX - sumX * sumX;
+        if (Math.abs(denom) < 1e-9) return null;
+        const slope = (n * sumXY - sumX * sumY) / denom;
+        const intercept = (sumY - slope * sumX) / n;
+        const meanY = sumY / n;
+        let ssTot = 0, ssRes = 0;
+        for (const p of points) {
+          const pred = slope * p.xVal + intercept;
+          ssTot += (p.yVal - meanY) ** 2;
+          ssRes += (p.yVal - pred) ** 2;
+        }
+        const r2 = ssTot > 1e-9 ? Math.max(0, 1 - ssRes / ssTot) : 0;
+        return { slope, intercept, r2 };
+      }
+
       function renderScatterPlot() {
         const wrap = $("scatterWrap");
         const canvas = $("scatterCanvas");
         if (!wrap || !canvas || state.activeTab !== "archive") return;
 
+        const xMeta = EXPLORER_X_META[state.explorerX] || EXPLORER_X_META.aussenTemp;
+        $("explorerChartTitle").textContent = `📈 Data Explorer: AZ vs. ${xMeta.title}`;
         $("chartStatusBadge").textContent = buildChartStatusLabel();
+        updateExplorerLegend();
 
         const rect = wrap.getBoundingClientRect();
         const W = Math.max(300, Math.floor(rect.width));
@@ -4164,13 +5229,18 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
 
-        const ptsData = state.chartEntries.filter(r => r.aussenTempNum !== null && r.azGesamtNum !== null);
+        const ptsData = state.chartEntries
+          .map(r => ({ entry: r, xVal: xMeta.getVal(r), yVal: r.azGesamtNum }))
+          .filter(p => p.xVal !== null && p.yVal !== null);
         state.scatterPoints = [];
 
+        const ols = state.explorerTrend ? computeOlsRegression(ptsData) : null;
+
         if (ptsData.length > 0) {
-          const avgAz = ptsData.reduce((s, r) => s + r.azGesamtNum, 0) / ptsData.length;
-          const avgAt = ptsData.reduce((s, r) => s + r.aussenTempNum, 0) / ptsData.length;
-          $("chartAvgInfo").textContent = `Ø Auswahl: AZ ${fmtNum(avgAz, 2)} bei ${fmtNum(avgAt, 1)} °C`;
+          const avgAz = ptsData.reduce((s, p) => s + p.yVal, 0) / ptsData.length;
+          const avgX = ptsData.reduce((s, p) => s + p.xVal, 0) / ptsData.length;
+          const olsTxt = ols ? ` · Trend: ${ols.slope >= 0 ? "+" : ""}${fmtNum(ols.slope * 10, 2)} AZ / 10 ${xMeta.unit} (R²=${fmtNum(ols.r2, 2)})` : "";
+          $("chartAvgInfo").textContent = `Ø Auswahl: AZ ${fmtNum(avgAz, 2)} bei ${fmtNum(avgX, 1)} ${xMeta.unit}${olsTxt}`;
         } else {
           $("chartAvgInfo").textContent = "";
         }
@@ -4183,16 +5253,20 @@ log('WP-Statistik Link: ' + link);</pre>
           ctx.font = '600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
           ctx.fillStyle = "#64748b";
           ctx.textAlign = "center";
-          ctx.fillText("Keine Einträge mit Ø Außentemperatur & AZ im aktuellen Filter.", W / 2, H / 2);
+          ctx.fillText(xMeta.emptyMsg, W / 2, H / 2);
           ctx.textAlign = "left";
           return;
         }
 
-        const ats = ptsData.map(p => p.aussenTempNum);
-        const azs = ptsData.map(p => p.azGesamtNum);
-        const rawMinX = Math.min(...ats), rawMaxX = Math.max(...ats);
-        const minX = Math.floor(Math.min(rawMinX - 1.2, rawMinX < 3 ? -3 : rawMinX - 1.5));
-        const maxX = Math.ceil(Math.max(rawMaxX + 1.2, rawMaxX < 2 ? 4 : rawMaxX + 1.5));
+        const xs = ptsData.map(p => p.xVal);
+        const azs = ptsData.map(p => p.yVal);
+        const rawMinX = Math.min(...xs), rawMaxX = Math.max(...xs);
+        const minX = state.explorerX === "aussenTemp"
+          ? Math.floor(Math.min(rawMinX - 1.2, rawMinX < 3 ? -3 : rawMinX - 1.5))
+          : Math.floor(rawMinX - 1.5);
+        const maxX = state.explorerX === "aussenTemp"
+          ? Math.ceil(Math.max(rawMaxX + 1.2, rawMaxX < 2 ? 4 : rawMaxX + 1.5))
+          : Math.ceil(rawMaxX + 1.5);
         const minY = Math.max(1.5, Math.floor((Math.min(2.8, ...azs) - 0.35) * 2) / 2);
         const maxY = Math.ceil((Math.max(4.8, ...azs) + 0.35) * 2) / 2;
 
@@ -4215,17 +5289,17 @@ log('WP-Statistik Link: ' + link);</pre>
           ctx.fillText(fmtNum(yv, 1), pad.left - 8, py + 3.5);
         }
 
-        // 2. Kräftige vertikale Temperaturlinien von unten nach oben (v1.3)
+        // 2. Vertikale Gitterlinien
         const spanX = maxX - minX;
-        const stepX = spanX > 18 ? 4 : (spanX > 8 ? 2 : 1);
+        const stepX = spanX > 24 ? 5 : (spanX > 14 ? 4 : (spanX > 7 ? 2 : 1));
         for (let xv = Math.ceil(minX / stepX) * stepX; xv <= maxX; xv += stepX) {
           const px = mapX(xv);
-          const isZero = xv === 0;
+          const isZero = xv === 0 && state.explorerX === "aussenTemp";
           ctx.beginPath();
           ctx.moveTo(px, pad.top);
           ctx.lineTo(px, H - pad.bottom);
-          ctx.strokeStyle = isZero ? "#64748b" : "#b6c2d1";
-          ctx.lineWidth = isZero ? 2.4 : 1.6;
+          ctx.strokeStyle = isZero ? "#64748b" : "#cbd5e1";
+          ctx.lineWidth = isZero ? 2.4 : 1.3;
           ctx.stroke();
 
           ctx.fillStyle = isZero ? "#0f172a" : "#475569";
@@ -4233,11 +5307,10 @@ log('WP-Statistik Link: ' + link);</pre>
             ? '800 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
             : '600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
           ctx.textAlign = "center";
-          ctx.fillText(`${xv}°C`, px, H - pad.bottom + 16);
+          ctx.fillText(`${xv}${xMeta.unit === "°C" ? "°" : ""}`, px, H - pad.bottom + 16);
         }
 
-        // Falls 0 °C zwischen den Ticks liegt, trotzdem stark hervorheben
-        if (minX < 0 && maxX > 0 && (0 % stepX !== 0)) {
+        if (state.explorerX === "aussenTemp" && minX < 0 && maxX > 0 && (0 % stepX !== 0)) {
           const px0 = mapX(0);
           ctx.beginPath();
           ctx.moveTo(px0, pad.top);
@@ -4251,7 +5324,7 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.fillStyle = "#475569";
         ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
         ctx.textAlign = "center";
-        ctx.fillText("Ø Außentemperatur (°C)", pad.left + plotW / 2, H - 8);
+        ctx.fillText(xMeta.title, pad.left + plotW / 2, H - 8);
         ctx.save();
         ctx.translate(14, pad.top + plotH / 2);
         ctx.rotate(-Math.PI / 2);
@@ -4259,12 +5332,31 @@ log('WP-Statistik Link: ' + link);</pre>
         ctx.restore();
         ctx.textAlign = "left";
 
+        // 2b. Optionale OLS-Trendlinie
+        if (ols) {
+          const y1 = ols.slope * rawMinX + ols.intercept;
+          const y2 = ols.slope * rawMaxX + ols.intercept;
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(pad.left, pad.top, plotW, plotH);
+          ctx.clip();
+          ctx.beginPath();
+          ctx.moveTo(mapX(rawMinX), mapY(y1));
+          ctx.lineTo(mapX(rawMaxX), mapY(y2));
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.stroke();
+          ctx.restore();
+        }
+
         // 3. Datenpunkte (inkl. Highlight-Ring)
         const nowTs = performance.now();
-        ptsData.forEach(entry => {
-          const px = mapX(entry.aussenTempNum);
-          const py = mapY(entry.azGesamtNum);
-          const st = getAzStyle(entry.azGesamtNum);
+        ptsData.forEach(item => {
+          const entry = item.entry;
+          const px = mapX(item.xVal);
+          const py = mapY(item.yVal);
+          const ptColor = getExplorerPointColor(entry);
           const isHi = state.highlightedId && String(state.highlightedId) === String(entry.id);
 
           if (isHi) {
@@ -4280,13 +5372,13 @@ log('WP-Statistik Link: ' + link);</pre>
 
           ctx.beginPath();
           ctx.arc(px, py, isHi ? 8.2 : 6.4, 0, Math.PI * 2);
-          ctx.fillStyle = st.accent;
+          ctx.fillStyle = ptColor;
           ctx.fill();
           ctx.lineWidth = isHi ? 2.6 : 2;
           ctx.strokeStyle = isHi ? "#0f172a" : "#ffffff";
           ctx.stroke();
 
-          state.scatterPoints.push({ x: px, y: py, entry });
+          state.scatterPoints.push({ x: px, y: py, entry, xVal: item.xVal, xUnit: xMeta.unit });
         });
       }
 
@@ -4517,11 +5609,12 @@ log('WP-Statistik Link: ' + link);</pre>
           return;
         }
         const e = closest.entry;
+        const xMeta = EXPLORER_X_META[state.explorerX] || EXPLORER_X_META.aussenTemp;
         $("scatterCanvas").style.cursor = "pointer";
         tt.innerHTML = `
           <strong>${escapeHtml(e.nickname)}</strong> · ${escapeHtml(e.typ)} ${escapeHtml(formatPeriodDisplay(e.typ, e.zeitraum, true))}<br>
-          ${escapeHtml(e.wpModell || e.wpTyp)}<br>
-          <strong>AZ ${fmtNum(e.azGesamtNum, 2)}</strong> bei Ø AT <strong>${fmtNum(e.aussenTempNum, 1)} °C</strong>
+          ${escapeHtml(e.wpModell || e.wpTyp)}${e.kaeltemittel ? " (" + escapeHtml(e.kaeltemittel) + ")" : ""}<br>
+          <strong>AZ ${fmtNum(e.azGesamtNum, 2)}</strong> bei ${escapeHtml(xMeta.title.split(" (")[0])}: <strong>${fmtNum(closest.xVal, 1)} ${closest.xUnit}</strong>
         `;
         tt.classList.remove("hidden");
         const left = mx + 14 + 240 > width ? Math.max(8, mx - 235) : mx + 14;
@@ -4536,6 +5629,162 @@ log('WP-Statistik Link: ' + link);</pre>
       });
 
       window.addEventListener("resize", () => { if (state.activeTab === "archive") renderScatterPlot(); });
+
+      // V1.4 Event-Listener: Presets, Kältemittel, Umweltertrag-Schalter & Lokaler Wärmepreis-Rechner
+      $("selWpPreset").addEventListener("change", ev => applyWpPresetById(ev.target.value));
+      $("inWpModell").addEventListener("input", ev => syncPresetFromModelText(ev.target.value));
+      $("btnUmweltOff").addEventListener("click", () => setUmweltertragMode(false, true));
+      $("btnUmweltOn").addEventListener("click", () => setUmweltertragMode(true, true));
+
+      $("inStrompreis").addEventListener("input", () => { saveFuelPrefs(); updateFuelCalculator(collectFormData()); });
+      $("selRefBrennstoff").addEventListener("change", () => {
+        const refInfo = REF_FUEL_DEFAULTS[$("selRefBrennstoff").value];
+        if (refInfo && !$("inRefPreis").value.trim()) {
+          $("inRefPreis").value = refInfo.defaultCt;
+        }
+        saveFuelPrefs();
+        updateFuelCalculator(collectFormData());
+      });
+      $("inRefPreis").addEventListener("input", () => { saveFuelPrefs(); updateFuelCalculator(collectFormData()); });
+
+      // V1.4 Event-Listener: Schnell-Chips Messqualität, WP-Typ-Vergleich, Data Explorer & DACH-Karte
+      $("btnChipExternOnly").addEventListener("click", () => {
+        $("fltMessung").value = $("fltMessung").value === "extern" ? "ALL" : "extern";
+        applyArchiveFilters();
+      });
+
+      $("btnChipNoZuh").addEventListener("click", () => {
+        state.onlyNoZuh = !state.onlyNoZuh;
+        applyArchiveFilters();
+      });
+
+      $("wpTypCompareBar").addEventListener("click", ev => {
+        const btn = ev.target.closest("[data-wptyp-quick]");
+        if (!btn) return;
+        const wt = btn.dataset.wptypQuick;
+        $("fltWpTyp").value = $("fltWpTyp").value === wt ? "ALL" : wt;
+        applyArchiveFilters();
+      });
+
+      $("selExplorerX").addEventListener("change", ev => {
+        state.explorerX = ev.target.value;
+        renderScatterPlot();
+      });
+      $("selExplorerColor").addEventListener("change", ev => {
+        state.explorerColor = ev.target.value;
+        renderScatterPlot();
+      });
+      $("chkExplorerTrend").addEventListener("change", ev => {
+        state.explorerTrend = ev.target.checked;
+        renderScatterPlot();
+      });
+
+      // DACH-PLZ-Karte Hover & Klick
+      $("dachMapSvg").addEventListener("mousemove", ev => {
+        const bubble = ev.target.closest(".plz-bubble[data-plz-key]");
+        const tt = $("dachMapTooltip");
+        if (!bubble) {
+          tt.classList.add("hidden");
+          return;
+        }
+        const rect = $("dachMapWrap").getBoundingClientRect();
+        const mx = ev.clientX - rect.left;
+        const my = ev.clientY - rect.top;
+        tt.innerHTML = `
+          <strong>${escapeHtml(bubble.dataset.plzLabel)}</strong><br>
+          Anlagen/Einträge: <strong>${escapeHtml(bubble.dataset.plzCount)}</strong> · Ø AZ: <strong>${escapeHtml(bubble.dataset.plzAz)}</strong><br>
+          <span style="opacity:0.8;">Klick zum Filtern</span>
+        `;
+        tt.classList.remove("hidden");
+        const left = mx + 14 + 210 > rect.width ? Math.max(8, mx - 205) : mx + 14;
+        tt.style.left = `${left}px`;
+        tt.style.top = `${Math.max(8, my - 16)}px`;
+      });
+      $("dachMapSvg").addEventListener("mouseleave", () => $("dachMapTooltip").classList.add("hidden"));
+      $("dachMapSvg").addEventListener("click", ev => {
+        const bubble = ev.target.closest(".plz-bubble[data-plz-key]");
+        if (!bubble) return;
+        const key = bubble.dataset.plzKey;
+        state.selectedPlzRegion = state.selectedPlzRegion === key ? "" : key;
+        applyArchiveFilters();
+      });
+      $("btnResetPlzFilter").addEventListener("click", () => {
+        state.selectedPlzRegion = "";
+        applyArchiveFilters();
+      });
+      $("activePlzChipWrap").addEventListener("click", ev => {
+        if (ev.target.closest("#btnResetPlzChip")) {
+          state.selectedPlzRegion = "";
+          applyArchiveFilters();
+        }
+      });
+
+      // Clear Extra Filters erweitern (inkl. Schnell-Chips & PLZ)
+      $("btnClearExtraFilters").addEventListener("click", () => {
+        state.onlyNoZuh = false;
+        state.selectedPlzRegion = "";
+        applyArchiveFilters();
+      });
+
+      // V1.4 Export: CSV-Download & Excel-Kopie (TSV Zwischenablage)
+      function buildExportMatrix(rows) {
+        const headers = [
+          "Typ", "Zeitraum", "Nickname", "Region", "Forum", "WP-Typ", "WP-Modell", "Kältemittel",
+          "Fläche (m²)", "Gebäude", "Verteilung", "Messmethode",
+          "Strom Heizen (kWh)", "Wärme Heizen (kWh)", "AZ Heizen",
+          "Strom WW (kWh)", "Wärme WW (kWh)", "AZ WW",
+          "Strom Gesamt (kWh)", "Wärme Gesamt (kWh)", "AZ Gesamt",
+          "Spez. Wärme (kWh/m²)", "Spez. Strom (kWh/m²)", "WW-Anteil (%)",
+          "Ø AT (°C)", "Min AT (°C)", "Max AT (°C)", "Ø VL (°C)", "Ø RL (°C)", "ΔT (K)", "Ø RT (°C)",
+          "Takte", "Abtauungen", "Zuheizung", "Kommentar"
+        ];
+        const fDe = v => (v !== null && v !== undefined && Number.isFinite(v)) ? String(v).replace(".", ",") : "";
+        const dataRows = rows.map(r => [
+          r.typ, r.zeitraum, r.nickname, r.wohngegend, r.forum, r.wpTyp, r.wpModell, r.kaeltemittel,
+          fDe(r.flaecheNum), r.gebaeude, r.verteilung, (MESS_META[r.messmethode] || MESS_META.extern).short,
+          fDe(r.stromHeizenNum), fDe(r.waermeHeizenNum), fDe(r.azHeizenNum),
+          fDe(r.stromWWNum), fDe(r.waermeWWNum), fDe(r.azWWNum),
+          fDe(r.stromGesamtNum), fDe(r.waermeGesamtNum), fDe(r.azGesamtNum),
+          fDe(r.spezWaermeNum), fDe(r.spezStromNum), fDe(r.wwAnteilNum),
+          fDe(r.aussenTempNum), fDe(r.minAtNum), fDe(r.maxAtNum), fDe(r.vlTempNum), fDe(r.rlTempNum), fDe(r.deltaTNum), fDe(r.raumTempNum),
+          fDe(r.takteNum), fDe(r.abtauungenNum), r.zuheizung, r.kommentar
+        ]);
+        return { headers, dataRows };
+      }
+
+      $("btnExportCsv").addEventListener("click", () => {
+        if (!state.tableEntries.length) {
+          showToast("Keine Einträge in der aktuellen Auswahl zum Exportieren.", "warn");
+          return;
+        }
+        const { headers, dataRows } = buildExportMatrix(state.tableEntries);
+        const escCsv = val => `"${String(val ?? "").replace(/"/g, '""')}"`;
+        const csvLines = [headers.map(escCsv).join(";"), ...dataRows.map(row => row.map(escCsv).join(";"))];
+        const blob = new Blob(["﻿" + csvLines.join("
+")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `WP-Statistik_Archiv_${state.archiveType}_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`${state.tableEntries.length} Einträge als CSV heruntergeladen!`, "success");
+      });
+
+      $("btnCopyExcel").addEventListener("click", () => {
+        if (!state.tableEntries.length) {
+          showToast("Keine Einträge in der aktuellen Auswahl zum Kopieren.", "warn");
+          return;
+        }
+        const { headers, dataRows } = buildExportMatrix(state.tableEntries);
+        const cleanCell = val => String(val ?? "").replace(/[	
+]+/g, " ");
+        const tsv = [headers.map(cleanCell).join("	"), ...dataRows.map(row => row.map(cleanCell).join("	"))].join("
+");
+        copyToClipboard(tsv, `${state.tableEntries.length} Zeilen für Excel / Calc in die Zwischenablage kopiert!`);
+      });
 
       // Modale
       $("btnCloseDetailModal").addEventListener("click", closeDetailModal);
@@ -4554,7 +5803,15 @@ log('WP-Statistik Link: ' + link);</pre>
          14. INITIALISIERUNG
          ====================================================================== */
       initDefaultDates();
+      renderWpPresetDropdown();
       loadStamm();
+      loadFuelPrefs();
+      try {
+        const savedUmwelt = localStorage.getItem(STORAGE_KEY_UMWELT);
+        setUmweltertragMode(savedUmwelt === "1", false);
+      } catch (e) {
+        setUmweltertragMode(false, false);
+      }
       try {
         const savedTheme = localStorage.getItem(STORAGE_KEY_CARD_THEME);
         setCardTheme(savedTheme === "light" ? "light" : "dark", false);
@@ -4563,6 +5820,7 @@ log('WP-Statistik Link: ' + link);</pre>
       }
       importFromUrl();
       updateGenerator();
+      loadLiveWpModels();
       loadArchive(true);
     })();
   </script>
