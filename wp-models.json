@@ -3,6 +3,56 @@
   "updated": "2026-12-06",
   "models": [
     {
+      "id": "vaillant_arotherm_plus_35_81",
+      "brand": "Vaillant",
+      "model": "aroTHERM plus VWL 35/8.1",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 4.3,
+      "modMinKw": 1.6,
+      "modMaxKw": 4.3
+    },
+    {
+      "id": "vaillant_arotherm_plus_55_81",
+      "brand": "Vaillant",
+      "model": "aroTHERM plus VWL 55/8.1",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 5.6,
+      "modMinKw": 2.0,
+      "modMaxKw": 5.6
+    },
+    {
+      "id": "vaillant_arotherm_plus_75_81",
+      "brand": "Vaillant",
+      "model": "aroTHERM plus VWL 75/8.1",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 6.9,
+      "modMinKw": 2.2,
+      "modMaxKw": 7.0
+    },
+    {
+      "id": "vaillant_arotherm_plus_105_81",
+      "brand": "Vaillant",
+      "model": "aroTHERM plus VWL 105/8.1",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 10.6,
+      "modMinKw": 2.8,
+      "modMaxKw": 10.6
+    },
+    {
+      "id": "vaillant_arotherm_plus_125_81",
+      "brand": "Vaillant",
+      "model": "aroTHERM plus VWL 125/8.1",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 12.1,
+      "modMinKw": 3.0,
+      "modMaxKw": 12.1
+    },
+    {
       "id": "vaillant_arotherm_plus_35_6",
       "brand": "Vaillant",
       "model": "aroTHERM plus VWL 35/6",
@@ -53,29 +103,149 @@
       "modMaxKw": 12.1
     },
     {
-      "id": "vaillant_arotherm_split_55",
+      "id": "vaillant_arotherm_pro_55_71",
       "brand": "Vaillant",
-      "model": "aroTHERM split plus 55/7",
+      "model": "aroTHERM pro VWL 55/7.1",
       "wpTyp": "LWWP",
-      "kaeltemittel": "R32",
-      "nennKw": 5.4,
-      "modMinKw": 2.0,
-      "modMaxKw": 5.5
+      "kaeltemittel": "R290",
+      "nennKw": 4.8,
+      "modMinKw": 1.6,
+      "modMaxKw": 4.8
     },
     {
-      "id": "vaillant_arotherm_split_75",
+      "id": "vaillant_arotherm_pro_75_71",
       "brand": "Vaillant",
-      "model": "aroTHERM split plus 75/7",
+      "model": "aroTHERM pro VWL 75/7.1",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 6.4,
+      "modMinKw": 1.8,
+      "modMaxKw": 6.4
+    },
+    {
+      "id": "vaillant_arotherm_pro_115_71",
+      "brand": "Vaillant",
+      "model": "aroTHERM pro VWL 115/7.1",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 11.1,
+      "modMinKw": 2.6,
+      "modMaxKw": 11.1
+    },
+    {
+      "id": "vaillant_arotherm_perform_155_81",
+      "brand": "Vaillant",
+      "model": "aroTHERM perform VWL 155/8.1",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 15.5,
+      "modMinKw": 4.0,
+      "modMaxKw": 15.5
+    },
+    {
+      "id": "vaillant_arotherm_perform_205_81",
+      "brand": "Vaillant",
+      "model": "aroTHERM perform VWL 205/8.1",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 19.1,
+      "modMinKw": 4.5,
+      "modMaxKw": 20.5
+    },
+    {
+      "id": "vaillant_arotherm_split_plus_35_82",
+      "brand": "Vaillant",
+      "model": "aroTHERM Split plus VWL 35/8.2 AS",
       "wpTyp": "LWWP",
       "kaeltemittel": "R32",
-      "nennKw": 7.0,
-      "modMinKw": 2.3,
-      "modMaxKw": 7.0
+      "nennKw": 3.5,
+      "modMinKw": 1.5,
+      "modMaxKw": 3.6
+    },
+    {
+      "id": "vaillant_arotherm_split_plus_55_82",
+      "brand": "Vaillant",
+      "model": "aroTHERM Split plus VWL 55/8.2 AS",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R32",
+      "nennKw": 4.9,
+      "modMinKw": 1.8,
+      "modMaxKw": 4.9
+    },
+    {
+      "id": "vaillant_arotherm_split_plus_75_82",
+      "brand": "Vaillant",
+      "model": "aroTHERM Split plus VWL 75/8.2 AS",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R32",
+      "nennKw": 6.4,
+      "modMinKw": 2.1,
+      "modMaxKw": 6.4
+    },
+    {
+      "id": "vaillant_arotherm_split_35_5",
+      "brand": "Vaillant",
+      "model": "aroTHERM Split VWL 35/5 AS",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R410A",
+      "nennKw": 3.6,
+      "modMinKw": 1.6,
+      "modMaxKw": 3.6
+    },
+    {
+      "id": "vaillant_arotherm_split_55_5",
+      "brand": "Vaillant",
+      "model": "aroTHERM Split VWL 55/5 AS",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R410A",
+      "nennKw": 4.9,
+      "modMinKw": 1.9,
+      "modMaxKw": 4.9
+    },
+    {
+      "id": "vaillant_arotherm_split_75_5",
+      "brand": "Vaillant",
+      "model": "aroTHERM Split VWL 75/5 AS",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R410A",
+      "nennKw": 6.7,
+      "modMinKw": 2.2,
+      "modMaxKw": 6.7
+    },
+    {
+      "id": "vaillant_arotherm_split_105_5",
+      "brand": "Vaillant",
+      "model": "aroTHERM Split VWL 105/5 AS",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R410A",
+      "nennKw": 10.2,
+      "modMinKw": 3.0,
+      "modMaxKw": 10.2
+    },
+    {
+      "id": "vaillant_arotherm_split_125_5",
+      "brand": "Vaillant",
+      "model": "aroTHERM Split VWL 125/5 AS",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R410A",
+      "nennKw": 11.9,
+      "modMinKw": 3.2,
+      "modMaxKw": 11.9
+    },
+    {
+      "id": "vaillant_geocompact_5",
+      "brand": "Vaillant",
+      "model": "geoCOMPACT exclusive 5 kW",
+      "wpTyp": "SWWP",
+      "kaeltemittel": "R290",
+      "nennKw": 5.0,
+      "modMinKw": 1.5,
+      "modMaxKw": 5.0
     },
     {
       "id": "vaillant_flexotherm_57_4",
       "brand": "Vaillant",
-      "model": "flexoTHERM exclusive VWF 57/4",
+      "model": "flexoTHERM / flexoCOMPACT VWF 57/4",
       "wpTyp": "SWWP",
       "kaeltemittel": "R410A",
       "nennKw": 5.3,
@@ -85,10 +255,20 @@
     {
       "id": "vaillant_flexotherm_87_4",
       "brand": "Vaillant",
-      "model": "flexoTHERM exclusive VWF 87/4",
+      "model": "flexoTHERM / flexoCOMPACT VWF 87/4",
       "wpTyp": "SWWP",
       "kaeltemittel": "R410A",
       "nennKw": 8.8,
+      "modMinKw": null,
+      "modMaxKw": null
+    },
+    {
+      "id": "vaillant_flexotherm_117_4",
+      "brand": "Vaillant",
+      "model": "flexoTHERM / flexoCOMPACT VWF 117/4",
+      "wpTyp": "SWWP",
+      "kaeltemittel": "R410A",
+      "nennKw": 11.2,
       "modMinKw": null,
       "modMaxKw": null
     },
