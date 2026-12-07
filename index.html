@@ -1785,6 +1785,21 @@
     :root[data-theme="dark"] .chip-check:has(input:checked) { background: rgba(234,88,12,0.2); border-color: #fb923c; color: #fed7aa; }
     :root[data-theme="dark"] .fuel-pill.saving-pos { background: rgba(22,163,74,0.2); border-color: rgba(74,222,128,0.45); color: #86efac; }
     :root[data-theme="dark"] .fuel-pill.saving-neg { background: rgba(220,38,38,0.2); border-color: rgba(248,113,113,0.45); color: #fca5a5; }
+    :root[data-theme="dark"] .chart-status-badge { color: #93c5fd; }
+    :root[data-theme="dark"] .wptyp-comp-pill { background: #0f172a; border-color: #334155; color: #f1f5f9; }
+    :root[data-theme="dark"] .wptyp-comp-pill:hover,
+    :root[data-theme="dark"] .wptyp-comp-pill.active { background: rgba(59, 130, 246, 0.18); border-color: #60a5fa; }
+    :root[data-theme="dark"] .seg-btn:hover,
+    :root[data-theme="dark"] .type-pill:hover,
+    :root[data-theme="dark"] .btn-secondary:hover:not(:disabled),
+    :root[data-theme="dark"] .archive-table th.sortable:hover,
+    :root[data-theme="dark"] .icon-btn:hover,
+    :root[data-theme="dark"] .modal-close:hover { background: #334155; color: #f8fafc; }
+    :root[data-theme="dark"] .btn-primary-soft { color: #93c5fd; }
+    :root[data-theme="dark"] .btn-primary-soft:hover:not(:disabled) { background: rgba(59, 130, 246, 0.28); }
+    :root[data-theme="dark"] .plz-filter-chip { background: rgba(245, 158, 11, 0.2); border-color: #f59e0b; color: #fde68a; }
+    :root[data-theme="dark"] .spec-line { color: #7dd3fc; }
+    :root[data-theme="dark"] .delta-pill { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; }
 
     .header-actions {
       display: flex;
@@ -1984,6 +1999,7 @@
                     <tr><td><code>aussenTemp</code> / <code>minAt</code> / <code>maxAt</code></td><td>Ø, Min. und Max. Außentemperatur (°C)</td></tr>
                     <tr><td><code>vlTemp</code> / <code>rlTemp</code> / <code>raumTemp</code></td><td>Ø Vorlauf, Rücklauf und Raumtemperatur (°C)</td></tr>
                     <tr><td><code>quelle</code> / <code>quellTemp</code></td><td>Für SWWP/WWWP: Wärmequelle &amp; Ø Quelltemperatur (°C)</td></tr>
+                    <tr><td><code>fuelMode</code> / <code>stromNetz</code> / <code>stromPv</code> / <code>stromAkku</code></td><td>Optional für lokalen Wärmepreis-Rechner (PV/Speicher/Netz-Mix)</td></tr>
                     <tr><td><code>takte</code> / <code>abtauungen</code></td><td>Kompressorstarts und Abtauzyklen</td></tr>
                     <tr><td><code>zuheizung</code> / <code>kommentar</code></td><td>Optionale Zuheizung &amp; Kurzkommentar</td></tr>
                   </tbody>
@@ -2599,7 +2615,7 @@ log('WP-Statistik Link: ' + link);</pre>
         <div id="wpTypCompareBar" class="wptyp-compare-bar" aria-label="Kompakter WP-Typ-Vergleich"></div>
       </div>
 
-      <!-- Nebeneinander: Data Explorer & Anonyme DACH-PLZ-Karte (V1.4) -->
+      <!-- Nebeneinander: Data Explorer & DACH-PLZ-Karte (V1.4) -->
       <div class="archive-viz-grid">
         <!-- Data Explorer -->
         <div class="panel">
@@ -2645,7 +2661,7 @@ log('WP-Statistik Link: ' + link);</pre>
           </div>
         </div>
 
-        <!-- Anonyme DACH-PLZ-Karte -->
+        <!-- DACH-PLZ-Karte -->
         <div class="panel">
           <div class="panel-header">
             <div>
@@ -4285,9 +4301,14 @@ log('WP-Statistik Link: ' + link);</pre>
         ibn: "ibn", ibndatum: "ibn",
         wpmodell: "wpModell", modell: "wpModell",
         kaeltemittel: "kaeltemittel", refrigerant: "kaeltemittel",
+        fuelmode: "fuelMode",
         strompreis: "strompreis",
+        stromnetz: "stromNetz", strompv: "stromPv", stromakku: "stromAkku", stromspeicher: "stromAkku",
+        preisnetz: "preisNetz", preispv: "preisPv", preisakku: "preisAkku", preisspeicher: "preisAkku",
         refbrennstoff: "refBrennstoff",
+        refeinheit: "refEinheit",
         refpreis: "refPreis",
+        refwirkungsgrad: "refWirkungsgrad", kesseleta: "refWirkungsgrad",
         flaeche: "flaeche", wohnflaeche: "flaeche",
         gebaeude: "gebaeude", baujahr: "gebaeude",
         verteilung: "verteilung",
@@ -4398,6 +4419,16 @@ log('WP-Statistik Link: ' + link);</pre>
           kmSel.value = opt ? opt.value : "Sonstiges";
           applied++;
         }
+        const hasMixImport = norm.fuelMode === "mix" || norm.stromNetz !== undefined || norm.stromPv !== undefined || norm.stromAkku !== undefined || norm.preisNetz !== undefined || norm.preisPv !== undefined || norm.preisAkku !== undefined;
+        if (hasMixImport) {
+          setFuelMode("mix", false);
+          if (norm.stromNetz !== undefined) { const n = parseNum(norm.stromNetz); if (n !== null) { $("inStromNetzKwh").value = String(n); applied++; } }
+          if (norm.stromPv !== undefined) { const n = parseNum(norm.stromPv); if (n !== null) { $("inStromPvKwh").value = String(n); applied++; } }
+          if (norm.stromAkku !== undefined) { const n = parseNum(norm.stromAkku); if (n !== null) { $("inStromAkkuKwh").value = String(n); applied++; } }
+          if (norm.preisNetz !== undefined) { $("inPreisNetz").value = norm.preisNetz; applied++; }
+          if (norm.preisPv !== undefined) { $("inPreisPv").value = norm.preisPv; applied++; }
+          if (norm.preisAkku !== undefined) { $("inPreisAkku").value = norm.preisAkku; applied++; }
+        }
         if (norm.strompreis) {
           $("inStrompreis").value = norm.strompreis;
           applied++;
@@ -4405,11 +4436,24 @@ log('WP-Statistik Link: ' + link);</pre>
         if (norm.refBrennstoff) {
           const rbSel = $("selRefBrennstoff");
           const opt = Array.from(rbSel.options).find(o => o.value.toLowerCase() === norm.refBrennstoff.toLowerCase());
-          if (opt) { rbSel.value = opt.value; applied++; }
+          if (opt) {
+            rbSel.value = opt.value;
+            syncRefFuelUnitOptions(false);
+            applied++;
+          }
+        }
+        if (norm.refEinheit) {
+          const uSel = $("selRefEinheit");
+          const uOpt = Array.from(uSel.options).find(o => o.value.toLowerCase() === norm.refEinheit.toLowerCase());
+          if (uOpt) { uSel.value = uOpt.value; applied++; }
         }
         if (norm.refPreis) {
           $("inRefPreis").value = norm.refPreis;
           applied++;
+        }
+        if (norm.refWirkungsgrad) {
+          const n = parseNum(norm.refWirkungsgrad);
+          if (n !== null && n >= 50 && n <= 105) { $("inRefWirkungsgrad").value = String(Math.round(n)); applied++; }
         }
         if (norm.verteilung) {
           const sel = $("inVerteilung");
@@ -4525,12 +4569,26 @@ log('WP-Statistik Link: ' + link);</pre>
         });
         if (d.quelle) params.set("quelle", d.quelle);
         if (d.kaeltemittel) params.set("kaeltemittel", d.kaeltemittel);
-        const sp = $("inStrompreis").value.trim();
+        if (state.fuelMode === "mix") {
+          params.set("fuelMode", "mix");
+          if ($("inStromNetzKwh").value.trim()) params.set("stromNetz", $("inStromNetzKwh").value.trim());
+          if ($("inStromPvKwh").value.trim()) params.set("stromPv", $("inStromPvKwh").value.trim());
+          if ($("inStromAkkuKwh").value.trim()) params.set("stromAkku", $("inStromAkkuKwh").value.trim());
+          if ($("inPreisNetz").value.trim()) params.set("preisNetz", $("inPreisNetz").value.trim());
+          if ($("inPreisPv").value.trim()) params.set("preisPv", $("inPreisPv").value.trim());
+          if ($("inPreisAkku").value.trim()) params.set("preisAkku", $("inPreisAkku").value.trim());
+        } else {
+          const sp = $("inStrompreis").value.trim();
+          if (sp) params.set("strompreis", sp);
+        }
         const rb = $("selRefBrennstoff").value.trim();
+        const re = $("selRefEinheit").value.trim();
         const rp = $("inRefPreis").value.trim();
-        if (sp) params.set("strompreis", sp);
+        const rw = $("inRefWirkungsgrad").value.trim();
         if (rb) params.set("refBrennstoff", rb);
-        if (rp) params.set("refPreis", rp);
+        if (rb && re) params.set("refEinheit", re);
+        if (rb && rp) params.set("refPreis", rp);
+        if (rb && rw && rw !== "100") params.set("refWirkungsgrad", rw);
         if (d.kommentar) params.set("kommentar", d.kommentar);
         return `${PUBLIC_TOOL_URL}?${params.toString()}`;
       }
@@ -4946,17 +5004,17 @@ log('WP-Statistik Link: ' + link);</pre>
           </div>
 
           ${(entry.zuheizung && entry.zuheizung !== "Keine") || entry.zuheizungHinweis ? `
-            <div class="detail-card" style="background:#fff7ed; border-color:#fdba74; margin-bottom:0.6rem;">
-              <div class="detail-label" style="color:#9a3412;">🔥 Zuheizung</div>
-              <div style="font-size:0.84rem; color:#7c2d12; margin-top:0.15rem;">
+            <div class="detail-card" style="background:${state.uiTheme === "dark" ? "rgba(234,88,12,0.16)" : "#fff7ed"}; border-color:${state.uiTheme === "dark" ? "rgba(251,146,60,0.45)" : "#fdba74"}; margin-bottom:0.6rem;">
+              <div class="detail-label" style="color:${state.uiTheme === "dark" ? "#fdba74" : "#9a3412"};">🔥 Zuheizung</div>
+              <div style="font-size:0.84rem; color:${state.uiTheme === "dark" ? "#fed7aa" : "#7c2d12"}; margin-top:0.15rem;">
                 ${escapeHtml(entry.zuheizung || "Ja")}${entry.zuheizungHinweis ? " – " + escapeHtml(entry.zuheizungHinweis) : ""}
               </div>
             </div>` : ""}
 
           ${entry.kommentar ? `
-            <div class="detail-card" style="background:#f0f9ff; border-color:#bae6fd;">
-              <div class="detail-label" style="color:#0369a1;">💬 Kommentar</div>
-              <div style="font-size:0.84rem; color:#0c4a6e; margin-top:0.15rem;">${escapeHtml(entry.kommentar)}</div>
+            <div class="detail-card" style="background:${state.uiTheme === "dark" ? "rgba(14,165,233,0.16)" : "#f0f9ff"}; border-color:${state.uiTheme === "dark" ? "rgba(56,189,248,0.42)" : "#bae6fd"};">
+              <div class="detail-label" style="color:${state.uiTheme === "dark" ? "#7dd3fc" : "#0369a1"};">💬 Kommentar</div>
+              <div style="font-size:0.84rem; color:${state.uiTheme === "dark" ? "#e0f2fe" : "#0c4a6e"}; margin-top:0.15rem;">${escapeHtml(entry.kommentar)}</div>
             </div>` : ""}
         `;
         $("detailModal").classList.remove("hidden");
@@ -5027,7 +5085,7 @@ log('WP-Statistik Link: ' + link);</pre>
         const takteNum = parseNum(raw.takte);
         const abtauungenNum = parseNum(raw.abtauungen);
 
-        // Normierter Sortier-/Filter-Key für TAZ (ISO) und WAZ (YYYY-KWww)
+        // Normierter Sortier-/Filter-Key für TAZ (ISO), WAZ (YYYY-KWww) und GAZ (YYYY-MM)
         let periodKey = zeitraum;
         if (typ === "TAZ") {
           const mDe = zeitraum.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
@@ -5035,6 +5093,11 @@ log('WP-Statistik Link: ' + link);</pre>
         } else if (typ === "WAZ") {
           const pw = parseWazString(zeitraum);
           if (pw) periodKey = `${pw.year}-KW${String(pw.week).padStart(2, "0")}`;
+        } else if (typ === "GAZ") {
+          const mSeit = zeitraum.match(/^(?:seit\s*)?(\d{2})[./](\d{4})$/i);
+          const mIso = zeitraum.match(/^(?:seit\s*)?(\d{4})-(\d{2})/i);
+          if (mSeit) periodKey = `${mSeit[2]}-${mSeit[1]}`;
+          else if (mIso) periodKey = `${mIso[1]}-${mIso[2]}`;
         }
 
         const forumStr = String(raw.forum || "").trim();
@@ -5487,7 +5550,7 @@ log('WP-Statistik Link: ' + link);</pre>
             <div class="stat-kpi-sub">${q20Az !== null ? `Q20: ${fmtNum(q20Az, 2)} · Q80: ${fmtNum(q80Az, 2)}` : "–"}</div>
           </div>
           <div class="stat-kpi-card">
-            <div class="stat-kpi-label">Ø Gütegrad η</div>
+            <div class="stat-kpi-label">Ø Gütegrad <span style="text-transform:none;">η</span></div>
             <div class="stat-kpi-val">${avgEta !== null ? fmtNum(avgEta, 1) + " %" : "–"}</div>
             <div class="stat-kpi-sub">${etaArr.length} Carnot-berechenbar</div>
           </div>
