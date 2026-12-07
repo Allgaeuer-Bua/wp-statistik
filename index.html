@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WP-Statistik &amp; Community-Archiv (v1.5)</title>
+  <title>WP-Statistik &amp; Community-Archiv (v1.5.1)</title>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & BASIS-LAYOUT
@@ -1893,6 +1893,52 @@
     .inline-input-btn input {
       min-width: 0;
     }
+    .fuel-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .fuel-prices-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+    @media (min-width: 560px) {
+      .fuel-prices-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .fuel-split-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.76rem;
+    }
+    .fuel-split-table th {
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0.28rem 0.32rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .fuel-split-table td {
+      padding: 0.3rem 0.25rem;
+      vertical-align: middle;
+    }
+    .fuel-split-table td:first-child {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      padding-left: 0;
+      width: 24%;
+    }
+    .fuel-split-table input[type="number"] {
+      padding: 0.36rem 0.48rem;
+      font-size: 0.8rem;
+    }
 
   </style>
 </head>
@@ -1908,7 +1954,7 @@
         <div>
           <div class="brand-title-row">
             <h1>WP-Statistik &amp; Community-Archiv</h1>
-            <span class="version-badge">v1.5</span>
+            <span class="version-badge">v1.5.1</span>
           </div>
           <p class="brand-sub">Einheitliche TAZ · WAZ · MAZ · JAZ · PAZ · GAZ Karten, Foren-Tabellen &amp; Vergleichsarchiv</p>
         </div>
@@ -2444,21 +2490,79 @@ log('WP-Statistik Link: ' + link);</pre>
               </div>
 
               <!-- Modus 2: PV, Speicher & Netz -->
-              <div id="wrapFuelMix" class="fuel-mix-grid hidden">
-                <div class="fuel-source-card">
-                  <div class="fuel-source-title"><span>🔌 Netzbezug</span><span class="field-hint">Rest auto</span></div>
-                  <input type="number" id="inStromNetzKwh" step="any" min="0" placeholder="kWh (leer = Rest)">
-                  <input type="text" id="inPreisNetz" inputmode="decimal" placeholder="Netzpreis ct/kWh (z. B. 28,5)">
+              <div id="wrapFuelMix" class="hidden">
+                <div class="fuel-subbar">
+                  <span class="field-hint">Aufteilung der Strommengen:</span>
+                  <div class="umwelt-switch-wrap" role="group" aria-label="Mix-Aufteilung">
+                    <button type="button" id="btnFuelSplitTotal" class="umwelt-btn active" data-fuelsplit="0">Gesamt</button>
+                    <button type="button" id="btnFuelSplitDetail" class="umwelt-btn" data-fuelsplit="1">Heizen / WW / Standby</button>
+                  </div>
                 </div>
-                <div class="fuel-source-card">
-                  <div class="fuel-source-title"><span>☀️ PV-Direkt</span><span class="field-hint">z. B. ESV</span></div>
-                  <input type="number" id="inStromPvKwh" step="any" min="0" placeholder="PV-Anteil (kWh)">
-                  <input type="text" id="inPreisPv" inputmode="decimal" placeholder="PV-Kosten ct/kWh (z. B. 7,5)">
+
+                <!-- Gemeinsame Preise für Netz, PV, Speicher -->
+                <div class="fuel-prices-row">
+                  <div class="field">
+                    <label for="inPreisNetz">🔌 Netzpreis (ct/kWh)</label>
+                    <input type="text" id="inPreisNetz" inputmode="decimal" placeholder="z. B. 28,5">
+                  </div>
+                  <div class="field">
+                    <label for="inPreisPv">☀️ PV-Kosten / ESV (ct/kWh)</label>
+                    <input type="text" id="inPreisPv" inputmode="decimal" placeholder="z. B. 7,5">
+                  </div>
+                  <div class="field">
+                    <label for="inPreisAkku">🔋 Speicher (ct/kWh)</label>
+                    <input type="text" id="inPreisAkku" inputmode="decimal" placeholder="z. B. 9,5">
+                  </div>
                 </div>
-                <div class="fuel-source-card">
-                  <div class="fuel-source-title"><span>🔋 Speicher</span><span class="field-hint">inkl. Verlust</span></div>
-                  <input type="number" id="inStromAkkuKwh" step="any" min="0" placeholder="Speicher (kWh)">
-                  <input type="text" id="inPreisAkku" inputmode="decimal" placeholder="Speicher ct/kWh (z. B. 9,5)">
+
+                <!-- 2a: Gesamt (3 Felder) -->
+                <div id="wrapFuelMixTotal" class="fuel-mix-grid">
+                  <div class="fuel-source-card">
+                    <div class="fuel-source-title"><span>🔌 Netzbezug</span><span class="field-hint">Rest auto</span></div>
+                    <input type="number" id="inStromNetzKwh" step="any" min="0" placeholder="kWh (leer = Rest)">
+                  </div>
+                  <div class="fuel-source-card">
+                    <div class="fuel-source-title"><span>☀️ PV-Direkt</span><span class="field-hint">kWh</span></div>
+                    <input type="number" id="inStromPvKwh" step="any" min="0" placeholder="PV-Anteil (kWh)">
+                  </div>
+                  <div class="fuel-source-card">
+                    <div class="fuel-source-title"><span>🔋 Speicher</span><span class="field-hint">kWh</span></div>
+                    <input type="number" id="inStromAkkuKwh" step="any" min="0" placeholder="Speicher (kWh)">
+                  </div>
+                </div>
+
+                <!-- 2b: Getrennt (Heizen / Warmwasser / Standby) -->
+                <div id="wrapFuelMixSplit" class="hidden">
+                  <table class="fuel-split-table" aria-label="Stromquellen nach Betriebsbereich">
+                    <thead>
+                      <tr>
+                        <th>Bereich</th>
+                        <th>🔌 Netz (kWh)</th>
+                        <th>☀️ PV (kWh)</th>
+                        <th>🔋 Speicher (kWh)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>🔥 Heizen</td>
+                        <td><input type="number" id="inStromNetzHz" step="any" min="0" placeholder="leer = Rest"></td>
+                        <td><input type="number" id="inStromPvHz" step="any" min="0" placeholder="0"></td>
+                        <td><input type="number" id="inStromAkkuHz" step="any" min="0" placeholder="0"></td>
+                      </tr>
+                      <tr>
+                        <td>🚿 Warmwasser</td>
+                        <td><input type="number" id="inStromNetzWw" step="any" min="0" placeholder="leer = Rest"></td>
+                        <td><input type="number" id="inStromPvWw" step="any" min="0" placeholder="0"></td>
+                        <td><input type="number" id="inStromAkkuWw" step="any" min="0" placeholder="0"></td>
+                      </tr>
+                      <tr>
+                        <td>⏸️ Standby</td>
+                        <td><input type="number" id="inStromNetzSb" step="any" min="0" placeholder="opt."></td>
+                        <td><input type="number" id="inStromPvSb" step="any" min="0" placeholder="opt."></td>
+                        <td><input type="number" id="inStromAkkuSb" step="any" min="0" placeholder="opt."></td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
@@ -2739,7 +2843,7 @@ log('WP-Statistik Link: ' + link);</pre>
   </main>
 
   <footer class="site-footer">
-    <span>WP-Statistik &amp; Community-Archiv v1.5 · Forenübergreifendes Community-Tool</span>
+    <span>WP-Statistik &amp; Community-Archiv v1.5.1 · Forenübergreifendes Community-Tool</span>
     <span>allgaeuer-bua.github.io/wp-statistik</span>
   </footer>
 
@@ -2898,6 +3002,7 @@ log('WP-Statistik Link: ' + link);</pre>
         cardTheme: "dark",
         uiTheme: "light",
         fuelMode: "simple",
+        fuelSplit: false,
         fuelPricesByType: {
           gas: { preis: "11,0", einheit: "ct_kwh" },
           oel: { preis: "10,0", einheit: "ct_kwh" },
@@ -4067,6 +4172,16 @@ log('WP-Statistik Link: ' + link);</pre>
         };
       }
 
+      function setFuelSplit(isSplit, persist = true) {
+        state.fuelSplit = Boolean(isSplit);
+        $("btnFuelSplitTotal").classList.toggle("active", !state.fuelSplit);
+        $("btnFuelSplitDetail").classList.toggle("active", state.fuelSplit);
+        $("wrapFuelMixTotal").classList.toggle("hidden", state.fuelSplit);
+        $("wrapFuelMixSplit").classList.toggle("hidden", !state.fuelSplit);
+        if (persist) saveFuelPrefs();
+        updateFuelCalculator(collectFormData());
+      }
+
       function setFuelMode(mode, persist = true) {
         state.fuelMode = mode === "mix" ? "mix" : "simple";
         $("btnFuelSimple").classList.toggle("active", state.fuelMode === "simple");
@@ -4088,6 +4203,7 @@ log('WP-Statistik Link: ' + link);</pre>
         try {
           localStorage.setItem(STORAGE_KEY_FUEL, JSON.stringify({
             fuelMode: state.fuelMode,
+            fuelSplit: state.fuelSplit,
             strompreis: $("inStrompreis").value,
             preisNetz: $("inPreisNetz").value,
             preisPv: $("inPreisPv").value,
@@ -4123,6 +4239,13 @@ log('WP-Statistik Link: ' + link);</pre>
           }
           if (obj.refPreis !== undefined) $("inRefPreis").value = obj.refPreis;
           if (obj.refWirkungsgrad !== undefined && obj.refWirkungsgrad !== "") $("inRefWirkungsgrad").value = obj.refWirkungsgrad;
+          if (obj.fuelSplit) {
+            state.fuelSplit = true;
+            $("btnFuelSplitTotal").classList.remove("active");
+            $("btnFuelSplitDetail").classList.add("active");
+            $("wrapFuelMixTotal").classList.add("hidden");
+            $("wrapFuelMixSplit").classList.remove("hidden");
+          }
           if (obj.fuelMode === "mix") {
             state.fuelMode = "mix";
             $("btnFuelSimple").classList.remove("active");
@@ -4144,17 +4267,63 @@ log('WP-Statistik Link: ' + link);</pre>
         let mixMeta = null;
 
         if (state.fuelMode === "mix") {
-          const pvKwh = Math.max(0, parseNum($("inStromPvKwh").value) || 0);
-          const akkuKwh = Math.max(0, parseNum($("inStromAkkuKwh").value) || 0);
-          const rawNetz = parseNum($("inStromNetzKwh").value);
-          let netzKwh = rawNetz !== null ? Math.max(0, rawNetz) : null;
-          if (netzKwh === null && d.stromGesamt !== null && d.stromGesamt > 0) {
-            netzKwh = Math.max(0, roundTo(d.stromGesamt - pvKwh - akkuKwh, 2));
-          }
-          const sumKwh = (netzKwh || 0) + pvKwh + akkuKwh;
           const pNetz = parsePriceCt($("inPreisNetz").value, true);
           const pPv = parsePriceCt($("inPreisPv").value, true);
           const pAkku = parsePriceCt($("inPreisAkku").value, true);
+
+          let netzKwh = null, pvKwh = 0, akkuKwh = 0;
+          let areaCosts = null;
+
+          if (state.fuelSplit) {
+            const pvHz = Math.max(0, parseNum($("inStromPvHz").value) || 0);
+            const pvWw = Math.max(0, parseNum($("inStromPvWw").value) || 0);
+            const pvSb = Math.max(0, parseNum($("inStromPvSb").value) || 0);
+            const akkuHz = Math.max(0, parseNum($("inStromAkkuHz").value) || 0);
+            const akkuWw = Math.max(0, parseNum($("inStromAkkuWw").value) || 0);
+            const akkuSb = Math.max(0, parseNum($("inStromAkkuSb").value) || 0);
+
+            const rNetzHz = parseNum($("inStromNetzHz").value);
+            const rNetzWw = parseNum($("inStromNetzWw").value);
+            const rNetzSb = parseNum($("inStromNetzSb").value);
+
+            let netzHz = rNetzHz !== null ? Math.max(0, rNetzHz) : null;
+            let netzWw = rNetzWw !== null ? Math.max(0, rNetzWw) : null;
+            const netzSb = rNetzSb !== null ? Math.max(0, rNetzSb) : 0;
+
+            if (netzHz === null && d.stromHeizen !== null && d.stromHeizen > 0) {
+              netzHz = Math.max(0, roundTo(d.stromHeizen - pvHz - akkuHz, 2));
+            }
+            if (netzWw === null && d.stromWW !== null && d.stromWW > 0) {
+              netzWw = Math.max(0, roundTo(d.stromWW - pvWw - akkuWw, 2));
+            }
+
+            pvKwh = pvHz + pvWw + pvSb;
+            akkuKwh = akkuHz + akkuWw + akkuSb;
+
+            if (netzHz !== null || netzWw !== null || rNetzSb !== null) {
+              netzKwh = (netzHz || 0) + (netzWw || 0) + netzSb;
+            } else if (d.stromGesamt !== null && d.stromGesamt > 0) {
+              netzKwh = Math.max(0, roundTo(d.stromGesamt - pvKwh - akkuKwh, 2));
+            }
+
+            const costOf = (n, p, a) => ((n * (pNetz ?? 0)) + (p * (pPv ?? 0)) + (a * (pAkku ?? 0))) / 100;
+            areaCosts = {
+              hzEur: costOf(netzHz || 0, pvHz, akkuHz),
+              wwEur: costOf(netzWw || 0, pvWw, akkuWw),
+              sbEur: costOf(netzSb, pvSb, akkuSb),
+              sbKwh: netzSb + pvSb + akkuSb
+            };
+          } else {
+            pvKwh = Math.max(0, parseNum($("inStromPvKwh").value) || 0);
+            akkuKwh = Math.max(0, parseNum($("inStromAkkuKwh").value) || 0);
+            const rawNetz = parseNum($("inStromNetzKwh").value);
+            netzKwh = rawNetz !== null ? Math.max(0, rawNetz) : null;
+            if (netzKwh === null && d.stromGesamt !== null && d.stromGesamt > 0) {
+              netzKwh = Math.max(0, roundTo(d.stromGesamt - pvKwh - akkuKwh, 2));
+            }
+          }
+
+          const sumKwh = (netzKwh || 0) + pvKwh + akkuKwh;
 
           if (sumKwh <= 0 || (pNetz === null && pPv === null && pAkku === null)) {
             resEl.innerHTML = `<span class="field-hint">Strommengen (kWh) und Preise (ct/kWh) für Netz, PV und Speicher eintragen.</span>`;
@@ -4170,6 +4339,8 @@ log('WP-Statistik Link: ' + link);</pre>
           const actualEur = (cNetz + cPv + cAkku) / 100;
           mixMeta = {
             autarkPct,
+            actualEur,
+            areaCosts,
             gridSavingEur: pureGridEur !== null ? Math.max(0, pureGridEur - actualEur) : null
           };
         } else {
@@ -4192,12 +4363,25 @@ log('WP-Statistik Link: ' + link);</pre>
           pills.push(`<span class="fuel-pill">💶 Stromkosten: ${fmtNum(kostenEur, 2)} €</span>`);
         }
 
+        if (mixMeta && mixMeta.areaCosts) {
+          const ac = mixMeta.areaCosts;
+          const parts = [];
+          if (ac.hzEur > 0) parts.push(`Hz ${fmtNum(ac.hzEur, 2)} €`);
+          if (ac.wwEur > 0) parts.push(`WW ${fmtNum(ac.wwEur, 2)} €`);
+          if (ac.sbKwh > 0 || ac.sbEur > 0) parts.push(`SB ${fmtNum(ac.sbEur, 2)} €`);
+          if (parts.length > 0) {
+            pills.push(`<span class="fuel-pill">📊 ${parts.join(" · ")}</span>`);
+          }
+        }
+
         if (mixMeta && mixMeta.gridSavingEur !== null && mixMeta.gridSavingEur > 0.05) {
           pills.push(`<span class="fuel-pill saving-pos">🔋 PV/Akku-Vorteil: −${fmtNum(mixMeta.gridSavingEur, 2)} € vs. rein Netz</span>`);
         }
 
         if (d.azGesamt !== null && d.azGesamt > 0) {
-          const wpCt = stromCt / d.azGesamt;
+          const wpCt = (mixMeta && d.waermeGesamt > 0)
+            ? (mixMeta.actualEur * 100) / d.waermeGesamt
+            : stromCt / d.azGesamt;
           pills.push(`<span class="fuel-pill" style="border-color:var(--primary-border); background:var(--primary-soft); color:var(--primary);">🔥 Wärmepreis: ${fmtNum(wpCt, 2)} ct/kWh</span>`);
 
           const refParsed = parseRefFuelPriceCt();
@@ -4302,8 +4486,12 @@ log('WP-Statistik Link: ' + link);</pre>
         wpmodell: "wpModell", modell: "wpModell",
         kaeltemittel: "kaeltemittel", refrigerant: "kaeltemittel",
         fuelmode: "fuelMode",
+        fuelsplit: "fuelSplit",
         strompreis: "strompreis",
         stromnetz: "stromNetz", strompv: "stromPv", stromakku: "stromAkku", stromspeicher: "stromAkku",
+        stromnetzhz: "stromNetzHz", strompvhz: "stromPvHz", stromakkuhz: "stromAkkuHz",
+        stromnetzww: "stromNetzWw", strompvww: "stromPvWw", stromakkuww: "stromAkkuWw",
+        stromnetzsb: "stromNetzSb", strompvsb: "stromPvSb", stromakkusb: "stromAkkuSb",
         preisnetz: "preisNetz", preispv: "preisPv", preisakku: "preisAkku", preisspeicher: "preisAkku",
         refbrennstoff: "refBrennstoff",
         refeinheit: "refEinheit",
@@ -4419,12 +4607,28 @@ log('WP-Statistik Link: ' + link);</pre>
           kmSel.value = opt ? opt.value : "Sonstiges";
           applied++;
         }
-        const hasMixImport = norm.fuelMode === "mix" || norm.stromNetz !== undefined || norm.stromPv !== undefined || norm.stromAkku !== undefined || norm.preisNetz !== undefined || norm.preisPv !== undefined || norm.preisAkku !== undefined;
+        const splitMixMap = [
+          ["stromNetzHz", "inStromNetzHz"], ["stromPvHz", "inStromPvHz"], ["stromAkkuHz", "inStromAkkuHz"],
+          ["stromNetzWw", "inStromNetzWw"], ["stromPvWw", "inStromPvWw"], ["stromAkkuWw", "inStromAkkuWw"],
+          ["stromNetzSb", "inStromNetzSb"], ["stromPvSb", "inStromPvSb"], ["stromAkkuSb", "inStromAkkuSb"]
+        ];
+        const hasSplitMixImport = norm.fuelSplit === "1" || norm.fuelSplit === "true" || splitMixMap.some(([k]) => norm[k] !== undefined);
+        const hasMixImport = hasSplitMixImport || norm.fuelMode === "mix" || norm.stromNetz !== undefined || norm.stromPv !== undefined || norm.stromAkku !== undefined || norm.preisNetz !== undefined || norm.preisPv !== undefined || norm.preisAkku !== undefined;
         if (hasMixImport) {
           setFuelMode("mix", false);
-          if (norm.stromNetz !== undefined) { const n = parseNum(norm.stromNetz); if (n !== null) { $("inStromNetzKwh").value = String(n); applied++; } }
-          if (norm.stromPv !== undefined) { const n = parseNum(norm.stromPv); if (n !== null) { $("inStromPvKwh").value = String(n); applied++; } }
-          if (norm.stromAkku !== undefined) { const n = parseNum(norm.stromAkku); if (n !== null) { $("inStromAkkuKwh").value = String(n); applied++; } }
+          if (hasSplitMixImport) {
+            setFuelSplit(true, false);
+            splitMixMap.forEach(([k, elId]) => {
+              if (norm[k] !== undefined) {
+                const n = parseNum(norm[k]);
+                if (n !== null) { $(elId).value = String(n); applied++; }
+              }
+            });
+          } else {
+            if (norm.stromNetz !== undefined) { const n = parseNum(norm.stromNetz); if (n !== null) { $("inStromNetzKwh").value = String(n); applied++; } }
+            if (norm.stromPv !== undefined) { const n = parseNum(norm.stromPv); if (n !== null) { $("inStromPvKwh").value = String(n); applied++; } }
+            if (norm.stromAkku !== undefined) { const n = parseNum(norm.stromAkku); if (n !== null) { $("inStromAkkuKwh").value = String(n); applied++; } }
+          }
           if (norm.preisNetz !== undefined) { $("inPreisNetz").value = norm.preisNetz; applied++; }
           if (norm.preisPv !== undefined) { $("inPreisPv").value = norm.preisPv; applied++; }
           if (norm.preisAkku !== undefined) { $("inPreisAkku").value = norm.preisAkku; applied++; }
@@ -4571,9 +4775,20 @@ log('WP-Statistik Link: ' + link);</pre>
         if (d.kaeltemittel) params.set("kaeltemittel", d.kaeltemittel);
         if (state.fuelMode === "mix") {
           params.set("fuelMode", "mix");
-          if ($("inStromNetzKwh").value.trim()) params.set("stromNetz", $("inStromNetzKwh").value.trim());
-          if ($("inStromPvKwh").value.trim()) params.set("stromPv", $("inStromPvKwh").value.trim());
-          if ($("inStromAkkuKwh").value.trim()) params.set("stromAkku", $("inStromAkkuKwh").value.trim());
+          if (state.fuelSplit) {
+            params.set("fuelSplit", "1");
+            [
+              ["stromNetzHz", "inStromNetzHz"], ["stromPvHz", "inStromPvHz"], ["stromAkkuHz", "inStromAkkuHz"],
+              ["stromNetzWw", "inStromNetzWw"], ["stromPvWw", "inStromPvWw"], ["stromAkkuWw", "inStromAkkuWw"],
+              ["stromNetzSb", "inStromNetzSb"], ["stromPvSb", "inStromPvSb"], ["stromAkkuSb", "inStromAkkuSb"]
+            ].forEach(([k, elId]) => {
+              if ($(elId).value.trim()) params.set(k, $(elId).value.trim());
+            });
+          } else {
+            if ($("inStromNetzKwh").value.trim()) params.set("stromNetz", $("inStromNetzKwh").value.trim());
+            if ($("inStromPvKwh").value.trim()) params.set("stromPv", $("inStromPvKwh").value.trim());
+            if ($("inStromAkkuKwh").value.trim()) params.set("stromAkku", $("inStromAkkuKwh").value.trim());
+          }
           if ($("inPreisNetz").value.trim()) params.set("preisNetz", $("inPreisNetz").value.trim());
           if ($("inPreisPv").value.trim()) params.set("preisPv", $("inPreisPv").value.trim());
           if ($("inPreisAkku").value.trim()) params.set("preisAkku", $("inPreisAkku").value.trim());
@@ -6203,7 +6418,7 @@ log('WP-Statistik Link: ' + link);</pre>
       $("inForumCustom").addEventListener("input", () => { saveStamm(); updateGenerator(); });
 
       document.querySelectorAll("#viewGenerator input, #viewGenerator select").forEach(el => {
-        if (["inSmartImport", "inPin", "inForumCustom", "inDateWAZYear", "inDateWAZWeek", "inDateGAZ", "inStrompreis", "inStromNetzKwh", "inPreisNetz", "inStromPvKwh", "inPreisPv", "inStromAkkuKwh", "inPreisAkku", "selRefBrennstoff", "selRefEinheit", "inRefPreis", "inRefWirkungsgrad"].includes(el.id)) return;
+        if (["inSmartImport", "inPin", "inForumCustom", "inDateWAZYear", "inDateWAZWeek", "inDateGAZ", "inStrompreis", "inStromNetzKwh", "inPreisNetz", "inStromPvKwh", "inPreisPv", "inStromAkkuKwh", "inPreisAkku", "inStromNetzHz", "inStromPvHz", "inStromAkkuHz", "inStromNetzWw", "inStromPvWw", "inStromAkkuWw", "inStromNetzSb", "inStromPvSb", "inStromAkkuSb", "selRefBrennstoff", "selRefEinheit", "inRefPreis", "inRefWirkungsgrad"].includes(el.id)) return;
         const handler = () => {
           if (STAMM_FIELDS.some(([id]) => id === el.id)) saveStamm();
           updateGenerator();
@@ -6359,7 +6574,9 @@ log('WP-Statistik Link: ' + link);</pre>
 
       $("btnFuelSimple").addEventListener("click", () => setFuelMode("simple", true));
       $("btnFuelMix").addEventListener("click", () => setFuelMode("mix", true));
-      ["inStrompreis", "inStromNetzKwh", "inPreisNetz", "inStromPvKwh", "inPreisPv", "inStromAkkuKwh", "inPreisAkku", "inRefPreis", "inRefWirkungsgrad"].forEach(id => {
+      $("btnFuelSplitTotal").addEventListener("click", () => setFuelSplit(false, true));
+      $("btnFuelSplitDetail").addEventListener("click", () => setFuelSplit(true, true));
+      ["inStrompreis", "inStromNetzKwh", "inPreisNetz", "inStromPvKwh", "inPreisPv", "inStromAkkuKwh", "inPreisAkku", "inStromNetzHz", "inStromPvHz", "inStromAkkuHz", "inStromNetzWw", "inStromPvWw", "inStromAkkuWw", "inStromNetzSb", "inStromPvSb", "inStromAkkuSb", "inRefPreis", "inRefWirkungsgrad"].forEach(id => {
         $(id).addEventListener("input", () => { saveFuelPrefs(); updateFuelCalculator(collectFormData()); });
       });
       $("selRefBrennstoff").addEventListener("change", () => {
