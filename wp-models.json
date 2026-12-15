@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "updated": "2026-12-06",
+  "version": "1.5.5",
+  "updated": "2026-12-15",
   "models": [
     {
       "id": "vaillant_arotherm_plus_35_81",
@@ -681,6 +681,76 @@
       "nennKw": 16.0,
       "modMinKw": 4.0,
       "modMaxKw": 16.0
+    },
+    {
+      "id": "midea_arctic_mhc_4_r32",
+      "brand": "Midea",
+      "model": "M-Thermal Arctic MHC 4 kW (R32)",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R32",
+      "nennKw": 4.0,
+      "modMinKw": null,
+      "modMaxKw": null
+    },
+    {
+      "id": "midea_arctic_mhc_6_r32",
+      "brand": "Midea",
+      "model": "M-Thermal Arctic MHC 6 kW (R32)",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R32",
+      "nennKw": 6.0,
+      "modMinKw": null,
+      "modMaxKw": null
+    },
+    {
+      "id": "midea_arctic_mhc_8_r32",
+      "brand": "Midea",
+      "model": "M-Thermal Arctic MHC 8 kW (R32)",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R32",
+      "nennKw": 8.0,
+      "modMinKw": null,
+      "modMaxKw": null
+    },
+    {
+      "id": "midea_arctic_mhc_10_r32",
+      "brand": "Midea",
+      "model": "M-Thermal Arctic MHC 10 kW (R32)",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R32",
+      "nennKw": 10.0,
+      "modMinKw": null,
+      "modMaxKw": null
+    },
+    {
+      "id": "midea_arctic_mhc_12_r32",
+      "brand": "Midea",
+      "model": "M-Thermal Arctic MHC 12 kW (R32)",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R32",
+      "nennKw": 12.0,
+      "modMinKw": null,
+      "modMaxKw": null
+    },
+    {
+      "id": "midea_arctic_mhc_14_r32",
+      "brand": "Midea",
+      "model": "M-Thermal Arctic MHC 14 kW (R32)",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R32",
+      "nennKw": 14.0,
+      "modMinKw": null,
+      "modMaxKw": null
+    },
+    {
+      "id": "midea_arctic_mhc_16_r32",
+      "brand": "Midea",
+      "model": "M-Thermal Arctic MHC 16 kW (R32)",
+      "wpTyp": "LWWP",
+      "kaeltemittel": "R32",
+      "nennKw": 16.0,
+      "modMinKw": null,
+      "modMaxKw": null
     },
     {
       "id": "midea_nature_8",
