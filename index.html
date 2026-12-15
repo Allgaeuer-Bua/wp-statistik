@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WP-Statistik &amp; Community-Archiv (v1.5.4)</title>
+  <title>WP-Statistik &amp; Community-Archiv (v1.5.5)</title>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & BASIS-LAYOUT
@@ -1450,6 +1450,29 @@
       padding: 0.28rem 0.55rem;
       margin-top: 0.25rem;
     }
+    .stamm-link-box {
+      margin-top: 0.85rem;
+      padding: 0.72rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .stamm-link-row {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .stamm-link-row input[type="text"] {
+      flex: 1 1 200px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 0.42rem 0.55rem;
+    }
 
     /* V1.4 Archiv-Statistiken & Schnell-Chips */
     .stats-grid-v14 {
@@ -1847,7 +1870,7 @@
         <div>
           <div class="brand-title-row">
             <h1>WP-Statistik &amp; Community-Archiv</h1>
-            <span class="version-badge">v1.5.4</span>
+            <span class="version-badge">v1.5.5</span>
           </div>
           <p class="brand-sub">Einheitliche TAZ · WAZ · MAZ · JAZ · PAZ · GAZ Karten, Foren-Tabellen &amp; Vergleichsarchiv</p>
         </div>
@@ -2083,9 +2106,12 @@ log('WP-Statistik Link: ' + link);</pre>
             <div class="panel-header">
               <div>
                 <h2 class="panel-title">🏠 Stammdaten der Anlage</h2>
-                <span class="panel-subtitle">Werden automatisch lokal im Browser gemerkt</span>
+                <span class="panel-subtitle">Lokal im Browser gespeichert oder per Lesezeichen-Link merkbar</span>
               </div>
-              <button type="button" id="btnResetStamm" class="btn btn-ghost btn-sm">Zurücksetzen</button>
+              <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                <button type="button" id="btnStammLink" class="btn btn-primary-soft btn-sm" title="Persönlichen Lesezeichen-Link mit deinen Anlagendaten erzeugen">🔖 Stammdaten-Link</button>
+                <button type="button" id="btnResetStamm" class="btn btn-ghost btn-sm">Zurücksetzen</button>
+              </div>
             </div>
 
             <div class="form-grid form-grid-2">
@@ -2190,6 +2216,20 @@ log('WP-Statistik Link: ' + link);</pre>
                   <option value="mix">Mix (z. B. externer Stromzähler + interner WMZ)</option>
                   <option value="intern">Nur interne WP-Sensoren / App-Werte</option>
                 </select>
+              </div>
+            </div>
+
+            <div id="stammLinkBox" class="stamm-link-box hidden" role="status">
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem;">
+                <div>
+                  <strong>🔖 Persönlicher Stammdaten-Link bereit (auch in der Adresszeile aktiv):</strong><br>
+                  <span class="field-hint" style="color:var(--text-sec);">Tipp am Smartphone: Jetzt im Browser-Menü auf <strong>„Lesezeichen“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong> tippen – beim Öffnen sind deine Basisdaten immer sofort ausgefüllt (auch im Privat-Modus oder ohne WLAN).</span>
+                </div>
+                <button type="button" id="btnCloseStammLinkBox" class="btn btn-ghost btn-sm" aria-label="Schließen">✕</button>
+              </div>
+              <div class="stamm-link-row">
+                <input type="text" id="inStammLinkPreview" readonly aria-label="Persönlicher Stammdaten-Link">
+                <button type="button" id="btnCopyStammLinkAgain" class="btn btn-primary btn-sm">📋 Link kopieren</button>
               </div>
             </div>
           </div>
@@ -2602,7 +2642,7 @@ log('WP-Statistik Link: ' + link);</pre>
   </main>
 
   <footer class="site-footer">
-    <span>WP-Statistik &amp; Community-Archiv v1.5.4 · Forenübergreifendes Community-Tool</span>
+    <span>WP-Statistik &amp; Community-Archiv v1.5.5 · Forenübergreifendes Community-Tool</span>
     <span>
       <button type="button" id="btnFooterReport" class="footer-report-link">🐛 Problem oder Wunsch melden</button>
       &nbsp;·&nbsp;allgaeuer-bua.github.io/wp-statistik
@@ -2783,6 +2823,7 @@ log('WP-Statistik Link: ' + link);</pre>
         selectedForums: new Set(),
         wpModels: FALLBACK_WP_MODELS.slice(),
         selectedPresetId: "",
+        ibnTouched: false,
         editingId: null,
         editingEntry: null,
 
@@ -3451,6 +3492,7 @@ log('WP-Statistik Link: ' + link);</pre>
           STAMM_FIELDS.forEach(([elId, key]) => {
             if (obj[key] !== undefined && obj[key] !== null) $(elId).value = obj[key];
           });
+          if (obj.ibnMonat) state.ibnTouched = true;
           setForumSelectionFromString(obj.forum || "");
           if (obj.presetId) {
             state.selectedPresetId = obj.presetId;
@@ -3477,7 +3519,14 @@ log('WP-Statistik Link: ' + link);</pre>
         if ($("selWpPreset")) $("selWpPreset").value = "";
         updatePresetInfoLine();
         setForumSelectionFromString("");
+        state.ibnTouched = false;
+        if ($("stammLinkBox")) $("stammLinkBox").classList.add("hidden");
         try { localStorage.removeItem(STORAGE_KEY_STAMM); } catch (e) {}
+        try {
+          if (window.location.search && window.location.search.includes("stamm=1")) {
+            window.history.replaceState(null, "", window.location.pathname);
+          }
+        } catch (e) {}
         syncSourceFieldsVisibility();
         updateGazPreview();
         updateGenerator();
@@ -3896,6 +3945,7 @@ log('WP-Statistik Link: ' + link);</pre>
           deltaBadge.classList.add("hidden");
         }
         renderCard(d);
+        refreshStammLinkBoxIfOpen();
       }
 
       function setPeriodType(typ) {
@@ -3978,7 +4028,9 @@ log('WP-Statistik Link: ' + link);</pre>
         takte: "takte", starts: "takte",
         abtauungen: "abtauungen", defrost: "abtauungen",
         zuheizung: "zuheizung", zuheizunghinweis: "zuheizungHinweis",
-        kommentar: "kommentar", notiz: "kommentar"
+        kommentar: "kommentar", notiz: "kommentar",
+        modus: "inputMode", inputmode: "inputMode", erfassung: "inputMode",
+        umwelt: "umweltertrag", umweltertrag: "umweltertrag"
       };
 
       const NUM_FIELD_MAP = {
@@ -4027,8 +4079,14 @@ log('WP-Statistik Link: ' + link);</pre>
           setPeriodType("PAZ");
         }
 
-        if (norm.zeitraum || norm.zeitraumVon || norm.zeitraumBis || norm.ibn) {
-          applyZeitraumToInputs(state.periodType, norm.zeitraum || norm.ibn, norm.zeitraumVon, norm.zeitraumBis);
+        if (norm.ibn) {
+          applyZeitraumToInputs("GAZ", norm.ibn);
+          state.ibnTouched = true;
+          applied++;
+        }
+
+        if (norm.zeitraum || norm.zeitraumVon || norm.zeitraumBis) {
+          applyZeitraumToInputs(state.periodType, norm.zeitraum, norm.zeitraumVon, norm.zeitraumBis);
           applied++;
         }
 
@@ -4036,6 +4094,17 @@ log('WP-Statistik Link: ' + link);</pre>
         const hasTotal = norm.stromGesamt !== undefined || norm.waermeGesamt !== undefined;
         if (hasTotal && !hasSplit) setInputMode("total");
         else if (hasSplit) setInputMode("split");
+        else if (norm.inputMode) {
+          const mLow = norm.inputMode.toLowerCase();
+          if (mLow === "total" || mLow === "gesamt") { setInputMode("total"); applied++; }
+          else if (mLow === "split" || mLow === "getrennt") { setInputMode("split"); applied++; }
+        }
+
+        if (norm.umweltertrag !== undefined && !(norm.waermeHeizen !== undefined || norm.waermeWW !== undefined || norm.waermeGesamt !== undefined)) {
+          const uLow = norm.umweltertrag.toLowerCase();
+          if (uLow === "1" || uLow === "true" || uLow === "ja") { setUmweltertragMode(true, false); applied++; }
+          else if (uLow === "0" || uLow === "false" || uLow === "nein") { setUmweltertragMode(false, false); applied++; }
+        }
 
         Object.entries(NUM_FIELD_MAP).forEach(([key, elId]) => {
           if (norm[key] === undefined) return;
@@ -4145,19 +4214,105 @@ log('WP-Statistik Link: ' + link);</pre>
           setUmweltertragMode(false, false);
           autoResetUmwelt = true;
         }
+        const hasMeasurementParams = [
+          "stromHeizen", "waermeHeizen", "stromWW", "waermeWW", "stromGesamt", "waermeGesamt",
+          "aussenTemp", "vlTemp", "rlTemp", "zeitraum", "zeitraumVon", "zeitraumBis"
+        ].some(k => combined[k] !== undefined);
+        const isStammLink = combined.stamm === "1" || !hasMeasurementParams;
+
         const res = applyImportedObject(combined);
         if (res.applied > 0 || res.ignored.length > 0) {
-          let msg = `<strong>🔗 Magischer Link erkannt:</strong> ${res.applied} Feld(er) automatisch übernommen.`;
-          if (res.ignored.length > 0) {
-            msg += ` <span style="color:#9a3412;">Ignorierte ungültige Sensorwerte: ${escapeHtml(res.ignored.join(", "))}.</span>`;
+          if (isStammLink) {
+            saveStamm();
+            $("urlImportText").innerHTML = `<strong>🔖 Stammdaten-Link geladen:</strong> ${res.applied} Anlagen-Feld(er) automatisch ausgefüllt – du kannst direkt deine aktuellen Messwerte eintragen.`;
+          } else {
+            let msg = `<strong>🔗 Magischer Link erkannt:</strong> ${res.applied} Feld(er) automatisch übernommen.`;
+            if (res.ignored.length > 0) {
+              msg += ` <span style="color:#9a3412;">Ignorierte ungültige Sensorwerte: ${escapeHtml(res.ignored.join(", "))}.</span>`;
+            }
+            if (autoResetUmwelt) {
+              msg += ` <span style="color:#15803d;">(Umweltertrag-Addition automatisch deaktiviert, da der Link bereits Gesamtwärme enthält.)</span>`;
+            }
+            msg += " Bitte Werte kurz prüfen und bei Bedarf ins Archiv eintragen.";
+            $("urlImportText").innerHTML = msg;
           }
-          if (autoResetUmwelt) {
-            msg += ` <span style="color:#15803d;">(Umweltertrag-Addition automatisch deaktiviert, da der Link bereits Gesamtwärme enthält.)</span>`;
-          }
-          msg += " Bitte Werte kurz prüfen und bei Bedarf ins Archiv eintragen.";
-          $("urlImportText").innerHTML = msg;
           $("urlImportBanner").classList.remove("hidden");
         }
+      }
+
+      function buildStammLinkFromForm() {
+        const params = new URLSearchParams();
+        params.set("stamm", "1");
+
+        const nick = $("inNickname").value.trim();
+        const region = $("inWohngegend").value.trim();
+        const forum = getCombinedForumString();
+        const wpTyp = ($("inWpTyp").value || "LWWP").trim();
+        const isBrineOrWater = wpTyp === "SWWP" || wpTyp === "WWWP";
+        const quelle = isBrineOrWater ? ($("inQuelle").value || "").trim() : "";
+        const wpModell = $("inWpModell").value.trim();
+        const kaeltemittel = ($("inKaeltemittel").value || "").trim();
+        const flaeche = $("inFlaeche").value.trim();
+        const gebaeude = $("inGebaeude").value.trim();
+        const verteilung = ($("inVerteilung").value || "").trim();
+        const messmethode = normalizeMessmethode($("inMessmethode").value);
+        const ibn = (state.ibnTouched || state.periodType === "GAZ") ? ($("inDateGAZ").value || "").trim() : "";
+
+        const hasAnyMeaningful = Boolean(nick || region || forum || wpModell || flaeche || gebaeude || kaeltemittel || quelle);
+        if (!hasAnyMeaningful) return null;
+
+        if (nick) params.set("nickname", nick);
+        if (region) params.set("wohngegend", region);
+        if (forum) params.set("forum", forum);
+        if (wpTyp) params.set("wpTyp", wpTyp);
+        if (quelle) params.set("quelle", quelle);
+        if (wpModell) params.set("wpModell", wpModell);
+        if (kaeltemittel) params.set("kaeltemittel", kaeltemittel);
+        if (flaeche) params.set("flaeche", flaeche);
+        if (gebaeude) params.set("gebaeude", gebaeude);
+        if (verteilung) params.set("verteilung", verteilung);
+        if (messmethode) params.set("messmethode", messmethode);
+        if (ibn) params.set("ibn", ibn);
+        if (state.inputMode === "total") params.set("modus", "total");
+        if (state.umweltertragMode) params.set("umwelt", "1");
+
+        return {
+          query: `?${params.toString()}`,
+          fullUrl: `${PUBLIC_TOOL_URL}?${params.toString()}`
+        };
+      }
+
+      function refreshStammLinkBoxIfOpen() {
+        const box = $("stammLinkBox");
+        if (!box || box.classList.contains("hidden")) return;
+        const built = buildStammLinkFromForm();
+        if (!built) {
+          box.classList.add("hidden");
+          return;
+        }
+        $("inStammLinkPreview").value = built.fullUrl;
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            window.history.replaceState(null, "", window.location.pathname + built.query);
+          }
+        } catch (e) {}
+      }
+
+      function activateStammLink() {
+        const built = buildStammLinkFromForm();
+        if (!built) {
+          showToast("Bitte zuerst deine Stammdaten (z. B. Nickname, WP-Modell) ausfüllen.", "warn");
+          return;
+        }
+        saveStamm();
+        $("inStammLinkPreview").value = built.fullUrl;
+        $("stammLinkBox").classList.remove("hidden");
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            window.history.replaceState(null, "", window.location.pathname + built.query);
+          }
+        } catch (e) {}
+        copyToClipboard(built.fullUrl, "Stammdaten-Link kopiert & in die Adresszeile gesetzt – jetzt einfach als Lesezeichen speichern!");
       }
 
       function buildMagicLinkFromForm() {
@@ -5781,13 +5936,19 @@ log('WP-Statistik Link: ' + link);</pre>
       $("btnUiThemeToggle").addEventListener("click", () => setUiTheme(state.uiTheme === "dark" ? "light" : "dark"));
       $("inDateWAZYear").addEventListener("input", () => { updateWazPreview(); updateGenerator(); });
       $("inDateWAZWeek").addEventListener("change", () => { updateWazPreview(); updateGenerator(); });
-      $("inDateGAZ").addEventListener("input", () => { updateGazPreview(); saveStamm(); updateGenerator(); });
-      $("inDateGAZ").addEventListener("change", () => { updateGazPreview(); saveStamm(); updateGenerator(); });
+      $("inDateGAZ").addEventListener("input", () => { state.ibnTouched = true; updateGazPreview(); saveStamm(); updateGenerator(); });
+      $("inDateGAZ").addEventListener("change", () => { state.ibnTouched = true; updateGazPreview(); saveStamm(); updateGenerator(); });
       $("inWpTyp").addEventListener("change", () => { syncSourceFieldsVisibility(); saveStamm(); updateGenerator(); });
       $("btnModeSplit").addEventListener("click", () => setInputMode("split"));
       $("btnModeTotal").addEventListener("click", () => setInputMode("total"));
       $("btnCardThemeDark").addEventListener("click", () => setCardTheme("dark"));
       $("btnCardThemeLight").addEventListener("click", () => setCardTheme("light"));
+      $("btnStammLink").addEventListener("click", activateStammLink);
+      $("btnCopyStammLinkAgain").addEventListener("click", () => {
+        const val = $("inStammLinkPreview").value.trim();
+        if (val) copyToClipboard(val, "Stammdaten-Link kopiert!");
+      });
+      $("btnCloseStammLinkBox").addEventListener("click", () => $("stammLinkBox").classList.add("hidden"));
       $("btnResetStamm").addEventListener("click", resetStamm);
 
       $("forumChipsContainer").addEventListener("click", ev => {
@@ -5804,7 +5965,7 @@ log('WP-Statistik Link: ' + link);</pre>
       $("inForumCustom").addEventListener("input", () => { saveStamm(); updateGenerator(); });
 
       document.querySelectorAll("#viewGenerator input, #viewGenerator select").forEach(el => {
-        if (["inSmartImport", "inPin", "inForumCustom", "inDateWAZYear", "inDateWAZWeek", "inDateGAZ"].includes(el.id)) return;
+        if (["inSmartImport", "inPin", "inForumCustom", "inDateWAZYear", "inDateWAZWeek", "inDateGAZ", "inStammLinkPreview"].includes(el.id)) return;
         const handler = () => {
           if (STAMM_FIELDS.some(([id]) => id === el.id)) saveStamm();
           updateGenerator();
@@ -6119,7 +6280,7 @@ log('WP-Statistik Link: ' + link);</pre>
       function buildWebDiagnostics() {
         const d = collectFormData();
         return [
-          "Version: v1.5.4 (Web-Tool)",
+          "Version: v1.5.5 (Web-Tool)",
           `Tab: ${state.activeTab} | Design: UI=${state.uiTheme}, Karte=${state.cardTheme}`,
           `Generator: ${d.typ} (${d.zeitraum || "–"}) | Modus: ${d.inputMode} | Umweltertrag: ${state.umweltertragMode ? "ja" : "nein"}`,
           `Anlage: ${d.wpTyp} | Messung: ${d.messmethodeKey} | AZ=${fmtNum(d.azGesamt, 2)}`,
@@ -6144,7 +6305,7 @@ log('WP-Statistik Link: ' + link);</pre>
           const payload = {
             action: "feedback",
             source: "Web-Tool",
-            version: "1.5.4",
+            version: "1.5.5",
             category: $("selReportCategory").value || "Sonstiges",
             nickname: $("inNickname").value.trim(),
             contact: $("inReportContact").value.trim(),
