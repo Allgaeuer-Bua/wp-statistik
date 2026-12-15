@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WP-Statistik &amp; Community-Archiv (v1.5.3)</title>
+  <title>WP-Statistik &amp; Community-Archiv (v1.5.4)</title>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & BASIS-LAYOUT
@@ -1780,6 +1780,42 @@
       border-color: #475569;
     }
 
+    .ui-report-btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      height: 36px;
+      padding: 0 0.7rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .ui-report-btn:hover {
+      background: #334155;
+      border-color: #475569;
+      color: #ffffff;
+    }
+
+    .footer-report-link {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+
     .badge-typ-GAZ { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
 
     /* 6 Typ-Buttons (TAZ, WAZ, MAZ, JAZ, PAZ, GAZ) */
@@ -1811,7 +1847,7 @@
         <div>
           <div class="brand-title-row">
             <h1>WP-Statistik &amp; Community-Archiv</h1>
-            <span class="version-badge">v1.5.3</span>
+            <span class="version-badge">v1.5.4</span>
           </div>
           <p class="brand-sub">Einheitliche TAZ · WAZ · MAZ · JAZ · PAZ · GAZ Karten, Foren-Tabellen &amp; Vergleichsarchiv</p>
         </div>
@@ -1827,6 +1863,7 @@
             <span id="archiveCountBadge" class="tab-count">0</span>
           </button>
         </nav>
+        <button type="button" id="btnOpenReportModal" class="ui-report-btn" title="Problem, Fehler oder Wunsch melden">🐛 <span>Problem melden</span></button>
         <button type="button" id="btnUiThemeToggle" class="ui-theme-btn" title="Auf dunkles Design umschalten" aria-label="Hell-/Dunkel-Design umschalten">🌙</button>
       </div>
     </div>
@@ -2565,8 +2602,11 @@ log('WP-Statistik Link: ' + link);</pre>
   </main>
 
   <footer class="site-footer">
-    <span>WP-Statistik &amp; Community-Archiv v1.5.3 · Forenübergreifendes Community-Tool</span>
-    <span>allgaeuer-bua.github.io/wp-statistik</span>
+    <span>WP-Statistik &amp; Community-Archiv v1.5.4 · Forenübergreifendes Community-Tool</span>
+    <span>
+      <button type="button" id="btnFooterReport" class="footer-report-link">🐛 Problem oder Wunsch melden</button>
+      &nbsp;·&nbsp;allgaeuer-bua.github.io/wp-statistik
+    </span>
   </footer>
 
   <!-- ========================================================================
@@ -2610,6 +2650,52 @@ log('WP-Statistik Link: ' + link);</pre>
       <div class="modal-foot">
         <button type="button" id="btnCancelPinModal" class="btn btn-ghost btn-sm">Abbrechen</button>
         <button type="button" id="btnConfirmPinModal" class="btn btn-primary btn-sm">Bestätigen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PROBLEM-MELDEN-MODAL
+       ======================================================================== -->
+  <div id="reportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-box modal-sm" style="max-width:500px;">
+      <div class="modal-head">
+        <h3 id="reportModalTitle">🐛 Problem oder Feedback melden</h3>
+        <button type="button" class="modal-close" id="btnCloseReportModal" aria-label="Schließen">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 0.75rem 0; font-size:0.82rem; color:var(--text-sec);">
+          Etwas rechnet komisch, ein Button hakt oder du hast eine Idee? Die Meldung geht direkt an den Entwickler.
+        </p>
+        <div class="form-grid" style="gap:0.65rem;">
+          <div class="field">
+            <label for="selReportCategory">Kategorie</label>
+            <select id="selReportCategory">
+              <option value="Berechnung / Werte">Berechnung / Werte</option>
+              <option value="Archiv / Filter / Diagramm">Archiv / Filter / Diagramm</option>
+              <option value="Anzeige / Design">Anzeige / Design</option>
+              <option value="Wunsch / Idee">Wunsch / Idee</option>
+              <option value="Sonstiges">Sonstiges</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inReportContact">Foren-Name / Kontakt <span class="field-hint">(optional für Rückfragen)</span></label>
+            <input type="text" id="inReportContact" maxlength="100" placeholder="z. B. Nickname (Photovoltaikforum)">
+          </div>
+          <div class="field">
+            <label for="inReportMessage">Beschreibung</label>
+            <textarea id="inReportMessage" rows="4" maxlength="2000" placeholder="Kurz beschreiben, was passiert ist oder was dir aufgefallen ist …"></textarea>
+          </div>
+          <label class="sync-toggle" style="font-size:0.76rem; align-items:flex-start;">
+            <input type="checkbox" id="chkReportDiag" checked style="margin-top:2px;">
+            <span>Technische Diagnosedaten anhängen (Version, aktiver Tab, Zeitraum-Typ, WP-Typ, Bildschirmgröße – <strong>ohne PIN</strong>)</span>
+          </label>
+        </div>
+        <p id="reportModalError" class="hidden" style="margin:0.6rem 0 0 0; font-size:0.8rem; font-weight:700; color:var(--danger);"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="btnCancelReportModal" class="btn btn-ghost btn-sm">Abbrechen</button>
+        <button type="button" id="btnSubmitReportModal" class="btn btn-primary btn-sm">📨 Meldung absenden</button>
       </div>
     </div>
   </div>
@@ -6014,7 +6100,82 @@ log('WP-Statistik Link: ' + link);</pre>
         copyToClipboard(tsv, `${state.tableEntries.length} Zeilen für Excel / Calc in die Zwischenablage kopiert!`);
       });
 
+      function openReportModal() {
+        $("reportModalError").textContent = "";
+        $("reportModalError").classList.add("hidden");
+        const nick = $("inNickname").value.trim();
+        if (!$("inReportContact").value.trim() && nick) {
+          const forum = getCombinedForumString();
+          $("inReportContact").value = forum ? `${nick} (${forum})` : nick;
+        }
+        $("reportModal").classList.remove("hidden");
+        setTimeout(() => $("inReportMessage").focus(), 40);
+      }
+
+      function closeReportModal() {
+        $("reportModal").classList.add("hidden");
+      }
+
+      function buildWebDiagnostics() {
+        const d = collectFormData();
+        return [
+          "Version: v1.5.4 (Web-Tool)",
+          `Tab: ${state.activeTab} | Design: UI=${state.uiTheme}, Karte=${state.cardTheme}`,
+          `Generator: ${d.typ} (${d.zeitraum || "–"}) | Modus: ${d.inputMode} | Umweltertrag: ${state.umweltertragMode ? "ja" : "nein"}`,
+          `Anlage: ${d.wpTyp} | Messung: ${d.messmethodeKey} | AZ=${fmtNum(d.azGesamt, 2)}`,
+          `Archiv: ${state.archiveData.length} geladen | Filter: ${state.archiveType} (${state.chartEntries.length} im Chart) | Explorer: Y=${state.explorerY}, X=${state.explorerX}`,
+          `Viewport: ${window.innerWidth}x${window.innerHeight} | UA: ${navigator.userAgent.slice(0, 120)}`
+        ].join("\n");
+      }
+
+      async function submitReportModal() {
+        const msg = $("inReportMessage").value.trim();
+        const errEl = $("reportModalError");
+        if (msg.length < 5) {
+          errEl.textContent = "Bitte beschreibe das Problem kurz (mindestens 5 Zeichen).";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        errEl.classList.add("hidden");
+        const btn = $("btnSubmitReportModal");
+        btn.disabled = true;
+        btn.textContent = "⏳ Wird gesendet…";
+        try {
+          const payload = {
+            action: "feedback",
+            source: "Web-Tool",
+            version: "1.5.4",
+            category: $("selReportCategory").value || "Sonstiges",
+            nickname: $("inNickname").value.trim(),
+            contact: $("inReportContact").value.trim(),
+            message: msg,
+            diagnostics: $("chkReportDiag").checked ? buildWebDiagnostics() : ""
+          };
+          const json = await apiPost(payload);
+          if (json && json.status === "ok") {
+            $("inReportMessage").value = "";
+            closeReportModal();
+            showToast("Vielen Dank! Deine Meldung wurde erfolgreich übermittelt.", "success");
+          } else {
+            errEl.textContent = (json && json.message) || "Meldung konnte nicht gesendet werden.";
+            errEl.classList.remove("hidden");
+          }
+        } catch (err) {
+          errEl.textContent = "Netzwerkfehler beim Senden: " + err.message;
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "📨 Meldung absenden";
+        }
+      }
+
       // Modale
+      $("btnOpenReportModal").addEventListener("click", openReportModal);
+      $("btnFooterReport").addEventListener("click", openReportModal);
+      $("btnCloseReportModal").addEventListener("click", closeReportModal);
+      $("btnCancelReportModal").addEventListener("click", closeReportModal);
+      $("reportModal").addEventListener("click", ev => { if (ev.target === $("reportModal")) closeReportModal(); });
+      $("btnSubmitReportModal").addEventListener("click", submitReportModal);
       $("btnCloseDetailModal").addEventListener("click", closeDetailModal);
       $("btnModalCloseFooter").addEventListener("click", closeDetailModal);
       $("detailModal").addEventListener("click", ev => { if (ev.target === $("detailModal")) closeDetailModal(); });
