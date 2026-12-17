@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WP-Statistik &amp; Community-Archiv (v1.5.5)</title>
+  <title>WP-Statistik &amp; Community-Archiv (v1.6.0)</title>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & BASIS-LAYOUT
@@ -1856,6 +1856,434 @@
     }
 
 
+
+    /* ==========================================================================
+       10. V1.6 UI/UX-ÜBERSICHTLICHKEIT (ACCORDIONS, FELDAUSWAHL, POPOVERS, ARCHIV)
+       ========================================================================== */
+    .acc-panel {
+      padding: 0;
+      overflow: hidden;
+    }
+    .acc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding: 0.85rem 1.05rem;
+      cursor: pointer;
+      user-select: none;
+      background: transparent;
+      transition: background 0.14s ease;
+      flex-wrap: wrap;
+    }
+    .acc-head:hover {
+      background: var(--bg-subtle);
+    }
+    .acc-panel.is-open > .acc-head {
+      border-bottom: 1px solid var(--border);
+    }
+    .acc-head-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+      flex: 1 1 180px;
+      flex-wrap: wrap;
+    }
+    .acc-head-right {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .acc-summary {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-sec);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .acc-summary.is-accent {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-hover);
+    }
+    .acc-chevron {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+    .acc-panel.is-open > .acc-head .acc-chevron {
+      transform: rotate(180deg);
+    }
+    .acc-body {
+      padding: 1rem 1.05rem 1.1rem 1.05rem;
+    }
+    .acc-panel:not(.is-open) > .acc-body {
+      display: none;
+    }
+    .stamm-link-outer {
+      padding: 0 1.05rem 0.95rem 1.05rem;
+    }
+    .stamm-link-outer .stamm-link-box {
+      margin-top: 0.65rem;
+    }
+
+    /* Mess-Setup innerhalb Stammdaten & Compact Strip in Messwerte */
+    .stamm-setup-box {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .stamm-setup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .stamm-setup-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+    .setup-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 0.45rem 0.68rem;
+      margin-bottom: 0.8rem;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-sec);
+    }
+    .setup-strip-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .setup-pill {
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.12rem 0.52rem;
+      font-size: 0.72rem;
+    }
+    .setup-pill.umwelt-active {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+
+    /* Info-Popover Button & Box */
+    .info-pop-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-sec);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      line-height: 1;
+      transition: all 0.14s ease;
+    }
+    .info-pop-btn:hover, .info-pop-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .info-popover {
+      margin-top: 0.45rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+    .info-popover.pop-blue {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--text);
+    }
+
+    /* Feldauswahl-Drawer (Presets + Einzel-Chips) */
+    .field-cfg-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 0.72rem 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+    .field-cfg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+    .preset-pills {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .preset-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.3rem 0.62rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .field-cfg-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+    .f-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.28rem 0.58rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-sec);
+      cursor: pointer;
+      user-select: none;
+    }
+    .f-chip input {
+      margin: 0;
+      accent-color: var(--primary);
+    }
+    .f-chip:has(input:checked) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-hover);
+    }
+
+    /* Kompakte Schutz-PIN-Leiste direkt über dem Senden-Button */
+    .pin-inline-bar {
+      margin-top: 0.8rem;
+      padding: 0.62rem 0.78rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+    .pin-inline-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .pin-inline-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--text-sec);
+    }
+    .pin-inline-row input[type="password"] {
+      flex: 1 1 160px;
+      max-width: 240px;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.82rem;
+    }
+
+    /* Archiv V1.6: Kompakte Suche + Einklappbare Zusatzfilter + Viz-Umschalter + AZ-Popover */
+    .arch-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-top: 0.1rem;
+    }
+    .arch-search-bar input[type="text"] {
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+    .extra-filters-drawer {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .extra-filter-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+    @media (min-width: 580px) {
+      .extra-filter-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .extra-filter-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .viz-mode-switch {
+      display: inline-flex;
+      background: var(--bg-page);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .viz-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sec);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.3rem 0.62rem;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .viz-mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .viz-inner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .viz-inner-grid.mode-both {
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 1020px) {
+      .viz-inner-grid.mode-both {
+        grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+        align-items: stretch;
+      }
+    }
+    .viz-subpane {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .viz-subhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+    }
+    .viz-subtitle {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Mobile Sticky Footer Bar (nur Generator < 1080px) */
+    .mobile-sticky-bar {
+      display: none;
+    }
+    @media (max-width: 1079px) {
+      .mobile-sticky-bar.is-visible {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 45;
+        background: var(--header-bg);
+        color: #f8fafc;
+        border-top: 1px solid #334155;
+        padding: 0.6rem 1rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.25);
+      }
+      body.has-mobile-bar {
+        padding-bottom: 66px;
+      }
+      .toast-container {
+        bottom: 4.5rem;
+      }
+    }
+    @media (max-width: 520px) {
+      .ui-report-btn span {
+        display: none;
+      }
+      .ui-report-btn {
+        padding: 0;
+        width: 36px;
+        justify-content: center;
+      }
+    }
+    .mob-az-pill {
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    :root[data-theme="dark"] .acc-summary.is-accent { color: #93c5fd; }
+    :root[data-theme="dark"] .setup-pill.umwelt-active { background: rgba(22,163,74,0.2); border-color: rgba(74,222,128,0.45); color: #86efac; }
+    :root[data-theme="dark"] .f-chip:has(input:checked) { color: #93c5fd; }
+    :root[data-theme="dark"] .preset-pills { background: #0f172a; border-color: #334155; }
+
   </style>
 </head>
 <body>
@@ -1870,7 +2298,7 @@
         <div>
           <div class="brand-title-row">
             <h1>WP-Statistik &amp; Community-Archiv</h1>
-            <span class="version-badge">v1.5.5</span>
+            <span class="version-badge">v1.6.0</span>
           </div>
           <p class="brand-sub">Einheitliche TAZ · WAZ · MAZ · JAZ · PAZ · GAZ Karten, Foren-Tabellen &amp; Vergleichsarchiv</p>
         </div>
@@ -1886,6 +2314,7 @@
             <span id="archiveCountBadge" class="tab-count">0</span>
           </button>
         </nav>
+        <button type="button" id="btnOpenImportModal" class="ui-report-btn" title="Smart-Home-Import &amp; Magischer Link">⚡ <span>Import</span></button>
         <button type="button" id="btnOpenReportModal" class="ui-report-btn" title="Problem, Fehler oder Wunsch melden">🐛 <span>Problem melden</span></button>
         <button type="button" id="btnUiThemeToggle" class="ui-theme-btn" title="Auf dunkles Design umschalten" aria-label="Hell-/Dunkel-Design umschalten">🌙</button>
       </div>
@@ -1915,458 +2344,388 @@
       </div>
 
       <div class="generator-grid">
-        <!-- LINKE SPALTE: Smart-Home-Import & Formular -->
+        <!-- LINKE SPALTE: 3 auf- und zuklappbare Bereiche -->
         <div class="form-column">
 
-          <!-- 1. Aufklappbarer Smart-Home-Import & Magischer Link -->
-          <div class="panel">
-            <button type="button" id="btnToggleSmartHome" class="accordion-toggle" aria-expanded="false" aria-controls="smartHomeBody">
-              <span class="panel-title">⚡ Smart-Home-Import &amp; Magischer Link</span>
-              <span class="accordion-chevron">▼</span>
-            </button>
+          <!-- 1. Typ & Zeitraum (auf-/zuklappbar) -->
+          <div id="panelPeriod" class="panel acc-panel is-open">
+            <div id="btnAccPeriod" class="acc-head" role="button" tabindex="0" aria-expanded="true" aria-controls="bodyPeriod">
+              <div class="acc-head-left">
+                <h2 class="panel-title">📅 Typ &amp; Zeitraum</h2>
+                <span id="sumPeriod" class="acc-summary is-accent">MAZ · –</span>
+              </div>
+              <div class="acc-head-right">
+                <span class="acc-chevron" aria-hidden="true">▼</span>
+              </div>
+            </div>
 
-            <div id="smartHomeBody" class="accordion-body hidden">
-              <div class="field">
-                <label for="inSmartImport">
-                  <span>Textblock, JSON oder Magischen Link einfügen</span>
-                  <span class="field-hint">kWh, °C, Kommas werden automatisch bereinigt</span>
-                </label>
-                <textarea id="inSmartImport" rows="5" placeholder="typ: MAZ&#10;zeitraum: 2026-11&#10;stromHeizen: 412,5 kWh&#10;waermeHeizen: 1785 kWh&#10;aussenTemp: 3,8 °C"></textarea>
+            <div id="bodyPeriod" class="acc-body">
+              <div class="seg-control-6" role="group" aria-label="Auswertungstyp">
+                <button type="button" class="seg-btn" id="btnTypTAZ" data-typ="TAZ">TAZ (Tag)</button>
+                <button type="button" class="seg-btn" id="btnTypWAZ" data-typ="WAZ">WAZ (Woche)</button>
+                <button type="button" class="seg-btn active" id="btnTypMAZ" data-typ="MAZ">MAZ (Monat)</button>
+                <button type="button" class="seg-btn" id="btnTypJAZ" data-typ="JAZ">JAZ (Jahr)</button>
+                <button type="button" class="seg-btn" id="btnTypPAZ" data-typ="PAZ">PAZ (Periode)</button>
+                <button type="button" class="seg-btn" id="btnTypGAZ" data-typ="GAZ">GAZ (Seit IBN)</button>
               </div>
 
-              <div class="btn-row">
-                <button type="button" id="btnApplySmartImport" class="btn btn-primary btn-sm">📥 Werte übernehmen</button>
-                <button type="button" id="btnInsertExample" class="btn btn-secondary btn-sm">📋 Beispiel einfügen</button>
-                <button type="button" id="btnCopyMagicLink" class="btn btn-ghost btn-sm">🔗 Magischen Link kopieren</button>
+              <div id="wrapDateTAZ" class="field hidden">
+                <label for="inDateTAZ">Datum (Tag)</label>
+                <input type="date" id="inDateTAZ">
               </div>
 
-              <!-- 3 Info-Tabs: Parameter | Home Assistant | ioBroker & Excel -->
-              <div class="sub-tabs" role="tablist">
-                <button type="button" class="sub-tab-btn active" data-subtab="params">Parameter</button>
-                <button type="button" class="sub-tab-btn" data-subtab="ha">Home Assistant</button>
-                <button type="button" class="sub-tab-btn" data-subtab="io">ioBroker &amp; Excel</button>
-              </div>
-
-              <div id="subtab-params">
-                <table class="param-table">
-                  <thead>
-                    <tr><th>Schlüssel / URL-Parameter</th><th>Beschreibung &amp; Beispiel</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><td><code>typ</code></td><td><code>TAZ</code>, <code>WAZ</code>, <code>MAZ</code>, <code>JAZ</code>, <code>PAZ</code> oder <code>GAZ</code> (seit IBN)</td></tr>
-                    <tr><td><code>zeitraum</code></td><td><code>2026-11</code> (MAZ), <code>2026-KW49</code> (WAZ), <code>2026-11-15</code> (TAZ), <code>2026</code> (JAZ), <code>seit 10/2023</code> (GAZ)</td></tr>
-                    <tr><td><code>zeitraumVon</code> / <code>zeitraumBis</code></td><td>Für PAZ, z. B. <code>2025-05-01</code> &amp; <code>2026-04-30</code></td></tr>
-                    <tr><td><code>stromHeizen</code> / <code>waermeHeizen</code></td><td>Strom &amp; erzeugte Wärme Heizen (kWh)</td></tr>
-                    <tr><td><code>stromWW</code> / <code>waermeWW</code></td><td>Strom &amp; erzeugte Wärme Warmwasser (kWh)</td></tr>
-                    <tr><td><code>stromGesamt</code> / <code>waermeGesamt</code></td><td>Schaltet automatisch auf „Nur Gesamtwerte“ um</td></tr>
-                    <tr><td><code>aussenTemp</code> / <code>minAt</code> / <code>maxAt</code></td><td>Ø, Min. und Max. Außentemperatur (°C)</td></tr>
-                    <tr><td><code>vlTemp</code> / <code>rlTemp</code> / <code>raumTemp</code></td><td>Ø Vorlauf, Rücklauf und Raumtemperatur (°C)</td></tr>
-                    <tr><td><code>quelle</code> / <code>quellTemp</code></td><td>Für SWWP/WWWP: Wärmequelle &amp; Ø Quelltemperatur (°C)</td></tr>
-                    <tr><td><code>takte</code> / <code>abtauungen</code></td><td>Kompressorstarts und Abtauzyklen</td></tr>
-                    <tr><td><code>zuheizung</code> / <code>kommentar</code></td><td>Optionale Zuheizung &amp; Kurzkommentar</td></tr>
-                  </tbody>
-                </table>
-              </div>
-
-              <div id="subtab-ha" class="hidden">
-                <div class="code-header">
-                  <span>Home Assistant: Dashboard Markdown-Karte (1-Klick-Link)</span>
-                  <button type="button" class="btn btn-ghost btn-sm btn-copy-snippet" data-target="codeHaMarkdown">Kopieren</button>
+              <div id="wrapDateWAZ" class="hidden">
+                <div class="form-grid form-grid-2">
+                  <div class="field">
+                    <label for="inDateWAZYear">Jahr</label>
+                    <input type="number" id="inDateWAZYear" min="2000" max="2099" step="1" placeholder="z. B. 2026">
+                  </div>
+                  <div class="field">
+                    <label for="inDateWAZWeek">Kalenderwoche (KW)</label>
+                    <select id="inDateWAZWeek"></select>
+                  </div>
                 </div>
-                <pre id="codeHaMarkdown" class="code-box">type: markdown
-title: WP-Statistik Export
-content: >-
-  {% set z = now().strftime('%Y-%m') %}
-  {% set sh = states('sensor.wp_strom_heizen_monat') | float(0) | round(1) %}
-  {% set wh = states('sensor.wp_waerme_heizen_monat') | float(0) | round(1) %}
-  {% set sw = states('sensor.wp_strom_ww_monat') | float(0) | round(1) %}
-  {% set ww = states('sensor.wp_waerme_ww_monat') | float(0) | round(1) %}
-  {% set at = states('sensor.wp_at_monat_mittel') | float('') %}
-  [👉 Monatswerte in WP-Statistik öffnen](https://allgaeuer-bua.github.io/wp-statistik/?typ=MAZ&amp;zeitraum={{z}}&amp;stromHeizen={{sh}}&amp;waermeHeizen={{wh}}&amp;stromWW={{sw}}&amp;waermeWW={{ww}}&amp;aussenTemp={{at}})</pre>
-
-                <div class="code-header">
-                  <span>Home Assistant: Monatliche Push-Automation (Android clickAction / iOS url)</span>
-                  <button type="button" class="btn btn-ghost btn-sm btn-copy-snippet" data-target="codeHaAuto">Kopieren</button>
-                </div>
-                <pre id="codeHaAuto" class="code-box">alias: "WP-Statistik: Monatsende Magischer Link"
-triggers:
-  - trigger: time
-    at: "23:59:50"
-conditions:
-  - condition: template
-    value_template: "{{ (now() + timedelta(days=1)).day == 1 }}"
-actions:
-  - variables:
-      url: >-
-        https://allgaeuer-bua.github.io/wp-statistik/?typ=MAZ&amp;zeitraum={{ now().strftime('%Y-%m') }}&amp;stromHeizen={{ states('sensor.wp_strom_heizen_monat') | float(0) | round(1) }}&amp;waermeHeizen={{ states('sensor.wp_waerme_heizen_monat') | float(0) | round(1) }}&amp;stromWW={{ states('sensor.wp_strom_ww_monat') | float(0) | round(1) }}&amp;waermeWW={{ states('sensor.wp_waerme_ww_monat') | float(0) | round(1) }}&amp;aussenTemp={{ states('sensor.wp_at_monat_mittel') | float('') }}
-  - action: notify.mobile_app_dein_handy
-    data:
-      title: "WP-Monatswerte bereit"
-      message: "Antippen, um die Werte direkt in WP-Statistik zu übernehmen."
-      data:
-        clickAction: "{{ url }}"
-        url: "{{ url }}"</pre>
+                <div id="wazRangePreview" class="waz-preview-pill">📆 2026-KW49</div>
               </div>
 
-              <div id="subtab-io" class="hidden">
-                <div class="code-header">
-                  <span>ioBroker: JavaScript-Snippet für Magischen Link</span>
-                  <button type="button" class="btn btn-ghost btn-sm btn-copy-snippet" data-target="codeIoJs">Kopieren</button>
-                </div>
-                <pre id="codeIoJs" class="code-box">const d = new Date();
-const zeitraum = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-const params = new URLSearchParams({
-  typ: 'MAZ',
-  zeitraum,
-  stromHeizen: getState('0_userdata.0.wp.stromHeizen').val,
-  waermeHeizen: getState('0_userdata.0.wp.waermeHeizen').val,
-  stromWW: getState('0_userdata.0.wp.stromWW').val,
-  waermeWW: getState('0_userdata.0.wp.waermeWW').val,
-  aussenTemp: getState('0_userdata.0.wp.aussenTemp').val
-});
-const link = 'https://allgaeuer-bua.github.io/wp-statistik/?' + params.toString();
-log('WP-Statistik Link: ' + link);</pre>
+              <div id="wrapDateMAZ" class="field">
+                <label for="inDateMAZ">Monat &amp; Jahr</label>
+                <input type="month" id="inDateMAZ">
+              </div>
 
-                <div class="code-header">
-                  <span>Excel / LibreOffice / Google Sheets: HYPERLINK-Formel</span>
-                  <button type="button" class="btn btn-ghost btn-sm btn-copy-snippet" data-target="codeExcel">Kopieren</button>
+              <div id="wrapDateJAZ" class="field hidden">
+                <label for="inDateJAZ">Kalenderjahr</label>
+                <input type="number" id="inDateJAZ" min="2000" max="2099" step="1" placeholder="z. B. 2026">
+              </div>
+
+              <div id="wrapDatePAZ" class="form-grid form-grid-2 hidden">
+                <div class="field">
+                  <label for="inDatePAZVon">Periode von</label>
+                  <input type="date" id="inDatePAZVon">
                 </div>
-                <pre id="codeExcel" class="code-box">=HYPERLINK("https://allgaeuer-bua.github.io/wp-statistik/?typ=MAZ&amp;zeitraum="&amp;A2&amp;"&amp;stromHeizen="&amp;B2&amp;"&amp;waermeHeizen="&amp;C2&amp;"&amp;stromWW="&amp;D2&amp;"&amp;waermeWW="&amp;E2&amp;"&amp;aussenTemp="&amp;F2;"In WP-Statistik öffnen")</pre>
+                <div class="field">
+                  <label for="inDatePAZBis">Periode bis</label>
+                  <input type="date" id="inDatePAZBis">
+                </div>
+              </div>
+
+              <div id="wrapDateGAZ" class="hidden">
+                <div class="field">
+                  <label for="inDateGAZ">Inbetriebnahme (Monat &amp; Jahr)</label>
+                  <input type="month" id="inDateGAZ">
+                </div>
+                <div id="gazRangePreview" class="waz-preview-pill">📆 seit 10/2023</div>
               </div>
             </div>
           </div>
 
-          <!-- 2. Typ & Zeitraum (6 Typen: TAZ, WAZ, MAZ, JAZ, PAZ, GAZ) -->
-          <div class="panel">
-            <div class="panel-header">
-              <h2 class="panel-title">📅 Typ &amp; Zeitraum</h2>
-              <span class="panel-subtitle">Auswertungsart wählen</span>
+          <!-- 2. Stammdaten der Anlage (auf-/zuklappbar, inkl. Mess-Setup & Stammdaten-Link) -->
+          <div id="panelStamm" class="panel acc-panel is-open">
+            <div id="btnAccStamm" class="acc-head" role="button" tabindex="0" aria-expanded="true" aria-controls="bodyStamm">
+              <div class="acc-head-left">
+                <h2 class="panel-title">🏠 Stammdaten</h2>
+                <span id="sumStamm" class="acc-summary">Noch nicht ausgefüllt</span>
+              </div>
+              <div class="acc-head-right">
+                <button type="button" id="btnStammLink" class="btn btn-primary-soft btn-sm" title="Persönlichen Lesezeichen-Link mit deinen Anlagendaten &amp; Feldauswahl erzeugen">🔖 Link</button>
+                <button type="button" id="btnResetStamm" class="btn btn-ghost btn-sm" title="Stammdaten zurücksetzen">↺</button>
+                <span class="acc-chevron" aria-hidden="true">▼</span>
+              </div>
             </div>
 
-            <div class="seg-control-6" role="group" aria-label="Auswertungstyp">
-              <button type="button" class="seg-btn" id="btnTypTAZ" data-typ="TAZ">TAZ (Tag)</button>
-              <button type="button" class="seg-btn" id="btnTypWAZ" data-typ="WAZ">WAZ (Woche)</button>
-              <button type="button" class="seg-btn active" id="btnTypMAZ" data-typ="MAZ">MAZ (Monat)</button>
-              <button type="button" class="seg-btn" id="btnTypJAZ" data-typ="JAZ">JAZ (Jahr)</button>
-              <button type="button" class="seg-btn" id="btnTypPAZ" data-typ="PAZ">PAZ (Periode)</button>
-              <button type="button" class="seg-btn" id="btnTypGAZ" data-typ="GAZ">GAZ (Seit IBN)</button>
+            <!-- Stammdaten-Link-Box bleibt auch bei zugeklappten Stammdaten sofort sichtbar -->
+            <div id="stammLinkBox" class="stamm-link-outer hidden" role="status">
+              <div class="stamm-link-box">
+                <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem;">
+                  <div>
+                    <strong>🔖 Persönlicher Stammdaten-Link bereit (auch in der Adresszeile aktiv):</strong><br>
+                    <span class="field-hint" style="color:var(--text-sec);">Tipp am Smartphone: Jetzt im Browser-Menü auf <strong>„Lesezeichen“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong> tippen – beim Öffnen sind deine Basisdaten &amp; Feldauswahl immer sofort aktiv (auch im Privat-Modus oder über Hotspot).</span>
+                  </div>
+                  <button type="button" id="btnCloseStammLinkBox" class="btn btn-ghost btn-sm" aria-label="Schließen">✕</button>
+                </div>
+                <div class="stamm-link-row">
+                  <input type="text" id="inStammLinkPreview" readonly aria-label="Persönlicher Stammdaten-Link">
+                  <button type="button" id="btnCopyStammLinkAgain" class="btn btn-primary btn-sm">📋 Link kopieren</button>
+                </div>
+              </div>
             </div>
 
-            <div id="wrapDateTAZ" class="field hidden">
-              <label for="inDateTAZ">Datum (Tag)</label>
-              <input type="date" id="inDateTAZ">
-            </div>
-
-            <div id="wrapDateWAZ" class="hidden">
+            <div id="bodyStamm" class="acc-body">
               <div class="form-grid form-grid-2">
                 <div class="field">
-                  <label for="inDateWAZYear">Jahr</label>
-                  <input type="number" id="inDateWAZYear" min="2000" max="2099" step="1" placeholder="z. B. 2026">
+                  <label for="inNickname">Nickname</label>
+                  <input type="text" id="inNickname" placeholder="z. B. Forenname" maxlength="40">
+                </div>
+
+                <div class="field">
+                  <label for="inWohngegend">Region / PLZ-Bereich <span class="field-hint">(2-stellig für Karte)</span></label>
+                  <input type="text" id="inWohngegend" placeholder="z. B. Musterregion / 12xxx (oder AT-4020 / CH-8000)" maxlength="50">
+                </div>
+
+                <!-- Foren-Auswahl als klickbare Chips + Freitext -->
+                <div class="field field-full">
+                  <label for="inForumCustom">
+                    <span>Forum / Community <span class="field-hint">(Mehrfachauswahl möglich)</span></span>
+                  </label>
+                  <div id="forumChipsContainer" class="forum-chips-wrap" role="group" aria-label="Foren auswählen"></div>
+                  <input type="text" id="inForumCustom" placeholder="Weitere Foren / Sonstiges (optional, kommagetrennt)" maxlength="100">
+                </div>
+
+                <div class="field field-full">
+                  <label for="selWpPreset">
+                    <span>WP-Modell Vorauswahl <span class="field-hint">(optional – füllt Modell, Typ &amp; Kältemittel vor)</span></span>
+                  </label>
+                  <select id="selWpPreset">
+                    <option value="">— Eigenes Modell / Freitext unten eingeben —</option>
+                  </select>
+                  <div id="wpPresetInfoLine" class="preset-info-line hidden"></div>
+                </div>
+
+                <div class="field">
+                  <label for="inWpModell">WP-Modell &amp; Leistung</label>
+                  <input type="text" id="inWpModell" placeholder="z. B. Hersteller Modell 7 kW" maxlength="60">
+                </div>
+
+                <div class="field">
+                  <label for="inWpTyp">WP-Typ</label>
+                  <select id="inWpTyp">
+                    <option value="LWWP">LWWP (Luft-Wasser)</option>
+                    <option value="SWWP">SWWP (Sole-Wasser / Erdreich)</option>
+                    <option value="WWWP">WWWP (Wasser-Wasser / Grundwasser)</option>
+                    <option value="LLWP">LLWP (Luft-Luft / Split-Klima)</option>
+                    <option value="BWWP">BWWP (Brauchwasser-WP)</option>
+                  </select>
+                </div>
+
+                <div id="wrapQuelleStamm" class="field hidden">
+                  <label for="inQuelle">Wärmequelle <span class="field-hint">opt.</span></label>
+                  <select id="inQuelle">
+                    <option value="">— Keine Angabe —</option>
+                    <option value="Erdsonde (Tiefenbohrung)">Erdsonde (Tiefenbohrung)</option>
+                    <option value="Ringgrabenkollektor">Ringgrabenkollektor</option>
+                    <option value="Flächenkollektor">Flächenkollektor</option>
+                    <option value="Grundwasser / Brunnen">Grundwasser / Brunnen</option>
+                    <option value="Eisspeicher / Sonstige Quelle">Eisspeicher / Sonstige Quelle</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="inKaeltemittel">Kältemittel <span class="field-hint">opt.</span></label>
+                  <select id="inKaeltemittel">
+                    <option value="">— Keine Angabe —</option>
+                    <option value="R290">R290 (Propan)</option>
+                    <option value="R32">R32</option>
+                    <option value="R410A">R410A</option>
+                    <option value="R454C">R454C</option>
+                    <option value="R454B">R454B</option>
+                    <option value="R407C">R407C</option>
+                    <option value="R134a">R134a</option>
+                    <option value="R744 (CO2)">R744 (CO2)</option>
+                    <option value="Sonstiges">Sonstiges</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="inFlaeche">Beheizte Wohnfläche (m²)</label>
+                  <input type="number" id="inFlaeche" min="10" max="2000" step="1" placeholder="z. B. 150">
+                </div>
+
+                <div class="field">
+                  <label for="inGebaeude">Gebäude / Baujahr</label>
+                  <input type="text" id="inGebaeude" placeholder="z. B. EFH 1998, saniert" maxlength="50">
+                </div>
+
+                <div class="field">
+                  <label for="inVerteilung">Wärmeverteilung</label>
+                  <select id="inVerteilung">
+                    <option value="Heizkörper (HK)">Heizkörper (HK)</option>
+                    <option value="Fußbodenheizung (FBH)">Fußbodenheizung (FBH)</option>
+                    <option value="Mix (HK + FBH)">Mix (HK + FBH)</option>
+                    <option value="Wand-/Deckenheizung">Wand-/Deckenheizung</option>
+                    <option value="Luft (Split)">Luft (Split)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="inMessmethode">Messmethode</label>
+                  <select id="inMessmethode">
+                    <option value="extern">Externer WMZ &amp; Stromzähler (sehr genau)</option>
+                    <option value="mix">Mix (z. B. externer Stromzähler + interner WMZ)</option>
+                    <option value="intern">Nur interne WP-Sensoren / App-Werte</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Feste Mess-Einstellungen der Anlage (einmalig einstellbar) -->
+              <div id="stammSetupBox" class="stamm-setup-box">
+                <div class="stamm-setup-row">
+                  <span class="stamm-setup-label">Erfassungsmodus</span>
+                  <div class="umwelt-switch-wrap" role="group" aria-label="Erfassungsmodus">
+                    <button type="button" id="btnModeSplit" class="umwelt-btn active">Getrennt (Heizen + WW)</button>
+                    <button type="button" id="btnModeTotal" class="umwelt-btn">Nur Gesamtwerte</button>
+                  </div>
+                </div>
+                <div id="umweltToggleBox" class="stamm-setup-row">
+                  <span class="stamm-setup-label">
+                    <span>Eingabeart der Wärmemenge</span>
+                    <button type="button" id="btnInfoUmwelt" class="info-pop-btn" title="Hinweis zu Gesamtwärme vs. Umweltertrag" aria-expanded="false" aria-controls="popInfoUmwelt">i</button>
+                  </span>
+                  <div class="umwelt-switch-wrap" role="group" aria-label="Wärmemengen-Modus">
+                    <button type="button" id="btnUmweltOff" class="umwelt-btn active" data-umwelt="0">Gesamtwärme</button>
+                    <button type="button" id="btnUmweltOn" class="umwelt-btn" data-umwelt="1">Umweltertrag (+Strom)</button>
+                  </div>
+                </div>
+                <div id="umweltToggleHint" class="field-hint">Standard: Erzeugte Gesamtwärme (wie externer WMZ / Hersteller-App)</div>
+                <div id="popInfoUmwelt" class="info-popover hidden">
+                  <strong>⚠️ Hinweis zur Wärmemenge:</strong> Für das Community-Archiv zählt immer die <strong>erzeugte Gesamtwärme</strong> (wie beim externen WMZ). In der Hersteller-App (z. B. myVAILLANT) ist dieser Wert meist schon aufsummiert. Wer seine Daten hingegen direkt an der <strong>Hydraulikstation / am Regler</strong> oder per <strong>eBUS / ebusd</strong> ausliest, erhält nur den reinen <em>Umweltertrag</em> – einfach auf <strong>„Umweltertrag (+Strom)“</strong> schalten, dann wird der Strom automatisch addiert.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Messwerte & Betriebsdaten (auf-/zuklappbar, mit anpassbarer Feldauswahl) -->
+          <div id="panelMess" class="panel acc-panel is-open">
+            <div id="btnAccMess" class="acc-head" role="button" tabindex="0" aria-expanded="true" aria-controls="bodyMess">
+              <div class="acc-head-left">
+                <h2 class="panel-title">📊 Messwerte &amp; Betriebsdaten</h2>
+                <span id="sumMess" class="acc-summary">Noch leer</span>
+              </div>
+              <div class="acc-head-right">
+                <button type="button" id="btnToggleFieldCfg" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="fieldConfigBox">⚙️ Felder</button>
+                <span class="acc-chevron" aria-hidden="true">▼</span>
+              </div>
+            </div>
+
+            <div id="bodyMess" class="acc-body">
+              <!-- Kompakte 1-Zeilen-Statusleiste für das Anlagen-Mess-Setup -->
+              <div class="setup-strip">
+                <div class="setup-strip-badges">
+                  <span id="stripModePill" class="setup-pill">Getrennt (Heizen + WW)</span>
+                  <span id="stripUmweltPill" class="setup-pill">Gesamtwärme</span>
+                </div>
+                <button type="button" id="btnJumpToSetup" class="btn btn-ghost btn-sm" style="padding:0.2rem 0.5rem; font-size:0.71rem;">Ändern</button>
+              </div>
+
+              <!-- Anpassbare Feldauswahl (Presets + Einzel-Felder) -->
+              <div id="fieldConfigBox" class="field-cfg-box hidden">
+                <div class="field-cfg-top">
+                  <span style="font-size:0.76rem; font-weight:800; color:var(--text);">Sichtbare Zusatzfelder wählen</span>
+                  <div class="preset-pills" role="group" aria-label="Feld-Ansicht wählen">
+                    <button type="button" class="preset-pill" data-fpreset="minimal">Minimal</button>
+                    <button type="button" class="preset-pill active" data-fpreset="standard">Standard</button>
+                    <button type="button" class="preset-pill" data-fpreset="all">Alle Felder</button>
+                  </div>
+                </div>
+                <div class="field-cfg-chips" id="fieldConfigChips">
+                  <label class="f-chip"><input type="checkbox" data-ftoggle="aussenTemp" checked> Ø Außentemp.</label>
+                  <label class="f-chip"><input type="checkbox" data-ftoggle="minMaxAt"> Min / Max AT</label>
+                  <label class="f-chip"><input type="checkbox" data-ftoggle="vlRl" checked> Ø Vorlauf / Rücklauf</label>
+                  <label class="f-chip"><input type="checkbox" data-ftoggle="raumTemp" checked> Ø Raumtemp. (RT)</label>
+                  <label class="f-chip"><input type="checkbox" data-ftoggle="takteAbt"> Takte &amp; Abtauungen</label>
+                  <label class="f-chip"><input type="checkbox" data-ftoggle="zuheizung"> Zuheizung</label>
+                  <label class="f-chip"><input type="checkbox" data-ftoggle="kommentar" checked> Kommentar</label>
+                </div>
+                <div class="field-hint" style="margin-top:0.45rem;">Wird lokal gemerkt und automatisch in deinem 🔖 Stammdaten-Link mitgespeichert. Ausgeblendete Felder werden beim Senden ignoriert, behalten aber ihre Eingabe.</div>
+              </div>
+
+              <!-- Getrennte Eingabe -->
+              <div id="wrapSplitInputs" class="form-grid form-grid-2" style="margin-bottom:0.85rem;">
+                <div class="field">
+                  <label for="inStromHeizen">Strom Heizen (kWh)</label>
+                  <input type="number" id="inStromHeizen" step="any" min="0" placeholder="z. B. 410">
                 </div>
                 <div class="field">
-                  <label for="inDateWAZWeek">Kalenderwoche (KW)</label>
-                  <select id="inDateWAZWeek"></select>
+                  <label for="inWaermeHeizen">Wärme Heizen (kWh)</label>
+                  <input type="number" id="inWaermeHeizen" step="any" min="0" placeholder="z. B. 1750">
+                </div>
+                <div class="field">
+                  <label for="inStromWW">Strom Warmwasser (kWh)</label>
+                  <input type="number" id="inStromWW" step="any" min="0" placeholder="z. B. 60">
+                </div>
+                <div class="field">
+                  <label for="inWaermeWW">Wärme Warmwasser (kWh)</label>
+                  <input type="number" id="inWaermeWW" step="any" min="0" placeholder="z. B. 190">
                 </div>
               </div>
-              <div id="wazRangePreview" class="waz-preview-pill">📆 2026-KW49</div>
-            </div>
 
-            <div id="wrapDateMAZ" class="field">
-              <label for="inDateMAZ">Monat &amp; Jahr</label>
-              <input type="month" id="inDateMAZ">
-            </div>
-
-            <div id="wrapDateJAZ" class="field hidden">
-              <label for="inDateJAZ">Kalenderjahr</label>
-              <input type="number" id="inDateJAZ" min="2000" max="2099" step="1" placeholder="z. B. 2026">
-            </div>
-
-            <div id="wrapDatePAZ" class="form-grid form-grid-2 hidden">
-              <div class="field">
-                <label for="inDatePAZVon">Periode von</label>
-                <input type="date" id="inDatePAZVon">
-              </div>
-              <div class="field">
-                <label for="inDatePAZBis">Periode bis</label>
-                <input type="date" id="inDatePAZBis">
-              </div>
-            </div>
-
-            <div id="wrapDateGAZ" class="hidden">
-              <div class="field">
-                <label for="inDateGAZ">Inbetriebnahme (Monat &amp; Jahr)</label>
-                <input type="month" id="inDateGAZ">
-              </div>
-              <div id="gazRangePreview" class="waz-preview-pill">📆 seit 10/2023</div>
-            </div>
-          </div>
-
-          <!-- 3. Stammdaten -->
-          <div class="panel">
-            <div class="panel-header">
-              <div>
-                <h2 class="panel-title">🏠 Stammdaten der Anlage</h2>
-                <span class="panel-subtitle">Lokal im Browser gespeichert oder per Lesezeichen-Link merkbar</span>
-              </div>
-              <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-                <button type="button" id="btnStammLink" class="btn btn-primary-soft btn-sm" title="Persönlichen Lesezeichen-Link mit deinen Anlagendaten erzeugen">🔖 Stammdaten-Link</button>
-                <button type="button" id="btnResetStamm" class="btn btn-ghost btn-sm">Zurücksetzen</button>
-              </div>
-            </div>
-
-            <div class="form-grid form-grid-2">
-              <div class="field">
-                <label for="inNickname">Nickname</label>
-                <input type="text" id="inNickname" placeholder="z. B. Forenname" maxlength="40">
-              </div>
-
-              <div class="field">
-                <label for="inWohngegend">Region / PLZ-Bereich <span class="field-hint">(2-stellige PLZ für Karte)</span></label>
-                <input type="text" id="inWohngegend" placeholder="z. B. Musterregion / 12xxx (oder AT-4020 / CH-8000)" maxlength="50">
-              </div>
-
-              <!-- Foren-Auswahl als klickbare Chips + Freitext -->
-              <div class="field field-full">
-                <label for="inForumCustom">
-                  <span>Forum / Community <span class="field-hint">(Mehrfachauswahl möglich)</span></span>
-                </label>
-                <div id="forumChipsContainer" class="forum-chips-wrap" role="group" aria-label="Foren auswählen"></div>
-                <input type="text" id="inForumCustom" placeholder="Weitere Foren / Sonstiges (optional, kommagetrennt)" maxlength="100">
-              </div>
-
-              <div class="field field-full">
-                <label for="selWpPreset">
-                  <span>WP-Modell Vorauswahl <span class="field-hint">(optional – füllt Modell, Typ &amp; Kältemittel vor)</span></span>
-                </label>
-                <select id="selWpPreset">
-                  <option value="">— Eigenes Modell / Freitext unten eingeben —</option>
-                </select>
-                <div id="wpPresetInfoLine" class="preset-info-line hidden"></div>
-              </div>
-
-              <div class="field">
-                <label for="inWpModell">WP-Modell &amp; Leistung</label>
-                <input type="text" id="inWpModell" placeholder="z. B. Hersteller Modell 7 kW" maxlength="60">
-              </div>
-
-              <div class="field">
-                <label for="inWpTyp">WP-Typ</label>
-                <select id="inWpTyp">
-                  <option value="LWWP">LWWP (Luft-Wasser)</option>
-                  <option value="SWWP">SWWP (Sole-Wasser / Erdreich)</option>
-                  <option value="WWWP">WWWP (Wasser-Wasser / Grundwasser)</option>
-                  <option value="LLWP">LLWP (Luft-Luft / Split-Klima)</option>
-                  <option value="BWWP">BWWP (Brauchwasser-WP)</option>
-                </select>
-              </div>
-
-              <div id="wrapQuelleStamm" class="field hidden">
-                <label for="inQuelle">Wärmequelle <span class="field-hint">opt.</span></label>
-                <select id="inQuelle">
-                  <option value="">— Keine Angabe —</option>
-                  <option value="Erdsonde (Tiefenbohrung)">Erdsonde (Tiefenbohrung)</option>
-                  <option value="Ringgrabenkollektor">Ringgrabenkollektor</option>
-                  <option value="Flächenkollektor">Flächenkollektor</option>
-                  <option value="Grundwasser / Brunnen">Grundwasser / Brunnen</option>
-                  <option value="Eisspeicher / Sonstige Quelle">Eisspeicher / Sonstige Quelle</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="inKaeltemittel">Kältemittel <span class="field-hint">opt.</span></label>
-                <select id="inKaeltemittel">
-                  <option value="">— Keine Angabe —</option>
-                  <option value="R290">R290 (Propan)</option>
-                  <option value="R32">R32</option>
-                  <option value="R410A">R410A</option>
-                  <option value="R454C">R454C</option>
-                  <option value="R454B">R454B</option>
-                  <option value="R407C">R407C</option>
-                  <option value="R134a">R134a</option>
-                  <option value="R744 (CO2)">R744 (CO2)</option>
-                  <option value="Sonstiges">Sonstiges</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="inFlaeche">Beheizte Wohnfläche (m²)</label>
-                <input type="number" id="inFlaeche" min="10" max="2000" step="1" placeholder="z. B. 150">
-              </div>
-
-              <div class="field">
-                <label for="inGebaeude">Gebäude / Baujahr</label>
-                <input type="text" id="inGebaeude" placeholder="z. B. EFH 1998, saniert" maxlength="50">
-              </div>
-
-              <div class="field">
-                <label for="inVerteilung">Wärmeverteilung</label>
-                <select id="inVerteilung">
-                  <option value="Heizkörper (HK)">Heizkörper (HK)</option>
-                  <option value="Fußbodenheizung (FBH)">Fußbodenheizung (FBH)</option>
-                  <option value="Mix (HK + FBH)">Mix (HK + FBH)</option>
-                  <option value="Wand-/Deckenheizung">Wand-/Deckenheizung</option>
-                  <option value="Luft (Split)">Luft (Split)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="inMessmethode">Messmethode</label>
-                <select id="inMessmethode">
-                  <option value="extern">Externer WMZ &amp; Stromzähler (sehr genau)</option>
-                  <option value="mix">Mix (z. B. externer Stromzähler + interner WMZ)</option>
-                  <option value="intern">Nur interne WP-Sensoren / App-Werte</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="stammLinkBox" class="stamm-link-box hidden" role="status">
-              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.5rem;">
-                <div>
-                  <strong>🔖 Persönlicher Stammdaten-Link bereit (auch in der Adresszeile aktiv):</strong><br>
-                  <span class="field-hint" style="color:var(--text-sec);">Tipp am Smartphone: Jetzt im Browser-Menü auf <strong>„Lesezeichen“</strong> oder <strong>„Zum Startbildschirm hinzufügen“</strong> tippen – beim Öffnen sind deine Basisdaten immer sofort ausgefüllt (auch im Privat-Modus oder ohne WLAN).</span>
+              <!-- Gesamt-Eingabe -->
+              <div id="wrapTotalInputs" class="form-grid form-grid-2 hidden" style="margin-bottom:0.85rem;">
+                <div class="field">
+                  <label for="inStromGesamt">Strom Gesamt (kWh)</label>
+                  <input type="number" id="inStromGesamt" step="any" min="0" placeholder="z. B. 470">
                 </div>
-                <button type="button" id="btnCloseStammLinkBox" class="btn btn-ghost btn-sm" aria-label="Schließen">✕</button>
-              </div>
-              <div class="stamm-link-row">
-                <input type="text" id="inStammLinkPreview" readonly aria-label="Persönlicher Stammdaten-Link">
-                <button type="button" id="btnCopyStammLinkAgain" class="btn btn-primary btn-sm">📋 Link kopieren</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 4. Messwerte & Zusatzinfos -->
-          <div class="panel">
-            <div class="panel-header">
-              <h2 class="panel-title">📊 Messwerte &amp; Betriebsdaten</h2>
-              <span class="panel-subtitle">Arbeitszahlen werden live berechnet</span>
-            </div>
-
-            <div class="seg-control-2" role="group" aria-label="Erfassungsmodus">
-              <button type="button" id="btnModeSplit" class="seg-btn active">Getrennt (Heizen + WW)</button>
-              <button type="button" id="btnModeTotal" class="seg-btn">Nur Gesamtwerte</button>
-            </div>
-
-            <div id="umweltToggleBox" class="umwelt-toggle-box">
-              <div>
-                <div style="font-size:0.78rem; font-weight:800; color:var(--text);">Eingabeart der Wärmemenge</div>
-                <div id="umweltToggleHint" class="field-hint">Standard: Erzeugte Gesamtwärme (wie externer WMZ / Hersteller-App)</div>
-              </div>
-              <div class="umwelt-switch-wrap" role="group" aria-label="Wärmemengen-Modus">
-                <button type="button" id="btnUmweltOff" class="umwelt-btn active" data-umwelt="0">Erzeugte Gesamtwärme</button>
-                <button type="button" id="btnUmweltOn" class="umwelt-btn" data-umwelt="1">Nur Umweltertrag (+Strom)</button>
-              </div>
-            </div>
-
-            <div class="info-box-warn">
-              <strong>⚠️ Hinweis zur Wärmemenge:</strong> Für das Community-Archiv zählt immer die <strong>erzeugte Gesamtwärme</strong> (wie beim externen WMZ).
-              In der Hersteller-App (z. B. myVAILLANT) ist dieser Wert meist schon aufsummiert.
-              Wer seine Daten hingegen direkt an der <strong>Hydraulikstation / am Regler</strong> oder per <strong>eBUS / ebusd</strong> ausliest, erhält nur den reinen <em>Umweltertrag</em> – einfach oben auf <strong>„Nur Umweltertrag (+Strom)“</strong> schalten, dann wird der Strom automatisch addiert.
-            </div>
-
-            <!-- Getrennte Eingabe -->
-            <div id="wrapSplitInputs" class="form-grid form-grid-2" style="margin-bottom:0.85rem;">
-              <div class="field">
-                <label for="inStromHeizen">Strom Heizen (kWh)</label>
-                <input type="number" id="inStromHeizen" step="any" min="0" placeholder="z. B. 410">
-              </div>
-              <div class="field">
-                <label for="inWaermeHeizen">Wärme Heizen (kWh)</label>
-                <input type="number" id="inWaermeHeizen" step="any" min="0" placeholder="z. B. 1750">
-              </div>
-              <div class="field">
-                <label for="inStromWW">Strom Warmwasser (kWh)</label>
-                <input type="number" id="inStromWW" step="any" min="0" placeholder="z. B. 60">
-              </div>
-              <div class="field">
-                <label for="inWaermeWW">Wärme Warmwasser (kWh)</label>
-                <input type="number" id="inWaermeWW" step="any" min="0" placeholder="z. B. 190">
-              </div>
-            </div>
-
-            <!-- Gesamt-Eingabe -->
-            <div id="wrapTotalInputs" class="form-grid form-grid-2 hidden" style="margin-bottom:0.85rem;">
-              <div class="field">
-                <label for="inStromGesamt">Strom Gesamt (kWh)</label>
-                <input type="number" id="inStromGesamt" step="any" min="0" placeholder="z. B. 470">
-              </div>
-              <div class="field">
-                <label for="inWaermeGesamt">Wärme Gesamt (kWh)</label>
-                <input type="number" id="inWaermeGesamt" step="any" min="0" placeholder="z. B. 1940">
-              </div>
-            </div>
-
-            <!-- Temperaturen & Betrieb -->
-            <div class="form-grid form-grid-3" style="margin-bottom:0.85rem;">
-              <div class="field">
-                <label for="inAussenTemp">Ø Außentemp. (°C)</label>
-                <input type="number" id="inAussenTemp" step="0.1" placeholder="z. B. 3,8">
-              </div>
-              <div class="field">
-                <label for="inMinAt">Min. AT (°C) <span class="field-hint">opt.</span></label>
-                <input type="number" id="inMinAt" step="0.1" placeholder="z. B. -6,5">
-              </div>
-              <div class="field">
-                <label for="inMaxAt">Max. AT (°C) <span class="field-hint">opt.</span></label>
-                <input type="number" id="inMaxAt" step="0.1" placeholder="z. B. 14,2">
+                <div class="field">
+                  <label for="inWaermeGesamt">Wärme Gesamt (kWh)</label>
+                  <input type="number" id="inWaermeGesamt" step="any" min="0" placeholder="z. B. 1940">
+                </div>
               </div>
 
-              <div class="field">
-                <label for="inVlTemp">Ø Vorlauf (°C)</label>
-                <input type="number" id="inVlTemp" step="0.1" placeholder="z. B. 34,5">
-              </div>
-              <div class="field">
-                <label for="inRlTemp">
-                  <span>Ø Rücklauf (°C)</span>
-                  <span id="liveDeltaBadge" class="delta-pill hidden">ΔT –</span>
-                </label>
-                <input type="number" id="inRlTemp" step="0.1" placeholder="z. B. 29,8">
-              </div>
-              <div class="field">
-                <label for="inRaumTemp">Ø Raumtemp. (RT °C) <span class="field-hint">opt.</span></label>
-                <input type="number" id="inRaumTemp" step="0.1" placeholder="z. B. 21,5">
+              <!-- Temperaturen & Betrieb (einzeln ein-/ausblendbar) -->
+              <div id="wrapOptMetricsGrid" class="form-grid form-grid-3" style="margin-bottom:0.85rem;">
+                <div class="field" data-fgroup="aussenTemp">
+                  <label for="inAussenTemp">Ø Außentemp. (°C)</label>
+                  <input type="number" id="inAussenTemp" step="0.1" placeholder="z. B. 3,8">
+                </div>
+                <div class="field" data-fgroup="minMaxAt">
+                  <label for="inMinAt">Min. AT (°C) <span class="field-hint">opt.</span></label>
+                  <input type="number" id="inMinAt" step="0.1" placeholder="z. B. -6,5">
+                </div>
+                <div class="field" data-fgroup="minMaxAt">
+                  <label for="inMaxAt">Max. AT (°C) <span class="field-hint">opt.</span></label>
+                  <input type="number" id="inMaxAt" step="0.1" placeholder="z. B. 14,2">
+                </div>
+
+                <div class="field" data-fgroup="vlRl">
+                  <label for="inVlTemp">Ø Vorlauf (°C)</label>
+                  <input type="number" id="inVlTemp" step="0.1" placeholder="z. B. 34,5">
+                </div>
+                <div class="field" data-fgroup="vlRl">
+                  <label for="inRlTemp">
+                    <span>Ø Rücklauf (°C)</span>
+                    <span id="liveDeltaBadge" class="delta-pill hidden">ΔT –</span>
+                  </label>
+                  <input type="number" id="inRlTemp" step="0.1" placeholder="z. B. 29,8">
+                </div>
+                <div class="field" data-fgroup="raumTemp">
+                  <label for="inRaumTemp">Ø Raumtemp. (RT °C) <span class="field-hint">opt.</span></label>
+                  <input type="number" id="inRaumTemp" step="0.1" placeholder="z. B. 21,5">
+                </div>
+
+                <div id="wrapQuellTemp" class="field hidden">
+                  <label for="inQuellTemp">Ø Quelltemp. (°C) <span class="field-hint">Sole / Brunnen</span></label>
+                  <input type="number" id="inQuellTemp" step="0.1" placeholder="z. B. 7,5">
+                </div>
+
+                <div class="field" data-fgroup="takteAbt">
+                  <label for="inTakte">Takte / Starts <span class="field-hint">opt.</span></label>
+                  <input type="number" id="inTakte" step="1" min="0" placeholder="z. B. 42">
+                </div>
+                <div class="field" data-fgroup="takteAbt">
+                  <label for="inAbtauungen">Abtauungen <span class="field-hint">opt.</span></label>
+                  <input type="number" id="inAbtauungen" step="1" min="0" placeholder="z. B. 65">
+                </div>
               </div>
 
-              <div id="wrapQuellTemp" class="field hidden">
-                <label for="inQuellTemp">Ø Quelltemp. (°C) <span class="field-hint">Sole / Brunnen</span></label>
-                <input type="number" id="inQuellTemp" step="0.1" placeholder="z. B. 7,5">
+              <!-- Zuheizung (optional ein-/ausblendbar) -->
+              <div data-fgroup="zuheizung" style="margin-bottom:0.75rem;">
+                <div class="field" style="margin-bottom:0.55rem;">
+                  <label>Zuheizung im Zeitraum <span class="field-hint">(optional)</span></label>
+                  <div class="checkbox-group" id="zuheizungGroup">
+                    <label class="chip-check"><input type="checkbox" value="Kachelofen / Holzofen"> Kachelofen / Holzofen</label>
+                    <label class="chip-check"><input type="checkbox" value="Klimaanlage (Split)"> Klimaanlage (Split)</label>
+                    <label class="chip-check"><input type="checkbox" value="Heizstab"> Heizstab</label>
+                    <label class="chip-check"><input type="checkbox" value="Gas / Öl Hybrid"> Gas / Öl Hybrid</label>
+                    <label class="chip-check"><input type="checkbox" value="Solarthermie"> Solarthermie</label>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="inZuheizungHinweis">Hinweis zur Zuheizung <span class="field-hint">(optional)</span></label>
+                  <input type="text" id="inZuheizungHinweis" maxlength="80" placeholder="z. B. gelegentlich abends">
+                </div>
               </div>
 
-              <div class="field">
-                <label for="inTakte">Takte / Starts <span class="field-hint">opt.</span></label>
-                <input type="number" id="inTakte" step="1" min="0" placeholder="z. B. 42">
-              </div>
-              <div class="field">
-                <label for="inAbtauungen">Abtauungen <span class="field-hint">opt.</span></label>
-                <input type="number" id="inAbtauungen" step="1" min="0" placeholder="z. B. 65">
-              </div>
-              <div class="field">
-                <label for="inPin">Schutz-PIN <span class="field-hint">opt.</span></label>
-                <input type="password" id="inPin" maxlength="32" autocomplete="new-password" placeholder="z. B. 4-stellig">
-              </div>
-            </div>
-
-            <p class="field-hint" style="margin:-0.35rem 0 0.85rem 0;">
-              🔒 Die Schutz-PIN wird lokal in deinem Browser per <strong>SHA-256</strong> verschlüsselt (nie im Klartext übertragen) und erlaubt dir später das Bearbeiten oder Löschen deines Eintrags.
-            </p>
-
-            <!-- Zuheizung & Kommentar -->
-            <div class="field" style="margin-bottom:0.75rem;">
-              <label>Zuheizung im Zeitraum <span class="field-hint">(optional)</span></label>
-              <div class="checkbox-group" id="zuheizungGroup">
-                <label class="chip-check"><input type="checkbox" value="Kachelofen / Holzofen"> Kachelofen / Holzofen</label>
-                <label class="chip-check"><input type="checkbox" value="Klimaanlage (Split)"> Klimaanlage (Split)</label>
-                <label class="chip-check"><input type="checkbox" value="Heizstab"> Heizstab</label>
-                <label class="chip-check"><input type="checkbox" value="Gas / Öl Hybrid"> Gas / Öl Hybrid</label>
-                <label class="chip-check"><input type="checkbox" value="Solarthermie"> Solarthermie</label>
-              </div>
-            </div>
-
-            <div class="form-grid form-grid-2">
-              <div class="field">
-                <label for="inZuheizungHinweis">Hinweis zur Zuheizung <span class="field-hint">(optional)</span></label>
-                <input type="text" id="inZuheizungHinweis" maxlength="80" placeholder="z. B. gelegentlich abends">
-              </div>
-              <div class="field">
+              <!-- Kommentar (optional ein-/ausblendbar) -->
+              <div class="field" data-fgroup="kommentar">
                 <label for="inKommentar">Kommentar / Besonderheiten <span class="field-hint">(optional)</span></label>
                 <input type="text" id="inKommentar" maxlength="120" placeholder="z. B. viel Nebel &amp; Abtauungen">
               </div>
@@ -2374,8 +2733,8 @@ log('WP-Statistik Link: ' + link);</pre>
           </div>
         </div>
 
-        <!-- RECHTE SPALTE: Sticky Live-Vorschau & Export -->
-        <div class="preview-column">
+        <!-- RECHTE SPALTE: Sticky Live-Vorschau, Schutz-PIN & Export -->
+        <div class="preview-column" id="previewColumn">
           <div class="panel">
             <div class="panel-header">
               <h2 class="panel-title">🖼️ Live-Vorschau der Statistik-Karte</h2>
@@ -2387,6 +2746,20 @@ log('WP-Statistik Link: ' + link);</pre>
 
             <div class="canvas-stage">
               <canvas id="cardCanvas" aria-label="Vorschau der WP-Statistik-Karte"></canvas>
+            </div>
+
+            <!-- Kompakte Schutz-PIN-Leiste direkt vor dem Archiv-Eintrag -->
+            <div class="pin-inline-bar">
+              <div class="pin-inline-row">
+                <label class="pin-inline-label" for="inPin">
+                  <span>🔒 Schutz-PIN <span class="field-hint">(opt. für Archiv)</span></span>
+                  <button type="button" id="btnInfoPin" class="info-pop-btn" title="Wie funktioniert die Schutz-PIN?" aria-expanded="false" aria-controls="popInfoPin">i</button>
+                </label>
+                <input type="password" id="inPin" maxlength="32" autocomplete="new-password" placeholder="z. B. 4-stellig">
+              </div>
+              <div id="popInfoPin" class="info-popover pop-blue hidden">
+                🔒 Die Schutz-PIN wird lokal in deinem Browser per <strong>SHA-256</strong> verschlüsselt (nie im Klartext übertragen) und erlaubt dir später das Bearbeiten oder Löschen deines Eintrags im Archiv. Für reinen PNG-/Foren-Export kannst du das Feld einfach leer lassen.
+              </div>
             </div>
 
             <div class="export-actions">
@@ -2411,7 +2784,7 @@ log('WP-Statistik Link: ' + link);</pre>
          ====================================================================== -->
     <section id="viewArchive" class="hidden" aria-label="Community-Archiv">
 
-      <!-- Zweistufige Filter-Card -->
+      <!-- Zweistufige Filter-Card (kompakt + einklappbare Zusatzfilter) -->
       <div class="panel">
         <div class="panel-header">
           <div>
@@ -2419,8 +2792,8 @@ log('WP-Statistik Link: ' + link);</pre>
             <div id="archiveStatus" class="status-line">Bereit zum Laden…</div>
           </div>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button type="button" id="btnResetSmartDefault" class="btn btn-primary-soft btn-sm">↺ Standard (Aktuelle MAZ)</button>
-            <button type="button" id="btnShowAllArchive" class="btn btn-ghost btn-sm">🌐 Alles anzeigen</button>
+            <button type="button" id="btnResetSmartDefault" class="btn btn-primary-soft btn-sm">↺ Standard (MAZ)</button>
+            <button type="button" id="btnShowAllArchive" class="btn btn-ghost btn-sm">🌐 Alles</button>
             <button type="button" id="btnRefreshArchive" class="btn btn-primary btn-sm">🔄 Aktualisieren</button>
           </div>
         </div>
@@ -2428,8 +2801,8 @@ log('WP-Statistik Link: ' + link);</pre>
         <!-- Stufe 1: Auswertungs-Typ -->
         <div class="filter-step">
           <div class="step-label">
-            <span>1. Auswertungs-Typ wählen</span>
-            <span class="step-hint">Smart-Default: MAZ · aktuellster Monat mit Einträgen</span>
+            <span>1. Auswertungs-Typ</span>
+            <span class="step-hint">Smart-Default: MAZ · aktuellster Monat</span>
           </div>
           <div id="archiveTypePills" class="type-pills" role="group" aria-label="Auswertungstyp filtern"></div>
         </div>
@@ -2438,166 +2811,197 @@ log('WP-Statistik Link: ' + link);</pre>
         <div class="filter-step">
           <div class="step-label">
             <span id="archivePeriodLabel">2. Zeitraum eingrenzen</span>
-            <span id="archivePeriodHint" class="step-hint">Mehrfachauswahl möglich zum direkten Vergleichen</span>
+            <span id="archivePeriodHint" class="step-hint">Mehrfachauswahl möglich</span>
           </div>
           <div id="archivePeriodControls" class="period-box"></div>
         </div>
 
-        <!-- Zusatzfilter (WP-Typ, Verteilung, Messung, Forum, Suche) -->
-        <div class="extra-filter-grid">
-          <div class="field">
-            <label for="fltWpTyp">WP-Typ</label>
-            <select id="fltWpTyp">
-              <option value="ALL">Alle WP-Typen</option>
-              <option value="LWWP">LWWP</option>
-              <option value="SWWP">SWWP</option>
-              <option value="WWWP">WWWP</option>
-              <option value="LLWP">LLWP</option>
-              <option value="BWWP">BWWP</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="fltVerteilung">Verteilung</label>
-            <select id="fltVerteilung">
-              <option value="ALL">Alle Verteilungen</option>
-              <option value="Heizkörper (HK)">Heizkörper (HK)</option>
-              <option value="Fußbodenheizung (FBH)">Fußbodenheizung (FBH)</option>
-              <option value="Mix (HK + FBH)">Mix (HK + FBH)</option>
-              <option value="Wand-/Deckenheizung">Wand-/Deckenheizung</option>
-              <option value="Luft (Split)">Luft (Split)</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="fltMessung">Messmethode</label>
-            <select id="fltMessung">
-              <option value="ALL">Alle Messmethoden</option>
-              <option value="extern">Externer WMZ</option>
-              <option value="mix">Mix</option>
-              <option value="intern">Intern / App</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="fltForum">Forum</label>
-            <select id="fltForum">
-              <option value="ALL">Alle Foren</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="fltSearch">Suche</label>
-            <input type="text" id="fltSearch" placeholder="Nickname, Modell, Region…">
-          </div>
+        <!-- Kompakte Suchleiste + Einklapp-Button für Zusatzfilter -->
+        <div class="arch-search-bar">
+          <input type="text" id="fltSearch" placeholder="🔍 Suche nach Nickname, WP-Modell, Region, Kältemittel…" aria-label="Archiv durchsuchen">
+          <button type="button" id="btnToggleExtraFilters" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="extraFiltersDrawer">
+            ⚙️ Zusatzfilter <span id="extraFilterBadge"></span> ▾
+          </button>
+          <span id="activePlzChipWrap"></span>
         </div>
 
-        <!-- Sync-Leiste & Schnell-Chips Messqualität -->
-        <div class="utility-bar">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
-            <label class="sync-toggle">
-              <input type="checkbox" id="chkSyncTable" checked>
-              <span id="syncToggleLabel">Tabelle mit Diagramm-Filter synchronisieren</span>
-            </label>
-            <span style="color:var(--border-strong);">|</span>
-            <button type="button" id="btnChipExternOnly" class="period-chip" title="Nur Einträge mit externem WMZ & Stromzähler">🔬 Nur externer WMZ</button>
-            <button type="button" id="btnChipNoZuh" class="period-chip" title="Einträge mit Zuheizung ausblenden">🚫 Ohne Zuheizung</button>
-            <span id="activePlzChipWrap"></span>
+        <!-- Einklappbare Zusatzfilter & Schnell-Chips -->
+        <div id="extraFiltersDrawer" class="extra-filters-drawer hidden">
+          <div class="extra-filter-grid-4">
+            <div class="field">
+              <label for="fltWpTyp">WP-Typ</label>
+              <select id="fltWpTyp">
+                <option value="ALL">Alle WP-Typen</option>
+                <option value="LWWP">LWWP</option>
+                <option value="SWWP">SWWP</option>
+                <option value="WWWP">WWWP</option>
+                <option value="LLWP">LLWP</option>
+                <option value="BWWP">BWWP</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fltVerteilung">Verteilung</label>
+              <select id="fltVerteilung">
+                <option value="ALL">Alle Verteilungen</option>
+                <option value="Heizkörper (HK)">Heizkörper (HK)</option>
+                <option value="Fußbodenheizung (FBH)">Fußbodenheizung (FBH)</option>
+                <option value="Mix (HK + FBH)">Mix (HK + FBH)</option>
+                <option value="Wand-/Deckenheizung">Wand-/Deckenheizung</option>
+                <option value="Luft (Split)">Luft (Split)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fltMessung">Messmethode</label>
+              <select id="fltMessung">
+                <option value="ALL">Alle Messmethoden</option>
+                <option value="extern">Externer WMZ</option>
+                <option value="mix">Mix</option>
+                <option value="intern">Intern / App</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fltForum">Forum</label>
+              <select id="fltForum">
+                <option value="ALL">Alle Foren</option>
+              </select>
+            </div>
           </div>
-          <button type="button" id="btnClearExtraFilters" class="btn btn-ghost btn-sm">Alle Zusatzfilter leeren</button>
+
+          <div class="utility-bar">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+              <label class="sync-toggle">
+                <input type="checkbox" id="chkSyncTable" checked>
+                <span id="syncToggleLabel">Tabelle mit Diagramm-Filter synchronisieren</span>
+              </label>
+              <span style="color:var(--border-strong);">|</span>
+              <button type="button" id="btnChipExternOnly" class="period-chip" title="Nur Einträge mit externem WMZ &amp; Stromzähler">🔬 Nur externer WMZ</button>
+              <button type="button" id="btnChipNoZuh" class="period-chip" title="Einträge mit Zuheizung ausblenden">🚫 Ohne Zuheizung</button>
+            </div>
+            <button type="button" id="btnClearExtraFilters" class="btn btn-ghost btn-sm">Alle Zusatzfilter leeren</button>
+          </div>
         </div>
       </div>
 
-      <!-- Erweiterte Archiv-Statistiken & WP-Typ-Vergleich (V1.4) -->
-      <div class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">📊 Kennzahlen &amp; WP-Typ-Vergleich der Auswahl</h2>
-          <span id="statsSelectionInfo" class="panel-subtitle">Basis: gefilterte Einträge</span>
+      <!-- Kennzahlen & WP-Typ-Vergleich (auf-/zuklappbar) -->
+      <div id="panelArchStats" class="panel acc-panel is-open">
+        <div id="btnAccArchStats" class="acc-head" role="button" tabindex="0" aria-expanded="true" aria-controls="bodyArchStats">
+          <div class="acc-head-left">
+            <h2 class="panel-title">📊 Kennzahlen &amp; WP-Typ-Vergleich</h2>
+            <span id="sumArchStats" class="acc-summary is-accent">Lade…</span>
+          </div>
+          <div class="acc-head-right">
+            <span id="statsSelectionInfo" class="panel-subtitle">Basis: gefilterte Einträge</span>
+            <span class="acc-chevron" aria-hidden="true">▼</span>
+          </div>
         </div>
-        <div id="archiveStatsGrid" class="stats-grid-v14"></div>
-        <div id="wpTypCompareBar" class="wptyp-compare-bar" aria-label="Kompakter WP-Typ-Vergleich"></div>
+        <div id="bodyArchStats" class="acc-body">
+          <div id="archiveStatsGrid" class="stats-grid-v14"></div>
+          <div id="wpTypCompareBar" class="wptyp-compare-bar" style="margin-bottom:0;" aria-label="Kompakter WP-Typ-Vergleich"></div>
+        </div>
       </div>
 
-      <!-- Nebeneinander: Data Explorer & DACH-PLZ-Karte (V1.4) -->
-      <div class="archive-viz-grid">
-        <!-- Data Explorer -->
-        <div class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title" id="explorerChartTitle">📈 Data Explorer: AZ vs. Ø Außentemperatur</h2>
+      <!-- Visualisierung: Data Explorer & DACH-PLZ-Karte (umschaltbar oder nebeneinander, auf-/zuklappbar) -->
+      <div id="panelArchViz" class="panel acc-panel is-open">
+        <div id="btnAccArchViz" class="acc-head" role="button" tabindex="0" aria-expanded="true" aria-controls="bodyArchViz">
+          <div class="acc-head-left">
+            <h2 class="panel-title">📈 Diagramm &amp; PLZ-Karte</h2>
             <span id="chartStatusBadge" class="chart-status-badge">Lade…</span>
           </div>
-          <div class="explorer-controls">
-            <label>Y-Achse:
-              <select id="selExplorerY">
-                <option value="az">Arbeitszahl (AZ)</option>
-                <option value="carnotEta">Carnot-Gütegrad η (%) [nur TAZ/WAZ]</option>
-              </select>
-            </label>
-            <label>X-Achse:
-              <select id="selExplorerX">
-                <option value="aussenTemp">Ø Außentemperatur (°C)</option>
-                <option value="vlTemp">Ø Vorlauftemperatur (°C)</option>
-                <option value="tempHub">Temperaturhub VL − AT (K)</option>
-              </select>
-            </label>
-            <label>Farbe:
-              <select id="selExplorerColor">
-                <option value="az">Arbeitszahl (AZ)</option>
-                <option value="verteilung">Wärmeverteilung</option>
-                <option value="wpTyp">WP-Typ</option>
-                <option value="messmethode">Messmethode</option>
-              </select>
-            </label>
-            <label style="cursor:pointer;">
-              <input type="checkbox" id="chkExplorerTrend" checked style="width:15px; height:15px; accent-color:var(--primary); margin:0;">
-              <span>OLS-Trendlinie</span>
-            </label>
-          </div>
-          <div class="scatter-wrap" id="scatterWrap" style="flex:1;">
-            <canvas id="scatterCanvas" aria-label="Data Explorer Streudiagramm"></canvas>
-            <div id="scatterTooltip" class="scatter-tooltip hidden"></div>
-          </div>
-          <div id="explorerColorLegend" class="explorer-legend"></div>
-          <div class="chart-footnote">
-            <span>💡 Punkt überfahren für Vorschau · Klick öffnet Details · 🎯 in Tabelle hebt hervor</span>
-            <span id="chartAvgInfo"></span>
+          <div class="acc-head-right">
+            <div class="viz-mode-switch" role="group" aria-label="Ansicht Diagramm und Karte">
+              <button type="button" class="viz-mode-btn" data-vizmode="explorer">📈 Explorer</button>
+              <button type="button" class="viz-mode-btn" data-vizmode="map">🗺️ PLZ-Karte</button>
+              <button type="button" class="viz-mode-btn active" data-vizmode="both">◫ Beide</button>
+            </div>
+            <span class="acc-chevron" aria-hidden="true">▼</span>
           </div>
         </div>
 
-        <!-- DACH-PLZ-Karte -->
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2 class="panel-title">🗺️ DACH-PLZ-Karte</h2>
-              <span class="panel-subtitle" id="dachMapSub">DE 2-stellig + AT/CH · Klick filtert</span>
+        <div id="bodyArchViz" class="acc-body">
+          <div id="archVizGrid" class="viz-inner-grid mode-both">
+            <!-- Data Explorer -->
+            <div id="vizExplorerPane" class="viz-subpane">
+              <div class="viz-subhead">
+                <span class="viz-subtitle" id="explorerChartTitle">📈 Data Explorer: AZ vs. Ø Außentemperatur</span>
+              </div>
+              <div class="explorer-controls">
+                <label>Y-Achse:
+                  <select id="selExplorerY">
+                    <option value="az">Arbeitszahl (AZ)</option>
+                    <option value="carnotEta">Carnot-Gütegrad η (%) [nur TAZ/WAZ]</option>
+                  </select>
+                </label>
+                <label>X-Achse:
+                  <select id="selExplorerX">
+                    <option value="aussenTemp">Ø Außentemperatur (°C)</option>
+                    <option value="vlTemp">Ø Vorlauftemperatur (°C)</option>
+                    <option value="tempHub">Temperaturhub VL − AT (K)</option>
+                  </select>
+                </label>
+                <label>Farbe:
+                  <select id="selExplorerColor">
+                    <option value="az">Arbeitszahl (AZ)</option>
+                    <option value="verteilung">Wärmeverteilung</option>
+                    <option value="wpTyp">WP-Typ</option>
+                    <option value="messmethode">Messmethode</option>
+                  </select>
+                </label>
+                <label style="cursor:pointer;">
+                  <input type="checkbox" id="chkExplorerTrend" checked style="width:15px; height:15px; accent-color:var(--primary); margin:0;">
+                  <span>OLS-Trendlinie</span>
+                </label>
+              </div>
+              <div class="scatter-wrap" id="scatterWrap" style="flex:1;">
+                <canvas id="scatterCanvas" aria-label="Data Explorer Streudiagramm"></canvas>
+                <div id="scatterTooltip" class="scatter-tooltip hidden"></div>
+              </div>
+              <div id="explorerColorLegend" class="explorer-legend"></div>
+              <div class="chart-footnote">
+                <span>💡 Punkt überfahren für Vorschau · Klick öffnet Details · 🎯 in Tabelle hebt hervor</span>
+                <span id="chartAvgInfo"></span>
+              </div>
             </div>
-            <button type="button" id="btnResetPlzFilter" class="btn btn-ghost btn-sm hidden">PLZ-Filter ✕</button>
-          </div>
-          <div class="dach-map-wrap" id="dachMapWrap">
-            <svg id="dachMapSvg" viewBox="0 0 420 430" role="img" aria-label="DACH PLZ-Verteilungskarte"></svg>
-            <div id="dachMapTooltip" class="scatter-tooltip hidden"></div>
-          </div>
-          <div class="chart-footnote">
-            <span>Kreisgröße = Anzahl · Farbe = Ø AZ</span>
-            <span id="dachMapStats">–</span>
+
+            <!-- DACH-PLZ-Karte -->
+            <div id="vizMapPane" class="viz-subpane">
+              <div class="viz-subhead">
+                <div>
+                  <span class="viz-subtitle">🗺️ DACH-PLZ-Karte</span>
+                  <span class="panel-subtitle" id="dachMapSub" style="margin-left:0.35rem;">DE 2-stellig + AT/CH · Klick filtert</span>
+                </div>
+                <button type="button" id="btnResetPlzFilter" class="btn btn-ghost btn-sm hidden">PLZ-Filter ✕</button>
+              </div>
+              <div class="dach-map-wrap" id="dachMapWrap">
+                <svg id="dachMapSvg" viewBox="0 0 420 430" role="img" aria-label="DACH PLZ-Verteilungskarte"></svg>
+                <div id="dachMapTooltip" class="scatter-tooltip hidden"></div>
+              </div>
+              <div class="chart-footnote">
+                <span>Kreisgröße = Anzahl · Farbe = Ø AZ</span>
+                <span id="dachMapStats">–</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Legende & Auswertungstabelle -->
+      <!-- Auswertungstabelle (AZ-Legende kompakt als Popover im Header) -->
       <div class="panel">
         <div class="panel-header">
           <div>
             <h2 class="panel-title">📋 Auswertungstabelle</h2>
             <span id="tableCountInfo" class="panel-subtitle">0 Einträge angezeigt</span>
           </div>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+            <button type="button" id="btnToggleAzLegend" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="azLegendPopover">ℹ️ AZ-Skala</button>
             <button type="button" id="btnExportCsv" class="btn btn-secondary btn-sm">📥 CSV-Download</button>
-            <button type="button" id="btnCopyExcel" class="btn btn-primary-soft btn-sm">📊 Excel-Kopie (Zwischenablage)</button>
+            <button type="button" id="btnCopyExcel" class="btn btn-primary-soft btn-sm">📊 Excel-Kopie</button>
           </div>
         </div>
 
-        <div class="legend-bar" aria-label="AZ-Farblegende">
+        <div id="azLegendPopover" class="legend-bar hidden" aria-label="AZ-Farblegende">
           <div class="legend-row">
             <span style="font-size:0.74rem; font-weight:800; color:var(--text-sec); margin-right:0.2rem;">AZ-Skala:</span>
             <span class="legend-pill" style="background:#dbeafe; color:#1d4ed8; border-color:#93c5fd;">🔵 ≥ 4,50 Hervorragend</span>
@@ -2642,7 +3046,7 @@ log('WP-Statistik Link: ' + link);</pre>
   </main>
 
   <footer class="site-footer">
-    <span>WP-Statistik &amp; Community-Archiv v1.5.5 · Forenübergreifendes Community-Tool</span>
+    <span>WP-Statistik &amp; Community-Archiv v1.6.0 · Forenübergreifendes Community-Tool</span>
     <span>
       <button type="button" id="btnFooterReport" class="footer-report-link">🐛 Problem oder Wunsch melden</button>
       &nbsp;·&nbsp;allgaeuer-bua.github.io/wp-statistik
@@ -2740,6 +3144,140 @@ log('WP-Statistik Link: ' + link);</pre>
     </div>
   </div>
 
+  <!-- ========================================================================
+       SMART-HOME-IMPORT & MAGISCHER LINK MODAL
+       ======================================================================== -->
+  <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-box" style="max-width:720px;">
+      <div class="modal-head">
+        <h3 id="importModalTitle">⚡ Smart-Home-Import &amp; Magischer Link</h3>
+        <button type="button" class="modal-close" id="btnCloseImportModal" aria-label="Schließen">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="inSmartImport">
+            <span>Textblock, JSON oder Magischen Link einfügen</span>
+            <span class="field-hint">kWh, °C, Kommas werden automatisch bereinigt</span>
+          </label>
+          <textarea id="inSmartImport" rows="5" placeholder="typ: MAZ&#10;zeitraum: 2026-11&#10;stromHeizen: 412,5 kWh&#10;waermeHeizen: 1785 kWh&#10;aussenTemp: 3,8 °C"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btnApplySmartImport" class="btn btn-primary btn-sm">📥 Werte übernehmen</button>
+          <button type="button" id="btnInsertExample" class="btn btn-secondary btn-sm">📋 Beispiel einfügen</button>
+          <button type="button" id="btnCopyMagicLink" class="btn btn-ghost btn-sm">🔗 Magischen Link kopieren</button>
+        </div>
+
+        <!-- 3 Info-Tabs: Parameter | Home Assistant | ioBroker & Excel -->
+        <div class="sub-tabs" role="tablist">
+          <button type="button" class="sub-tab-btn active" data-subtab="params">Parameter</button>
+          <button type="button" class="sub-tab-btn" data-subtab="ha">Home Assistant</button>
+          <button type="button" class="sub-tab-btn" data-subtab="io">ioBroker &amp; Excel</button>
+        </div>
+
+        <div id="subtab-params">
+          <table class="param-table">
+            <thead>
+              <tr><th>Schlüssel / URL-Parameter</th><th>Beschreibung &amp; Beispiel</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>typ</code></td><td><code>TAZ</code>, <code>WAZ</code>, <code>MAZ</code>, <code>JAZ</code>, <code>PAZ</code> oder <code>GAZ</code> (seit IBN)</td></tr>
+              <tr><td><code>zeitraum</code></td><td><code>2026-11</code> (MAZ), <code>2026-KW49</code> (WAZ), <code>2026-11-15</code> (TAZ), <code>2026</code> (JAZ), <code>seit 10/2023</code> (GAZ)</td></tr>
+              <tr><td><code>zeitraumVon</code> / <code>zeitraumBis</code></td><td>Für PAZ, z. B. <code>2025-05-01</code> &amp; <code>2026-04-30</code></td></tr>
+              <tr><td><code>stromHeizen</code> / <code>waermeHeizen</code></td><td>Strom &amp; erzeugte Wärme Heizen (kWh)</td></tr>
+              <tr><td><code>stromWW</code> / <code>waermeWW</code></td><td>Strom &amp; erzeugte Wärme Warmwasser (kWh)</td></tr>
+              <tr><td><code>stromGesamt</code> / <code>waermeGesamt</code></td><td>Schaltet automatisch auf „Nur Gesamtwerte“ um</td></tr>
+              <tr><td><code>aussenTemp</code> / <code>minAt</code> / <code>maxAt</code></td><td>Ø, Min. und Max. Außentemperatur (°C)</td></tr>
+              <tr><td><code>vlTemp</code> / <code>rlTemp</code> / <code>raumTemp</code></td><td>Ø Vorlauf, Rücklauf und Raumtemperatur (°C)</td></tr>
+              <tr><td><code>quelle</code> / <code>quellTemp</code></td><td>Für SWWP/WWWP: Wärmequelle &amp; Ø Quelltemperatur (°C)</td></tr>
+              <tr><td><code>takte</code> / <code>abtauungen</code></td><td>Kompressorstarts und Abtauzyklen</td></tr>
+              <tr><td><code>zuheizung</code> / <code>kommentar</code></td><td>Optionale Zuheizung &amp; Kurzkommentar</td></tr>
+              <tr><td><code>view</code> / <code>hide</code></td><td>Feld-Ansicht im Stammdaten-Link (<code>minimal</code>, <code>standard</code>, <code>all</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="subtab-ha" class="hidden">
+          <div class="code-header">
+            <span>Home Assistant: Dashboard Markdown-Karte (1-Klick-Link)</span>
+            <button type="button" class="btn btn-ghost btn-sm btn-copy-snippet" data-target="codeHaMarkdown">Kopieren</button>
+          </div>
+          <pre id="codeHaMarkdown" class="code-box">type: markdown
+title: WP-Statistik Export
+content: >-
+  {% set z = now().strftime('%Y-%m') %}
+  {% set sh = states('sensor.wp_strom_heizen_monat') | float(0) | round(1) %}
+  {% set wh = states('sensor.wp_waerme_heizen_monat') | float(0) | round(1) %}
+  {% set sw = states('sensor.wp_strom_ww_monat') | float(0) | round(1) %}
+  {% set ww = states('sensor.wp_waerme_ww_monat') | float(0) | round(1) %}
+  {% set at = states('sensor.wp_at_monat_mittel') | float('') %}
+  [👉 Monatswerte in WP-Statistik öffnen](https://allgaeuer-bua.github.io/wp-statistik/?typ=MAZ&amp;zeitraum={{z}}&amp;stromHeizen={{sh}}&amp;waermeHeizen={{wh}}&amp;stromWW={{sw}}&amp;waermeWW={{ww}}&amp;aussenTemp={{at}})</pre>
+
+          <div class="code-header">
+            <span>Home Assistant: Monatliche Push-Automation (Android clickAction / iOS url)</span>
+            <button type="button" class="btn btn-ghost btn-sm btn-copy-snippet" data-target="codeHaAuto">Kopieren</button>
+          </div>
+          <pre id="codeHaAuto" class="code-box">alias: "WP-Statistik: Monatsende Magischer Link"
+triggers:
+  - trigger: time
+    at: "23:59:50"
+conditions:
+  - condition: template
+    value_template: "{{ (now() + timedelta(days=1)).day == 1 }}"
+actions:
+  - variables:
+      url: >-
+        https://allgaeuer-bua.github.io/wp-statistik/?typ=MAZ&amp;zeitraum={{ now().strftime('%Y-%m') }}&amp;stromHeizen={{ states('sensor.wp_strom_heizen_monat') | float(0) | round(1) }}&amp;waermeHeizen={{ states('sensor.wp_waerme_heizen_monat') | float(0) | round(1) }}&amp;stromWW={{ states('sensor.wp_strom_ww_monat') | float(0) | round(1) }}&amp;waermeWW={{ states('sensor.wp_waerme_ww_monat') | float(0) | round(1) }}&amp;aussenTemp={{ states('sensor.wp_at_monat_mittel') | float('') }}
+  - action: notify.mobile_app_dein_handy
+    data:
+      title: "WP-Monatswerte bereit"
+      message: "Antippen, um die Werte direkt in WP-Statistik zu übernehmen."
+      data:
+        clickAction: "{{ url }}"
+        url: "{{ url }}"</pre>
+        </div>
+
+        <div id="subtab-io" class="hidden">
+          <div class="code-header">
+            <span>ioBroker: JavaScript-Snippet für Magischen Link</span>
+            <button type="button" class="btn btn-ghost btn-sm btn-copy-snippet" data-target="codeIoJs">Kopieren</button>
+          </div>
+          <pre id="codeIoJs" class="code-box">const d = new Date();
+const zeitraum = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+const params = new URLSearchParams({
+  typ: 'MAZ',
+  zeitraum,
+  stromHeizen: getState('0_userdata.0.wp.stromHeizen').val,
+  waermeHeizen: getState('0_userdata.0.wp.waermeHeizen').val,
+  stromWW: getState('0_userdata.0.wp.stromWW').val,
+  waermeWW: getState('0_userdata.0.wp.waermeWW').val,
+  aussenTemp: getState('0_userdata.0.wp.aussenTemp').val
+});
+const link = 'https://allgaeuer-bua.github.io/wp-statistik/?' + params.toString();
+log('WP-Statistik Link: ' + link);</pre>
+
+          <div class="code-header">
+            <span>Excel / LibreOffice / Google Sheets: HYPERLINK-Formel</span>
+            <button type="button" class="btn btn-ghost btn-sm btn-copy-snippet" data-target="codeExcel">Kopieren</button>
+          </div>
+          <pre id="codeExcel" class="code-box">=HYPERLINK("https://allgaeuer-bua.github.io/wp-statistik/?typ=MAZ&amp;zeitraum="&amp;A2&amp;"&amp;stromHeizen="&amp;B2&amp;"&amp;waermeHeizen="&amp;C2&amp;"&amp;stromWW="&amp;D2&amp;"&amp;waermeWW="&amp;E2&amp;"&amp;aussenTemp="&amp;F2;"In WP-Statistik öffnen")</pre>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="btnCloseImportModalFooter" class="btn btn-ghost btn-sm">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE STICKY PREVIEW-LEISTE (nur Generator < 1080px) -->
+  <div id="mobilePreviewBar" class="mobile-sticky-bar is-visible" role="region" aria-label="Schnellvorschau">
+    <div style="display:flex; align-items:center; gap:0.55rem; min-width:0;">
+      <span id="mobAzBadge" class="mob-az-pill">AZ –</span>
+      <span id="mobEnergyTxt" style="font-size:0.75rem; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Werte eintragen…</span>
+    </div>
+    <button type="button" id="btnMobJumpPreview" class="btn btn-primary btn-sm">Vorschau &amp; Senden ↓</button>
+  </div>
+
   <!-- TOAST-CONTAINER -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
@@ -2762,9 +3300,18 @@ log('WP-Statistik Link: ' + link);</pre>
       const STORAGE_KEY_CARD_THEME = "wp_card_theme";
       const STORAGE_KEY_UI_THEME = "wp_ui_theme_v15";
       const STORAGE_KEY_UMWELT = "wp_umweltertrag_mode_v14";
+      const STORAGE_KEY_FIELD_PREFS = "wp_field_prefs_v16";
+      const STORAGE_KEY_INPUT_MODE = "wp_input_mode_v16";
+
+      const ALL_OPT_FIELD_GROUPS = ["aussenTemp", "minMaxAt", "vlRl", "raumTemp", "takteAbt", "zuheizung", "kommentar"];
+      const FIELD_PRESETS = {
+        minimal: { aussenTemp: true, minMaxAt: false, vlRl: false, raumTemp: false, takteAbt: false, zuheizung: false, kommentar: false },
+        standard: { aussenTemp: true, minMaxAt: false, vlRl: true, raumTemp: true, takteAbt: false, zuheizung: false, kommentar: true },
+        all: { aussenTemp: true, minMaxAt: true, vlRl: true, raumTemp: true, takteAbt: true, zuheizung: true, kommentar: true }
+      };
       const MODELS_URL = "https://allgaeuer-bua.github.io/wp-statistik/wp-models.json";
 
-      const FALLBACK_WP_MODELS = [{"id":"vaillant_arotherm_plus_35_81","brand":"Vaillant","model":"aroTHERM plus VWL 35/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.3,"modMinKw":1.6,"modMaxKw":4.3},{"id":"vaillant_arotherm_plus_55_81","brand":"Vaillant","model":"aroTHERM plus VWL 55/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.6,"modMinKw":2.0,"modMaxKw":5.6},{"id":"vaillant_arotherm_plus_75_81","brand":"Vaillant","model":"aroTHERM plus VWL 75/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":6.9,"modMinKw":2.2,"modMaxKw":7.0},{"id":"vaillant_arotherm_plus_105_81","brand":"Vaillant","model":"aroTHERM plus VWL 105/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.6,"modMinKw":2.8,"modMaxKw":10.6},{"id":"vaillant_arotherm_plus_125_81","brand":"Vaillant","model":"aroTHERM plus VWL 125/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.1,"modMinKw":3.0,"modMaxKw":12.1},{"id":"vaillant_arotherm_plus_35_6","brand":"Vaillant","model":"aroTHERM plus VWL 35/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":3.5,"modMinKw":1.6,"modMaxKw":4.0},{"id":"vaillant_arotherm_plus_55_6","brand":"Vaillant","model":"aroTHERM plus VWL 55/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.4,"modMinKw":2.1,"modMaxKw":5.5},{"id":"vaillant_arotherm_plus_75_6","brand":"Vaillant","model":"aroTHERM plus VWL 75/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.4,"modMaxKw":7.0},{"id":"vaillant_arotherm_plus_105_6","brand":"Vaillant","model":"aroTHERM plus VWL 105/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":3.0,"modMaxKw":10.0},{"id":"vaillant_arotherm_plus_125_6","brand":"Vaillant","model":"aroTHERM plus VWL 125/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.1,"modMinKw":3.3,"modMaxKw":12.1},{"id":"vaillant_arotherm_pro_55_71","brand":"Vaillant","model":"aroTHERM pro VWL 55/7.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.8,"modMinKw":1.6,"modMaxKw":4.8},{"id":"vaillant_arotherm_pro_75_71","brand":"Vaillant","model":"aroTHERM pro VWL 75/7.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":6.4,"modMinKw":1.8,"modMaxKw":6.4},{"id":"vaillant_arotherm_pro_115_71","brand":"Vaillant","model":"aroTHERM pro VWL 115/7.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":11.1,"modMinKw":2.6,"modMaxKw":11.1},{"id":"vaillant_arotherm_perform_155_81","brand":"Vaillant","model":"aroTHERM perform VWL 155/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":15.5,"modMinKw":4.0,"modMaxKw":15.5},{"id":"vaillant_arotherm_perform_205_81","brand":"Vaillant","model":"aroTHERM perform VWL 205/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":19.1,"modMinKw":4.5,"modMaxKw":20.5},{"id":"vaillant_arotherm_split_plus_35_82","brand":"Vaillant","model":"aroTHERM Split plus VWL 35/8.2 AS","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":3.5,"modMinKw":1.5,"modMaxKw":3.6},{"id":"vaillant_arotherm_split_plus_55_82","brand":"Vaillant","model":"aroTHERM Split plus VWL 55/8.2 AS","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":4.9,"modMinKw":1.8,"modMaxKw":4.9},{"id":"vaillant_arotherm_split_plus_75_82","brand":"Vaillant","model":"aroTHERM Split plus VWL 75/8.2 AS","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":6.4,"modMinKw":2.1,"modMaxKw":6.4},{"id":"vaillant_arotherm_split_35_5","brand":"Vaillant","model":"aroTHERM Split VWL 35/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":3.6,"modMinKw":1.6,"modMaxKw":3.6},{"id":"vaillant_arotherm_split_55_5","brand":"Vaillant","model":"aroTHERM Split VWL 55/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":4.9,"modMinKw":1.9,"modMaxKw":4.9},{"id":"vaillant_arotherm_split_75_5","brand":"Vaillant","model":"aroTHERM Split VWL 75/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":6.7,"modMinKw":2.2,"modMaxKw":6.7},{"id":"vaillant_arotherm_split_105_5","brand":"Vaillant","model":"aroTHERM Split VWL 105/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":10.2,"modMinKw":3.0,"modMaxKw":10.2},{"id":"vaillant_arotherm_split_125_5","brand":"Vaillant","model":"aroTHERM Split VWL 125/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":11.9,"modMinKw":3.2,"modMaxKw":11.9},{"id":"vaillant_geocompact_5","brand":"Vaillant","model":"geoCOMPACT exclusive 5 kW","wpTyp":"SWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.5,"modMaxKw":5.0},{"id":"vaillant_flexotherm_57_4","brand":"Vaillant","model":"flexoTHERM / flexoCOMPACT VWF 57/4","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":5.3,"modMinKw":null,"modMaxKw":null},{"id":"vaillant_flexotherm_87_4","brand":"Vaillant","model":"flexoTHERM / flexoCOMPACT VWF 87/4","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":8.8,"modMinKw":null,"modMaxKw":null},{"id":"vaillant_flexotherm_117_4","brand":"Vaillant","model":"flexoTHERM / flexoCOMPACT VWF 117/4","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":11.2,"modMinKw":null,"modMaxKw":null},{"id":"panasonic_j_5","brand":"Panasonic","model":"Aquarea J-Serie 5 kW (WH-MDC05J3E5)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":5.0,"modMinKw":1.8,"modMaxKw":5.0},{"id":"panasonic_j_7","brand":"Panasonic","model":"Aquarea J-Serie 7 kW (WH-MDC07J3E5)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"panasonic_j_9","brand":"Panasonic","model":"Aquarea J-Serie 9 kW (WH-MDC09J3E5)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"panasonic_k_5","brand":"Panasonic","model":"Aquarea K-Serie 5 kW (Split)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":5.0,"modMinKw":1.8,"modMaxKw":5.0},{"id":"panasonic_k_7","brand":"Panasonic","model":"Aquarea K-Serie 7 kW (Split)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"panasonic_k_9","brand":"Panasonic","model":"Aquarea K-Serie 9 kW (Split)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"panasonic_l_5","brand":"Panasonic","model":"Aquarea L-Serie 5 kW (WH-WDG05LE5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.8,"modMaxKw":5.0},{"id":"panasonic_l_7","brand":"Panasonic","model":"Aquarea L-Serie 7 kW (WH-WDG07LE5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"panasonic_l_9","brand":"Panasonic","model":"Aquarea L-Serie 9 kW (WH-WDG09LE5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"panasonic_m_9","brand":"Panasonic","model":"Aquarea M-Serie 9 kW (T-CAP)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":9.0,"modMinKw":2.8,"modMaxKw":9.0},{"id":"panasonic_m_12","brand":"Panasonic","model":"Aquarea M-Serie 12 kW (T-CAP)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.2,"modMaxKw":12.0},{"id":"lambda_eu08l","brand":"Lambda","model":"EU08L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.5},{"id":"lambda_eu10l","brand":"Lambda","model":"EU10L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.2,"modMaxKw":10.5},{"id":"lambda_eu13l","brand":"Lambda","model":"EU13L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":13.0,"modMinKw":2.9,"modMaxKw":13.5},{"id":"lambda_eu15l","brand":"Lambda","model":"EU15L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":15.0,"modMinKw":3.2,"modMaxKw":15.5},{"id":"lambda_eu20l","brand":"Lambda","model":"EU20L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":20.0,"modMinKw":4.5,"modMaxKw":20.0},{"id":"wolf_cha_07","brand":"Wolf","model":"CHA-07/400V","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":1.6,"modMaxKw":6.8},{"id":"wolf_cha_10","brand":"Wolf","model":"CHA-10/400V","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.2,"modMaxKw":9.8},{"id":"wolf_cha_16_20","brand":"Wolf","model":"CHA-16/20","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":4.0,"modMaxKw":16.6},{"id":"viessmann_250a_a08","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A08)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.1,"modMaxKw":8.0},{"id":"viessmann_250a_a10","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A10)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.6,"modMaxKw":9.7},{"id":"viessmann_250a_a13","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A13)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":13.0,"modMinKw":2.6,"modMaxKw":13.4},{"id":"viessmann_250a_a16","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A16)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.6,"modMaxKw":14.9},{"id":"bosch_5800i_4","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 4 (WLW186i-4)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.0,"modMinKw":1.5,"modMaxKw":4.5},{"id":"bosch_5800i_5","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 5 (WLW186i-5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.7,"modMaxKw":5.5},{"id":"bosch_5800i_7","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 7 (WLW186i-7)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"bosch_5800i_10","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 10 (WLW186i-10)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.8,"modMaxKw":10.0},{"id":"bosch_5800i_12","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 12 (WLW186i-12)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.1,"modMaxKw":12.0},{"id":"daikin_a3_mt_8","brand":"Daikin","model":"Altherma 3 H MT (8 kW)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":8.0,"modMinKw":2.4,"modMaxKw":8.0},{"id":"daikin_a3_mt_10","brand":"Daikin","model":"Altherma 3 H MT (10 kW)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":10.0,"modMinKw":2.7,"modMaxKw":10.0},{"id":"daikin_a3_ht_14","brand":"Daikin","model":"Altherma 3 H HT (14 kW)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":14.0,"modMinKw":3.5,"modMaxKw":14.0},{"id":"daikin_a4_8","brand":"Daikin","model":"Altherma 4 H (8 kW)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.0},{"id":"daikin_a4_10","brand":"Daikin","model":"Altherma 4 H (10 kW)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.4,"modMaxKw":10.0},{"id":"daikin_a4_12","brand":"Daikin","model":"Altherma 4 H (12 kW)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.8,"modMaxKw":12.0},{"id":"midea_arctic_4","brand":"Midea","model":"M-Thermal Arctic 4 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.0,"modMinKw":1.6,"modMaxKw":4.3},{"id":"midea_arctic_6","brand":"Midea","model":"M-Thermal Arctic 6 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":6.0,"modMinKw":1.9,"modMaxKw":6.3},{"id":"midea_arctic_8","brand":"Midea","model":"M-Thermal Arctic 8 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.3,"modMaxKw":8.4},{"id":"midea_arctic_10","brand":"Midea","model":"M-Thermal Arctic 10 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.7,"modMaxKw":10.0},{"id":"midea_arctic_12","brand":"Midea","model":"M-Thermal Arctic 12 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.2,"modMaxKw":12.1},{"id":"midea_arctic_14","brand":"Midea","model":"M-Thermal Arctic 14 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":14.0,"modMinKw":3.6,"modMaxKw":14.5},{"id":"midea_arctic_16","brand":"Midea","model":"M-Thermal Arctic 16 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":4.0,"modMaxKw":16.0},{"id":"midea_nature_8","brand":"Midea","model":"M-Thermal Nature 8 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.2,"modMaxKw":8.5},{"id":"midea_nature_12","brand":"Midea","model":"M-Thermal Nature 12 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.0,"modMaxKw":12.0},{"id":"midea_nature_16","brand":"Midea","model":"M-Thermal Nature 16 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.8,"modMaxKw":16.0},{"id":"midea_split_8","brand":"Midea","model":"M-Thermal Split 8 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":8.0,"modMinKw":2.4,"modMaxKw":8.2},{"id":"midea_split_10","brand":"Midea","model":"M-Thermal Split 10 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":10.0,"modMinKw":2.8,"modMaxKw":10.0},{"id":"nibe_s2125_8","brand":"NIBE","model":"S2125-8","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":1.8,"modMaxKw":6.6},{"id":"nibe_s2125_12","brand":"NIBE","model":"S2125-12","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.4,"modMaxKw":9.5},{"id":"nibe_f2120_12","brand":"NIBE","model":"F2120-8 / 12","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":10.0,"modMinKw":2.5,"modMaxKw":10.0},{"id":"nibe_s1155_6","brand":"NIBE","model":"S1155-6 / S1255-6 (Sole)","wpTyp":"SWWP","kaeltemittel":"R407C","nennKw":6.0,"modMinKw":1.5,"modMaxKw":6.0},{"id":"nibe_s1155_12","brand":"NIBE","model":"S1155-12 / S1255-12 (Sole)","wpTyp":"SWWP","kaeltemittel":"R407C","nennKw":12.0,"modMinKw":3.0,"modMaxKw":12.0},{"id":"nibe_s1156_8","brand":"NIBE","model":"S1156-8 / S1256-8 (Sole)","wpTyp":"SWWP","kaeltemittel":"R454B","nennKw":8.0,"modMinKw":1.5,"modMaxKw":8.0},{"id":"stiebel_wpla_05","brand":"Stiebel Eltron","model":"WPL-A 05 HK 230 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":5.0,"modMinKw":1.9,"modMaxKw":5.3},{"id":"stiebel_wpla_07","brand":"Stiebel Eltron","model":"WPL-A 07 HK 230 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":7.0,"modMinKw":2.1,"modMaxKw":7.0},{"id":"stiebel_wpla_10","brand":"Stiebel Eltron","model":"WPL-A 10 HK 230 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":10.0,"modMinKw":3.0,"modMaxKw":10.0},{"id":"stiebel_wpla_13","brand":"Stiebel Eltron","model":"WPL-A 13 HK 400 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":13.0,"modMinKw":3.6,"modMaxKw":13.0},{"id":"lg_therma_v_7","brand":"LG","model":"Therma V R290 Monobloc 7 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"lg_therma_v_9","brand":"LG","model":"Therma V R290 Monobloc 9 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"lg_therma_v_12","brand":"LG","model":"Therma V R290 Monobloc 12 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.8,"modMaxKw":12.0},{"id":"lg_therma_v_14","brand":"LG","model":"Therma V R290 Monobloc 14 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":14.0,"modMinKw":3.2,"modMaxKw":14.0},{"id":"lg_therma_v_16","brand":"LG","model":"Therma V R290 Monobloc 16 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.6,"modMaxKw":16.0},{"id":"samsung_ehs_5","brand":"Samsung","model":"EHS Mono R290 5 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.7,"modMaxKw":5.0},{"id":"samsung_ehs_8","brand":"Samsung","model":"EHS Mono R290 8 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.2,"modMaxKw":8.0},{"id":"samsung_ehs_12","brand":"Samsung","model":"EHS Mono R290 12 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.0,"modMaxKw":12.0},{"id":"samsung_ehs_16","brand":"Samsung","model":"EHS Mono R290 16 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.8,"modMaxKw":16.0},{"id":"ovum_ac208p","brand":"Ovum","model":"AC208P","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":1.8,"modMaxKw":8.0},{"id":"ovum_ac312p","brand":"Ovum","model":"AC312P","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.5,"modMaxKw":12.0},{"id":"ovum_ac417p","brand":"Ovum","model":"AC417P","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":17.0,"modMinKw":3.5,"modMaxKw":17.0},{"id":"weishaupt_wab_8","brand":"Weishaupt","model":"Aeroblock WAB 8","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.0},{"id":"weishaupt_wab_11","brand":"Weishaupt","model":"Aeroblock WAB 11","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":11.0,"modMinKw":2.8,"modMaxKw":11.0},{"id":"weishaupt_wbb_12","brand":"Weishaupt","model":"Biblock WBB 12","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":12.0,"modMinKw":3.0,"modMaxKw":10.0},{"id":"weishaupt_wgb_8","brand":"Weishaupt","model":"Geoblock WGB 8 (Sole)","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.0}];
+      const FALLBACK_WP_MODELS = [{"id":"vaillant_arotherm_plus_35_81","brand":"Vaillant","model":"aroTHERM plus VWL 35/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.3,"modMinKw":1.6,"modMaxKw":4.3},{"id":"vaillant_arotherm_plus_55_81","brand":"Vaillant","model":"aroTHERM plus VWL 55/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.6,"modMinKw":2.0,"modMaxKw":5.6},{"id":"vaillant_arotherm_plus_75_81","brand":"Vaillant","model":"aroTHERM plus VWL 75/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":6.9,"modMinKw":2.2,"modMaxKw":7.0},{"id":"vaillant_arotherm_plus_105_81","brand":"Vaillant","model":"aroTHERM plus VWL 105/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.6,"modMinKw":2.8,"modMaxKw":10.6},{"id":"vaillant_arotherm_plus_125_81","brand":"Vaillant","model":"aroTHERM plus VWL 125/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.1,"modMinKw":3.0,"modMaxKw":12.1},{"id":"vaillant_arotherm_plus_35_6","brand":"Vaillant","model":"aroTHERM plus VWL 35/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":3.5,"modMinKw":1.6,"modMaxKw":4.0},{"id":"vaillant_arotherm_plus_55_6","brand":"Vaillant","model":"aroTHERM plus VWL 55/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.4,"modMinKw":2.1,"modMaxKw":5.5},{"id":"vaillant_arotherm_plus_75_6","brand":"Vaillant","model":"aroTHERM plus VWL 75/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.4,"modMaxKw":7.0},{"id":"vaillant_arotherm_plus_105_6","brand":"Vaillant","model":"aroTHERM plus VWL 105/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":3.0,"modMaxKw":10.0},{"id":"vaillant_arotherm_plus_125_6","brand":"Vaillant","model":"aroTHERM plus VWL 125/6","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.1,"modMinKw":3.3,"modMaxKw":12.1},{"id":"vaillant_arotherm_pro_55_71","brand":"Vaillant","model":"aroTHERM pro VWL 55/7.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.8,"modMinKw":1.6,"modMaxKw":4.8},{"id":"vaillant_arotherm_pro_75_71","brand":"Vaillant","model":"aroTHERM pro VWL 75/7.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":6.4,"modMinKw":1.8,"modMaxKw":6.4},{"id":"vaillant_arotherm_pro_115_71","brand":"Vaillant","model":"aroTHERM pro VWL 115/7.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":11.1,"modMinKw":2.6,"modMaxKw":11.1},{"id":"vaillant_arotherm_perform_155_81","brand":"Vaillant","model":"aroTHERM perform VWL 155/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":15.5,"modMinKw":4.0,"modMaxKw":15.5},{"id":"vaillant_arotherm_perform_205_81","brand":"Vaillant","model":"aroTHERM perform VWL 205/8.1","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":19.1,"modMinKw":4.5,"modMaxKw":20.5},{"id":"vaillant_arotherm_split_plus_35_82","brand":"Vaillant","model":"aroTHERM Split plus VWL 35/8.2 AS","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":3.5,"modMinKw":1.5,"modMaxKw":3.6},{"id":"vaillant_arotherm_split_plus_55_82","brand":"Vaillant","model":"aroTHERM Split plus VWL 55/8.2 AS","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":4.9,"modMinKw":1.8,"modMaxKw":4.9},{"id":"vaillant_arotherm_split_plus_75_82","brand":"Vaillant","model":"aroTHERM Split plus VWL 75/8.2 AS","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":6.4,"modMinKw":2.1,"modMaxKw":6.4},{"id":"vaillant_arotherm_split_35_5","brand":"Vaillant","model":"aroTHERM Split VWL 35/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":3.6,"modMinKw":1.6,"modMaxKw":3.6},{"id":"vaillant_arotherm_split_55_5","brand":"Vaillant","model":"aroTHERM Split VWL 55/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":4.9,"modMinKw":1.9,"modMaxKw":4.9},{"id":"vaillant_arotherm_split_75_5","brand":"Vaillant","model":"aroTHERM Split VWL 75/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":6.7,"modMinKw":2.2,"modMaxKw":6.7},{"id":"vaillant_arotherm_split_105_5","brand":"Vaillant","model":"aroTHERM Split VWL 105/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":10.2,"modMinKw":3.0,"modMaxKw":10.2},{"id":"vaillant_arotherm_split_125_5","brand":"Vaillant","model":"aroTHERM Split VWL 125/5 AS","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":11.9,"modMinKw":3.2,"modMaxKw":11.9},{"id":"vaillant_geocompact_5","brand":"Vaillant","model":"geoCOMPACT exclusive 5 kW","wpTyp":"SWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.5,"modMaxKw":5.0},{"id":"vaillant_flexotherm_57_4","brand":"Vaillant","model":"flexoTHERM / flexoCOMPACT VWF 57/4","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":5.3,"modMinKw":null,"modMaxKw":null},{"id":"vaillant_flexotherm_87_4","brand":"Vaillant","model":"flexoTHERM / flexoCOMPACT VWF 87/4","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":8.8,"modMinKw":null,"modMaxKw":null},{"id":"vaillant_flexotherm_117_4","brand":"Vaillant","model":"flexoTHERM / flexoCOMPACT VWF 117/4","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":11.2,"modMinKw":null,"modMaxKw":null},{"id":"panasonic_j_5","brand":"Panasonic","model":"Aquarea J-Serie 5 kW (WH-MDC05J3E5)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":5.0,"modMinKw":1.8,"modMaxKw":5.0},{"id":"panasonic_j_7","brand":"Panasonic","model":"Aquarea J-Serie 7 kW (WH-MDC07J3E5)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"panasonic_j_9","brand":"Panasonic","model":"Aquarea J-Serie 9 kW (WH-MDC09J3E5)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"panasonic_k_5","brand":"Panasonic","model":"Aquarea K-Serie 5 kW (Split)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":5.0,"modMinKw":1.8,"modMaxKw":5.0},{"id":"panasonic_k_7","brand":"Panasonic","model":"Aquarea K-Serie 7 kW (Split)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"panasonic_k_9","brand":"Panasonic","model":"Aquarea K-Serie 9 kW (Split)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"panasonic_l_5","brand":"Panasonic","model":"Aquarea L-Serie 5 kW (WH-WDG05LE5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.8,"modMaxKw":5.0},{"id":"panasonic_l_7","brand":"Panasonic","model":"Aquarea L-Serie 7 kW (WH-WDG07LE5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"panasonic_l_9","brand":"Panasonic","model":"Aquarea L-Serie 9 kW (WH-WDG09LE5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"panasonic_m_9","brand":"Panasonic","model":"Aquarea M-Serie 9 kW (T-CAP)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":9.0,"modMinKw":2.8,"modMaxKw":9.0},{"id":"panasonic_m_12","brand":"Panasonic","model":"Aquarea M-Serie 12 kW (T-CAP)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.2,"modMaxKw":12.0},{"id":"lambda_eu08l","brand":"Lambda","model":"EU08L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.5},{"id":"lambda_eu10l","brand":"Lambda","model":"EU10L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.2,"modMaxKw":10.5},{"id":"lambda_eu13l","brand":"Lambda","model":"EU13L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":13.0,"modMinKw":2.9,"modMaxKw":13.5},{"id":"lambda_eu15l","brand":"Lambda","model":"EU15L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":15.0,"modMinKw":3.2,"modMaxKw":15.5},{"id":"lambda_eu20l","brand":"Lambda","model":"EU20L","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":20.0,"modMinKw":4.5,"modMaxKw":20.0},{"id":"wolf_cha_07","brand":"Wolf","model":"CHA-07/400V","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":1.6,"modMaxKw":6.8},{"id":"wolf_cha_10","brand":"Wolf","model":"CHA-10/400V","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.2,"modMaxKw":9.8},{"id":"wolf_cha_16_20","brand":"Wolf","model":"CHA-16/20","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":4.0,"modMaxKw":16.6},{"id":"viessmann_250a_a08","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A08)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.1,"modMaxKw":8.0},{"id":"viessmann_250a_a10","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A10)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.6,"modMaxKw":9.7},{"id":"viessmann_250a_a13","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A13)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":13.0,"modMinKw":2.6,"modMaxKw":13.4},{"id":"viessmann_250a_a16","brand":"Viessmann","model":"Vitocal 250-A / 252-A (A16)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.6,"modMaxKw":14.9},{"id":"bosch_5800i_4","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 4 (WLW186i-4)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.0,"modMinKw":1.5,"modMaxKw":4.5},{"id":"bosch_5800i_5","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 5 (WLW186i-5)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.7,"modMaxKw":5.5},{"id":"bosch_5800i_7","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 7 (WLW186i-7)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"bosch_5800i_10","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 10 (WLW186i-10)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.8,"modMaxKw":10.0},{"id":"bosch_5800i_12","brand":"Bosch / Buderus","model":"Compress 5800i/6800i AW 12 (WLW186i-12)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.1,"modMaxKw":12.0},{"id":"daikin_a3_mt_8","brand":"Daikin","model":"Altherma 3 H MT (8 kW)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":8.0,"modMinKw":2.4,"modMaxKw":8.0},{"id":"daikin_a3_mt_10","brand":"Daikin","model":"Altherma 3 H MT (10 kW)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":10.0,"modMinKw":2.7,"modMaxKw":10.0},{"id":"daikin_a3_ht_14","brand":"Daikin","model":"Altherma 3 H HT (14 kW)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":14.0,"modMinKw":3.5,"modMaxKw":14.0},{"id":"daikin_a4_8","brand":"Daikin","model":"Altherma 4 H (8 kW)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.0},{"id":"daikin_a4_10","brand":"Daikin","model":"Altherma 4 H (10 kW)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.4,"modMaxKw":10.0},{"id":"daikin_a4_12","brand":"Daikin","model":"Altherma 4 H (12 kW)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.8,"modMaxKw":12.0},{"id":"midea_arctic_4","brand":"Midea","model":"M-Thermal Arctic 4 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":4.0,"modMinKw":1.6,"modMaxKw":4.3},{"id":"midea_arctic_6","brand":"Midea","model":"M-Thermal Arctic 6 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":6.0,"modMinKw":1.9,"modMaxKw":6.3},{"id":"midea_arctic_8","brand":"Midea","model":"M-Thermal Arctic 8 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.3,"modMaxKw":8.4},{"id":"midea_arctic_10","brand":"Midea","model":"M-Thermal Arctic 10 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":10.0,"modMinKw":2.7,"modMaxKw":10.0},{"id":"midea_arctic_12","brand":"Midea","model":"M-Thermal Arctic 12 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.2,"modMaxKw":12.1},{"id":"midea_arctic_14","brand":"Midea","model":"M-Thermal Arctic 14 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":14.0,"modMinKw":3.6,"modMaxKw":14.5},{"id":"midea_arctic_16","brand":"Midea","model":"M-Thermal Arctic 16 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":4.0,"modMaxKw":16.0},{"id":"midea_arctic_mhc_4_r32","brand":"Midea","model":"M-Thermal Arctic MHC 4 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":4.0,"modMinKw":null,"modMaxKw":null},{"id":"midea_arctic_mhc_6_r32","brand":"Midea","model":"M-Thermal Arctic MHC 6 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":6.0,"modMinKw":null,"modMaxKw":null},{"id":"midea_arctic_mhc_8_r32","brand":"Midea","model":"M-Thermal Arctic MHC 8 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":8.0,"modMinKw":null,"modMaxKw":null},{"id":"midea_arctic_mhc_10_r32","brand":"Midea","model":"M-Thermal Arctic MHC 10 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":10.0,"modMinKw":null,"modMaxKw":null},{"id":"midea_arctic_mhc_12_r32","brand":"Midea","model":"M-Thermal Arctic MHC 12 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":12.0,"modMinKw":null,"modMaxKw":null},{"id":"midea_arctic_mhc_14_r32","brand":"Midea","model":"M-Thermal Arctic MHC 14 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":14.0,"modMinKw":null,"modMaxKw":null},{"id":"midea_arctic_mhc_16_r32","brand":"Midea","model":"M-Thermal Arctic MHC 16 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":16.0,"modMinKw":null,"modMaxKw":null},{"id":"midea_nature_8","brand":"Midea","model":"M-Thermal Nature 8 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.2,"modMaxKw":8.5},{"id":"midea_nature_12","brand":"Midea","model":"M-Thermal Nature 12 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.0,"modMaxKw":12.0},{"id":"midea_nature_16","brand":"Midea","model":"M-Thermal Nature 16 kW (R290)","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.8,"modMaxKw":16.0},{"id":"midea_split_8","brand":"Midea","model":"M-Thermal Split 8 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":8.0,"modMinKw":2.4,"modMaxKw":8.2},{"id":"midea_split_10","brand":"Midea","model":"M-Thermal Split 10 kW (R32)","wpTyp":"LWWP","kaeltemittel":"R32","nennKw":10.0,"modMinKw":2.8,"modMaxKw":10.0},{"id":"nibe_s2125_8","brand":"NIBE","model":"S2125-8","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":1.8,"modMaxKw":6.6},{"id":"nibe_s2125_12","brand":"NIBE","model":"S2125-12","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.4,"modMaxKw":9.5},{"id":"nibe_f2120_12","brand":"NIBE","model":"F2120-8 / 12","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":10.0,"modMinKw":2.5,"modMaxKw":10.0},{"id":"nibe_s1155_6","brand":"NIBE","model":"S1155-6 / S1255-6 (Sole)","wpTyp":"SWWP","kaeltemittel":"R407C","nennKw":6.0,"modMinKw":1.5,"modMaxKw":6.0},{"id":"nibe_s1155_12","brand":"NIBE","model":"S1155-12 / S1255-12 (Sole)","wpTyp":"SWWP","kaeltemittel":"R407C","nennKw":12.0,"modMinKw":3.0,"modMaxKw":12.0},{"id":"nibe_s1156_8","brand":"NIBE","model":"S1156-8 / S1256-8 (Sole)","wpTyp":"SWWP","kaeltemittel":"R454B","nennKw":8.0,"modMinKw":1.5,"modMaxKw":8.0},{"id":"stiebel_wpla_05","brand":"Stiebel Eltron","model":"WPL-A 05 HK 230 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":5.0,"modMinKw":1.9,"modMaxKw":5.3},{"id":"stiebel_wpla_07","brand":"Stiebel Eltron","model":"WPL-A 07 HK 230 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":7.0,"modMinKw":2.1,"modMaxKw":7.0},{"id":"stiebel_wpla_10","brand":"Stiebel Eltron","model":"WPL-A 10 HK 230 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":10.0,"modMinKw":3.0,"modMaxKw":10.0},{"id":"stiebel_wpla_13","brand":"Stiebel Eltron","model":"WPL-A 13 HK 400 Plus","wpTyp":"LWWP","kaeltemittel":"R454C","nennKw":13.0,"modMinKw":3.6,"modMaxKw":13.0},{"id":"lg_therma_v_7","brand":"LG","model":"Therma V R290 Monobloc 7 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":7.0,"modMinKw":2.0,"modMaxKw":7.0},{"id":"lg_therma_v_9","brand":"LG","model":"Therma V R290 Monobloc 9 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":9.0,"modMinKw":2.2,"modMaxKw":9.0},{"id":"lg_therma_v_12","brand":"LG","model":"Therma V R290 Monobloc 12 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.8,"modMaxKw":12.0},{"id":"lg_therma_v_14","brand":"LG","model":"Therma V R290 Monobloc 14 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":14.0,"modMinKw":3.2,"modMaxKw":14.0},{"id":"lg_therma_v_16","brand":"LG","model":"Therma V R290 Monobloc 16 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.6,"modMaxKw":16.0},{"id":"samsung_ehs_5","brand":"Samsung","model":"EHS Mono R290 5 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":5.0,"modMinKw":1.7,"modMaxKw":5.0},{"id":"samsung_ehs_8","brand":"Samsung","model":"EHS Mono R290 8 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.2,"modMaxKw":8.0},{"id":"samsung_ehs_12","brand":"Samsung","model":"EHS Mono R290 12 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":3.0,"modMaxKw":12.0},{"id":"samsung_ehs_16","brand":"Samsung","model":"EHS Mono R290 16 kW","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":16.0,"modMinKw":3.8,"modMaxKw":16.0},{"id":"ovum_ac208p","brand":"Ovum","model":"AC208P","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":1.8,"modMaxKw":8.0},{"id":"ovum_ac312p","brand":"Ovum","model":"AC312P","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":12.0,"modMinKw":2.5,"modMaxKw":12.0},{"id":"ovum_ac417p","brand":"Ovum","model":"AC417P","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":17.0,"modMinKw":3.5,"modMaxKw":17.0},{"id":"weishaupt_wab_8","brand":"Weishaupt","model":"Aeroblock WAB 8","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.0},{"id":"weishaupt_wab_11","brand":"Weishaupt","model":"Aeroblock WAB 11","wpTyp":"LWWP","kaeltemittel":"R290","nennKw":11.0,"modMinKw":2.8,"modMaxKw":11.0},{"id":"weishaupt_wbb_12","brand":"Weishaupt","model":"Biblock WBB 12","wpTyp":"LWWP","kaeltemittel":"R410A","nennKw":12.0,"modMinKw":3.0,"modMaxKw":10.0},{"id":"weishaupt_wgb_8","brand":"Weishaupt","model":"Geoblock WGB 8 (Sole)","wpTyp":"SWWP","kaeltemittel":"R410A","nennKw":8.0,"modMinKw":2.0,"modMaxKw":8.0}];
 
       const PRESET_FORUMS = [
         "Photovoltaikforum",
@@ -2824,6 +3371,11 @@ log('WP-Statistik Link: ' + link);</pre>
         wpModels: FALLBACK_WP_MODELS.slice(),
         selectedPresetId: "",
         ibnTouched: false,
+        fieldPreset: "standard",
+        visibleFields: { ...FIELD_PRESETS.standard },
+        accState: { period: true, stamm: true, mess: true, archStats: true, archViz: true },
+        extraFiltersOpen: false,
+        vizMode: (typeof window !== "undefined" && window.innerWidth >= 1020) ? "both" : "explorer",
         editingId: null,
         editingEntry: null,
 
@@ -3429,6 +3981,228 @@ log('WP-Statistik Link: ' + link);</pre>
         updateGenerator();
       }
 
+
+      function setAccordionOpen(key, open) {
+        state.accState[key] = Boolean(open);
+        const map = {
+          period: ["panelPeriod", "btnAccPeriod"],
+          stamm: ["panelStamm", "btnAccStamm"],
+          mess: ["panelMess", "btnAccMess"],
+          archStats: ["panelArchStats", "btnAccArchStats"],
+          archViz: ["panelArchViz", "btnAccArchViz"]
+        };
+        const pair = map[key];
+        if (!pair) return;
+        const panel = $(pair[0]);
+        const btn = $(pair[1]);
+        if (panel) panel.classList.toggle("is-open", state.accState[key]);
+        if (btn) btn.setAttribute("aria-expanded", String(state.accState[key]));
+        if (key === "archViz" && state.accState[key] && state.activeTab === "archive") {
+          setTimeout(() => renderScatterPlot(), 30);
+        }
+      }
+
+      function toggleAccordion(key) {
+        setAccordionOpen(key, !state.accState[key]);
+      }
+
+      function detectMatchingFieldPreset() {
+        for (const pName of ["minimal", "standard", "all"]) {
+          const ref = FIELD_PRESETS[pName];
+          if (ALL_OPT_FIELD_GROUPS.every(g => Boolean(state.visibleFields[g]) === Boolean(ref[g]))) {
+            return pName;
+          }
+        }
+        return "custom";
+      }
+
+      function saveFieldPrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEY_FIELD_PREFS, JSON.stringify({
+            preset: state.fieldPreset,
+            visible: state.visibleFields
+          }));
+        } catch (e) {}
+      }
+
+      function applyFieldVisibility() {
+        document.querySelectorAll("[data-fgroup]").forEach(el => {
+          const grp = el.dataset.fgroup;
+          el.classList.toggle("hidden", !state.visibleFields[grp]);
+        });
+        document.querySelectorAll("[data-ftoggle]").forEach(cb => {
+          cb.checked = Boolean(state.visibleFields[cb.dataset.ftoggle]);
+        });
+        document.querySelectorAll("[data-fpreset]").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.fpreset === state.fieldPreset);
+        });
+        const anyGridVisible = ["aussenTemp", "minMaxAt", "vlRl", "raumTemp", "takteAbt"].some(g => state.visibleFields[g])
+          || (!$("wrapQuellTemp").classList.contains("hidden"));
+        $("wrapOptMetricsGrid").classList.toggle("hidden", !anyGridVisible);
+
+        const activeCount = ALL_OPT_FIELD_GROUPS.filter(g => state.visibleFields[g]).length;
+        $("btnToggleFieldCfg").textContent = `⚙️ Felder (${activeCount}/${ALL_OPT_FIELD_GROUPS.length})`;
+      }
+
+      function setFieldPreset(preset, persist = true) {
+        if (!FIELD_PRESETS[preset]) return;
+        state.fieldPreset = preset;
+        state.visibleFields = { ...FIELD_PRESETS[preset] };
+        applyFieldVisibility();
+        if (persist) saveFieldPrefs();
+        updateGenerator();
+      }
+
+      function toggleFieldGroup(grp, isVisible, persist = true) {
+        if (!ALL_OPT_FIELD_GROUPS.includes(grp)) return;
+        state.visibleFields[grp] = Boolean(isVisible);
+        state.fieldPreset = detectMatchingFieldPreset();
+        applyFieldVisibility();
+        if (persist) saveFieldPrefs();
+        updateGenerator();
+      }
+
+      function loadFieldPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_FIELD_PREFS);
+          if (!raw) {
+            applyFieldVisibility();
+            return;
+          }
+          const obj = JSON.parse(raw);
+          if (obj && obj.visible && typeof obj.visible === "object") {
+            ALL_OPT_FIELD_GROUPS.forEach(g => {
+              if (typeof obj.visible[g] === "boolean") state.visibleFields[g] = obj.visible[g];
+            });
+            state.fieldPreset = detectMatchingFieldPreset();
+          } else if (obj && FIELD_PRESETS[obj.preset]) {
+            state.fieldPreset = obj.preset;
+            state.visibleFields = { ...FIELD_PRESETS[obj.preset] };
+          }
+        } catch (e) {}
+        applyFieldVisibility();
+      }
+
+      function unhideGroups(groups) {
+        let changed = false;
+        groups.forEach(g => {
+          if (ALL_OPT_FIELD_GROUPS.includes(g) && !state.visibleFields[g]) {
+            state.visibleFields[g] = true;
+            changed = true;
+          }
+        });
+        if (changed) {
+          state.fieldPreset = detectMatchingFieldPreset();
+          applyFieldVisibility();
+        }
+      }
+
+      function hasSavedStammData() {
+        return Boolean(
+          $("inNickname").value.trim() ||
+          $("inWpModell").value.trim() ||
+          $("inFlaeche").value.trim()
+        );
+      }
+
+      function applyReturningUserCollapse() {
+        if (state.editingId) return;
+        if (hasSavedStammData()) {
+          setAccordionOpen("period", false);
+          setAccordionOpen("stamm", false);
+          setAccordionOpen("mess", true);
+        } else {
+          setAccordionOpen("period", true);
+          setAccordionOpen("stamm", true);
+          setAccordionOpen("mess", true);
+        }
+      }
+
+      function updateAccordionSummaries(d) {
+        // 1. Typ & Zeitraum
+        $("sumPeriod").textContent = `${d.typ} · ${d.periodDisplay}`;
+
+        // 2. Stammdaten
+        const stammParts = [
+          d.nicknameRaw || null,
+          $("inWpModell").value.trim() || null,
+          d.flaeche !== null ? `${fmtIntOrDec(d.flaeche)} m²` : null
+        ].filter(Boolean);
+        const stEl = $("sumStamm");
+        stEl.textContent = stammParts.length ? stammParts.join(" · ") : "Noch nicht ausgefüllt";
+        stEl.classList.toggle("is-accent", stammParts.length > 0);
+
+        // 3. Messwerte
+        const mEl = $("sumMess");
+        if (d.stromGesamt !== null || d.waermeGesamt !== null) {
+          const azTxt = d.azGesamt !== null ? ` · AZ ${fmtNum(d.azGesamt, 2)}` : "";
+          mEl.textContent = `${fmtIntOrDec(d.stromGesamt)} → ${fmtIntOrDec(d.waermeGesamt)} kWh${azTxt}`;
+          mEl.classList.add("is-accent");
+        } else {
+          mEl.textContent = "Noch leer";
+          mEl.classList.remove("is-accent");
+        }
+
+        // Mess-Setup Strip
+        $("stripModePill").textContent = state.inputMode === "total" ? "Nur Gesamtwerte" : "Getrennt (Heizen + WW)";
+        const uPill = $("stripUmweltPill");
+        uPill.textContent = state.umweltertragMode ? "Umweltertrag (+Strom)" : "Gesamtwärme";
+        uPill.classList.toggle("umwelt-active", state.umweltertragMode);
+
+        // Mobile Sticky Bottom Bar
+        $("mobAzBadge").textContent = d.azGesamt !== null ? `${d.typ} ${fmtNum(d.azGesamt, 2)}` : `${d.typ} –`;
+        $("mobEnergyTxt").textContent = (d.stromGesamt !== null || d.waermeGesamt !== null)
+          ? `${fmtIntOrDec(d.stromGesamt)} → ${fmtIntOrDec(d.waermeGesamt)} kWh`
+          : "Messwerte eintragen…";
+      }
+
+      function updateMobileBarVisibility() {
+        const bar = $("mobilePreviewBar");
+        if (!bar) return;
+        const onGen = state.activeTab === "generator";
+        let previewInView = false;
+        if (onGen && $("previewColumn")) {
+          const rect = $("previewColumn").getBoundingClientRect();
+          previewInView = rect.top < window.innerHeight - 140;
+        }
+        const show = onGen && !previewInView;
+        bar.classList.toggle("is-visible", show);
+        document.body.classList.toggle("has-mobile-bar", show);
+      }
+
+      function setArchiveVizMode(mode) {
+        state.vizMode = ["explorer", "map", "both"].includes(mode) ? mode : "explorer";
+        const grid = $("archVizGrid");
+        const expPane = $("vizExplorerPane");
+        const mapPane = $("vizMapPane");
+        if (grid) grid.classList.toggle("mode-both", state.vizMode === "both");
+        if (expPane) expPane.classList.toggle("hidden", state.vizMode === "map");
+        if (mapPane) mapPane.classList.toggle("hidden", state.vizMode === "explorer");
+        document.querySelectorAll(".viz-mode-btn[data-vizmode]").forEach(b => {
+          b.classList.toggle("active", b.dataset.vizmode === state.vizMode);
+        });
+        if (state.vizMode !== "map" && state.activeTab === "archive") {
+          setTimeout(() => renderScatterPlot(), 20);
+        }
+      }
+
+      function updateExtraFilterBadge() {
+        let cnt = 0;
+        if ($("fltWpTyp").value !== "ALL") cnt++;
+        if ($("fltVerteilung").value !== "ALL") cnt++;
+        if ($("fltMessung").value !== "ALL") cnt++;
+        if ($("fltForum").value !== "ALL") cnt++;
+        if (state.onlyNoZuh) cnt++;
+        if (!state.syncTable) cnt++;
+        const badge = $("extraFilterBadge");
+        if (badge) badge.textContent = cnt > 0 ? `(${cnt} aktiv)` : "";
+        const btn = $("btnToggleExtraFilters");
+        if (btn) {
+          btn.classList.toggle("btn-primary-soft", cnt > 0);
+          btn.classList.toggle("btn-secondary", cnt === 0);
+        }
+      }
+
       const STAMM_FIELDS = [
         ["inNickname", "nickname"],
         ["inWohngegend", "wohngegend"],
@@ -3448,6 +4222,7 @@ log('WP-Statistik Link: ' + link);</pre>
         const showSource = wp === "SWWP" || wp === "WWWP";
         if ($("wrapQuelleStamm")) $("wrapQuelleStamm").classList.toggle("hidden", !showSource);
         if ($("wrapQuellTemp")) $("wrapQuellTemp").classList.toggle("hidden", !showSource);
+        applyFieldVisibility();
       }
 
       function computeCarnotEta({ typ, wpTyp, azHeizen, azGesamt, aussenTemp, quellTemp, vlTemp }) {
@@ -3594,23 +4369,24 @@ log('WP-Statistik Link: ' + link);</pre>
         const spezWaerme = (waermeGesamt !== null && flaeche !== null && flaeche > 0)
           ? roundTo(waermeGesamt / flaeche, 1) : null;
 
-        const aussenTemp = parseNum($("inAussenTemp").value);
-        const minAt = parseNum($("inMinAt").value);
-        const maxAt = parseNum($("inMaxAt").value);
-        const vlTemp = parseNum($("inVlTemp").value);
-        const rlTemp = parseNum($("inRlTemp").value);
+        const vf = state.visibleFields;
+        const aussenTemp = vf.aussenTemp ? parseNum($("inAussenTemp").value) : null;
+        const minAt = vf.minMaxAt ? parseNum($("inMinAt").value) : null;
+        const maxAt = vf.minMaxAt ? parseNum($("inMaxAt").value) : null;
+        const vlTemp = vf.vlRl ? parseNum($("inVlTemp").value) : null;
+        const rlTemp = vf.vlRl ? parseNum($("inRlTemp").value) : null;
         const deltaT = (vlTemp !== null && rlTemp !== null) ? roundTo(vlTemp - rlTemp, 1) : null;
-        const raumTemp = parseNum($("inRaumTemp").value);
+        const raumTemp = vf.raumTemp ? parseNum($("inRaumTemp").value) : null;
         const quellTemp = isBrineOrWater ? parseNum($("inQuellTemp").value) : null;
         const carnotEta = computeCarnotEta({ typ, wpTyp, azHeizen, azGesamt, aussenTemp, quellTemp, vlTemp });
-        const takte = parseNum($("inTakte").value);
-        const abtauungen = parseNum($("inAbtauungen").value);
+        const takte = vf.takteAbt ? parseNum($("inTakte").value) : null;
+        const abtauungen = vf.takteAbt ? parseNum($("inAbtauungen").value) : null;
 
-        const zuhChecked = Array.from(document.querySelectorAll("#zuheizungGroup input:checked")).map(i => i.value);
+        const zuhChecked = vf.zuheizung ? Array.from(document.querySelectorAll("#zuheizungGroup input:checked")).map(i => i.value) : [];
         const zuheizung = zuhChecked.length ? zuhChecked.join(", ") : "Keine";
-        const zuheizungHinweis = $("inZuheizungHinweis").value.trim();
+        const zuheizungHinweis = vf.zuheizung ? $("inZuheizungHinweis").value.trim() : "";
         const hasZuheizung = zuhChecked.length > 0 || zuheizungHinweis !== "";
-        const kommentar = $("inKommentar").value.trim();
+        const kommentar = vf.kommentar ? $("inKommentar").value.trim() : "";
 
         return {
           typ, zeitraum, periodDisplay, inputMode: state.inputMode,
@@ -3945,6 +4721,7 @@ log('WP-Statistik Link: ' + link);</pre>
           deltaBadge.classList.add("hidden");
         }
         renderCard(d);
+        updateAccordionSummaries(d);
         refreshStammLinkBoxIfOpen();
       }
 
@@ -3977,12 +4754,15 @@ log('WP-Statistik Link: ' + link);</pre>
         }
       }
 
-      function setInputMode(mode) {
+      function setInputMode(mode, persist = true) {
         state.inputMode = mode === "total" ? "total" : "split";
         $("btnModeSplit").classList.toggle("active", state.inputMode === "split");
         $("btnModeTotal").classList.toggle("active", state.inputMode === "total");
         $("wrapSplitInputs").classList.toggle("hidden", state.inputMode === "total");
         $("wrapTotalInputs").classList.toggle("hidden", state.inputMode !== "total");
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY_INPUT_MODE, state.inputMode); } catch (e) {}
+        }
         updateGenerator();
       }
 
@@ -4030,7 +4810,9 @@ log('WP-Statistik Link: ' + link);</pre>
         zuheizung: "zuheizung", zuheizunghinweis: "zuheizungHinweis",
         kommentar: "kommentar", notiz: "kommentar",
         modus: "inputMode", inputmode: "inputMode", erfassung: "inputMode",
-        umwelt: "umweltertrag", umweltertrag: "umweltertrag"
+        umwelt: "umweltertrag", umweltertrag: "umweltertrag",
+        view: "fieldView", ansicht: "fieldView",
+        hide: "hideFields", ausblenden: "hideFields"
       };
 
       const NUM_FIELD_MAP = {
@@ -4162,6 +4944,40 @@ log('WP-Statistik Link: ' + link);</pre>
           applied++;
         }
 
+        // Ansicht / Feldauswahl aus Stammdaten-Link anwenden
+        if (norm.fieldView) {
+          const vLow = norm.fieldView.toLowerCase();
+          if (FIELD_PRESETS[vLow]) {
+            setFieldPreset(vLow, true);
+            applied++;
+          } else if (vLow === "custom" && norm.hideFields !== undefined) {
+            const hideSet = new Set(norm.hideFields.split(/[,;]+/).map(s => s.trim()).filter(Boolean));
+            ALL_OPT_FIELD_GROUPS.forEach(g => { state.visibleFields[g] = !hideSet.has(g); });
+            state.fieldPreset = detectMatchingFieldPreset();
+            applyFieldVisibility();
+            saveFieldPrefs();
+            applied++;
+          }
+        } else if (norm.hideFields) {
+          const hideSet = new Set(norm.hideFields.split(/[,;]+/).map(s => s.trim()).filter(Boolean));
+          ALL_OPT_FIELD_GROUPS.forEach(g => { state.visibleFields[g] = !hideSet.has(g); });
+          state.fieldPreset = detectMatchingFieldPreset();
+          applyFieldVisibility();
+          saveFieldPrefs();
+          applied++;
+        }
+
+        // Falls konkrete Messwerte per Magischem Link importiert wurden, zugehoerige Felder automatisch einblenden
+        const toReveal = [];
+        if (norm.aussenTemp !== undefined) toReveal.push("aussenTemp");
+        if (norm.minAt !== undefined || norm.maxAt !== undefined) toReveal.push("minMaxAt");
+        if (norm.vlTemp !== undefined || norm.rlTemp !== undefined) toReveal.push("vlRl");
+        if (norm.raumTemp !== undefined) toReveal.push("raumTemp");
+        if (norm.takte !== undefined || norm.abtauungen !== undefined) toReveal.push("takteAbt");
+        if (norm.zuheizung !== undefined || norm.zuheizungHinweis !== undefined) toReveal.push("zuheizung");
+        if (norm.kommentar !== undefined) toReveal.push("kommentar");
+        if (toReveal.length) unhideGroups(toReveal);
+
         updateGenerator();
         return { applied, ignored };
       }
@@ -4275,6 +5091,15 @@ log('WP-Statistik Link: ' + link);</pre>
         if (ibn) params.set("ibn", ibn);
         if (state.inputMode === "total") params.set("modus", "total");
         if (state.umweltertragMode) params.set("umwelt", "1");
+        if (state.fieldPreset === "minimal" || state.fieldPreset === "all") {
+          params.set("view", state.fieldPreset);
+        } else if (state.fieldPreset === "custom") {
+          const hiddenList = ALL_OPT_FIELD_GROUPS.filter(g => !state.visibleFields[g]);
+          if (hiddenList.length) {
+            params.set("view", "custom");
+            params.set("hide", hiddenList.join(","));
+          }
+        }
 
         return {
           query: `?${params.toString()}`,
@@ -4613,6 +5438,20 @@ log('WP-Statistik Link: ' + link);</pre>
         $("inZuheizungHinweis").value = entry.zuheizungHinweis || "";
         $("inKommentar").value = entry.kommentar || "";
         $("inPin").value = "";
+
+        const editReveal = [];
+        if (entry.aussenTempNum !== null) editReveal.push("aussenTemp");
+        if (entry.minAtNum !== null || entry.maxAtNum !== null) editReveal.push("minMaxAt");
+        if (entry.vlTempNum !== null || entry.rlTempNum !== null) editReveal.push("vlRl");
+        if (entry.raumTempNum !== null) editReveal.push("raumTemp");
+        if (entry.takteNum !== null || entry.abtauungenNum !== null) editReveal.push("takteAbt");
+        if ((entry.zuheizung && entry.zuheizung !== "Keine") || entry.zuheizungHinweis) editReveal.push("zuheizung");
+        if (entry.kommentar) editReveal.push("kommentar");
+        if (editReveal.length) unhideGroups(editReveal);
+
+        setAccordionOpen("period", true);
+        setAccordionOpen("stamm", true);
+        setAccordionOpen("mess", true);
 
         $("editModeDesc").textContent = `${entry.typ} ${formatPeriodDisplay(entry.typ, entry.zeitraum)} von ${entry.nickname || "Anonym"} (${entry.wpModell || "WP"})`;
         $("editModeBanner").classList.remove("hidden");
@@ -5255,7 +6094,7 @@ log('WP-Statistik Link: ' + link);</pre>
         const compBar = $("wpTypCompareBar");
         if (!grid || !compBar) return;
 
-        $("statsSelectionInfo").textContent = `Basis: ${rows.length} gefilterte Einträge`;
+        $("statsSelectionInfo").textContent = `Basis: ${rows.length} Einträge`;
 
         const validAz = rows.map(r => r.azGesamtNum).filter(v => v !== null && v > 0).sort((a, b) => a - b);
         const anlagenSchnitt = validAz.length ? validAz.reduce((s, v) => s + v, 0) / validAz.length : null;
@@ -5284,6 +6123,12 @@ log('WP-Statistik Link: ' + link);</pre>
 
         const etaArr = rows.map(r => r.carnotEtaNum).filter(v => v !== null && v > 0);
         const avgEta = etaArr.length ? etaArr.reduce((s, v) => s + v, 0) / etaArr.length : null;
+
+        if ($("sumArchStats")) {
+          $("sumArchStats").textContent = validAz.length
+            ? `Ø AZ ${fmtNum(anlagenSchnitt, 2)} · Median ${fmtNum(medianAz, 2)} · ${rows.length} Einträge`
+            : `${rows.length} Einträge`;
+        }
 
         grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(150px, 1fr))";
         grid.innerHTML = `
@@ -5374,6 +6219,7 @@ log('WP-Statistik Link: ' + link);</pre>
         renderDachMap(mapEntries);
 
         syncQuickFilterChipsUI();
+        updateExtraFilterBadge();
         renderArchiveExtendedStats(state.chartEntries);
 
         $("unsyncNotice").classList.toggle("hidden", state.syncTable);
@@ -5873,7 +6719,11 @@ log('WP-Statistik Link: ' + link);</pre>
         $("tabBtnArchive").classList.toggle("active", tab === "archive");
         $("viewGenerator").classList.toggle("hidden", tab !== "generator");
         $("viewArchive").classList.toggle("hidden", tab !== "archive");
-        if (tab === "archive") setTimeout(() => renderScatterPlot(), 30);
+        updateMobileBarVisibility();
+        if (tab === "archive") {
+          setArchiveVizMode(state.vizMode);
+          setTimeout(() => renderScatterPlot(), 30);
+        }
       }
 
       $("tabBtnGenerator").addEventListener("click", () => switchTab("generator"));
@@ -5881,13 +6731,98 @@ log('WP-Statistik Link: ' + link);</pre>
       $("btnCloseUrlBanner").addEventListener("click", () => $("urlImportBanner").classList.add("hidden"));
       $("btnCancelEdit").addEventListener("click", exitEditMode);
 
-      // Smart-Home Accordion & Sub-Tabs
-      $("btnToggleSmartHome").addEventListener("click", () => {
-        const body = $("smartHomeBody");
-        const isOpen = !body.classList.contains("hidden");
-        body.classList.toggle("hidden", isOpen);
-        $("btnToggleSmartHome").setAttribute("aria-expanded", String(!isOpen));
+      // Smart-Home Import Modal
+      function openImportModal() {
+        $("importModal").classList.remove("hidden");
+        setTimeout(() => $("inSmartImport").focus(), 40);
+      }
+      function closeImportModal() {
+        $("importModal").classList.add("hidden");
+      }
+      $("btnOpenImportModal").addEventListener("click", openImportModal);
+      $("btnCloseImportModal").addEventListener("click", closeImportModal);
+      $("btnCloseImportModalFooter").addEventListener("click", closeImportModal);
+      $("importModal").addEventListener("click", ev => { if (ev.target === $("importModal")) closeImportModal(); });
+
+      // Auf- und Zuklappbare Bereiche (Generator & Archiv)
+      [
+        ["btnAccPeriod", "period"],
+        ["btnAccStamm", "stamm"],
+        ["btnAccMess", "mess"],
+        ["btnAccArchStats", "archStats"],
+        ["btnAccArchViz", "archViz"]
+      ].forEach(([btnId, key]) => {
+        const el = $(btnId);
+        if (!el) return;
+        el.addEventListener("click", ev => {
+          if (ev.target.closest("button, select, input")) return;
+          toggleAccordion(key);
+        });
+        el.addEventListener("keydown", ev => {
+          if (ev.target !== el) return;
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            toggleAccordion(key);
+          }
+        });
       });
+
+      // Feldauswahl-Drawer & Presets
+      $("btnToggleFieldCfg").addEventListener("click", ev => {
+        ev.stopPropagation();
+        if (!state.accState.mess) setAccordionOpen("mess", true);
+        const box = $("fieldConfigBox");
+        const open = box.classList.contains("hidden");
+        box.classList.toggle("hidden", !open);
+        $("btnToggleFieldCfg").setAttribute("aria-expanded", String(open));
+      });
+      document.querySelectorAll("[data-fpreset]").forEach(btn => {
+        btn.addEventListener("click", () => setFieldPreset(btn.dataset.fpreset, true));
+      });
+      document.querySelectorAll("[data-ftoggle]").forEach(cb => {
+        cb.addEventListener("change", () => toggleFieldGroup(cb.dataset.ftoggle, cb.checked, true));
+      });
+
+      // Mess-Setup Quick-Jump & Info-Popovers
+      $("btnJumpToSetup").addEventListener("click", () => {
+        setAccordionOpen("stamm", true);
+        setTimeout(() => $("stammSetupBox").scrollIntoView({ behavior: "smooth", block: "center" }), 40);
+      });
+      function bindInfoPopover(btnId, popId) {
+        const b = $(btnId), p = $(popId);
+        if (!b || !p) return;
+        b.addEventListener("click", ev => {
+          ev.stopPropagation();
+          const willOpen = p.classList.contains("hidden");
+          p.classList.toggle("hidden", !willOpen);
+          b.classList.toggle("active", willOpen);
+          b.setAttribute("aria-expanded", String(willOpen));
+        });
+      }
+      bindInfoPopover("btnInfoUmwelt", "popInfoUmwelt");
+      bindInfoPopover("btnInfoPin", "popInfoPin");
+      bindInfoPopover("btnToggleAzLegend", "azLegendPopover");
+
+      // Archiv Zusatzfilter-Drawer & Visualisierungs-Umschalter
+      $("btnToggleExtraFilters").addEventListener("click", () => {
+        state.extraFiltersOpen = !state.extraFiltersOpen;
+        $("extraFiltersDrawer").classList.toggle("hidden", !state.extraFiltersOpen);
+        $("btnToggleExtraFilters").setAttribute("aria-expanded", String(state.extraFiltersOpen));
+      });
+      document.querySelectorAll(".viz-mode-btn[data-vizmode]").forEach(btn => {
+        btn.addEventListener("click", ev => {
+          ev.stopPropagation();
+          if (!state.accState.archViz) setAccordionOpen("archViz", true);
+          setArchiveVizMode(btn.dataset.vizmode);
+        });
+      });
+
+      // Mobile Sticky Bar
+      $("btnMobJumpPreview").addEventListener("click", () => {
+        $("previewColumn").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      window.addEventListener("scroll", updateMobileBarVisibility, { passive: true });
+      window.addEventListener("resize", updateMobileBarVisibility);
 
       document.querySelectorAll(".sub-tab-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -5919,6 +6854,8 @@ log('WP-Statistik Link: ' + link);</pre>
         const res = applyImportedObject(parseSmartHomeInput($("inSmartImport").value));
         if (res.applied > 0) {
           const extra = res.ignored.length ? ` (ignoriert: ${res.ignored.join(", ")})` : "";
+          closeImportModal();
+          setAccordionOpen("mess", true);
           showToast(`${res.applied} Feld(er) übernommen${extra}`, "success");
         } else {
           showToast("Keine gültigen Schlüssel-Wert-Paare erkannt.", "warn");
@@ -5943,13 +6880,13 @@ log('WP-Statistik Link: ' + link);</pre>
       $("btnModeTotal").addEventListener("click", () => setInputMode("total"));
       $("btnCardThemeDark").addEventListener("click", () => setCardTheme("dark"));
       $("btnCardThemeLight").addEventListener("click", () => setCardTheme("light"));
-      $("btnStammLink").addEventListener("click", activateStammLink);
+      $("btnStammLink").addEventListener("click", ev => { ev.stopPropagation(); activateStammLink(); });
       $("btnCopyStammLinkAgain").addEventListener("click", () => {
         const val = $("inStammLinkPreview").value.trim();
         if (val) copyToClipboard(val, "Stammdaten-Link kopiert!");
       });
       $("btnCloseStammLinkBox").addEventListener("click", () => $("stammLinkBox").classList.add("hidden"));
-      $("btnResetStamm").addEventListener("click", resetStamm);
+      $("btnResetStamm").addEventListener("click", ev => { ev.stopPropagation(); resetStamm(); });
 
       $("forumChipsContainer").addEventListener("click", ev => {
         const chip = ev.target.closest(".forum-chip[data-forum]");
@@ -5965,7 +6902,7 @@ log('WP-Statistik Link: ' + link);</pre>
       $("inForumCustom").addEventListener("input", () => { saveStamm(); updateGenerator(); });
 
       document.querySelectorAll("#viewGenerator input, #viewGenerator select").forEach(el => {
-        if (["inSmartImport", "inPin", "inForumCustom", "inDateWAZYear", "inDateWAZWeek", "inDateGAZ", "inStammLinkPreview"].includes(el.id)) return;
+        if (el.hasAttribute("data-ftoggle") || ["inSmartImport", "inPin", "inForumCustom", "inDateWAZYear", "inDateWAZWeek", "inDateGAZ", "inStammLinkPreview"].includes(el.id)) return;
         const handler = () => {
           if (STAMM_FIELDS.some(([id]) => id === el.id)) saveStamm();
           updateGenerator();
@@ -6280,7 +7217,7 @@ log('WP-Statistik Link: ' + link);</pre>
       function buildWebDiagnostics() {
         const d = collectFormData();
         return [
-          "Version: v1.5.5 (Web-Tool)",
+          "Version: v1.6.0 (Web-Tool)",
           `Tab: ${state.activeTab} | Design: UI=${state.uiTheme}, Karte=${state.cardTheme}`,
           `Generator: ${d.typ} (${d.zeitraum || "–"}) | Modus: ${d.inputMode} | Umweltertrag: ${state.umweltertragMode ? "ja" : "nein"}`,
           `Anlage: ${d.wpTyp} | Messung: ${d.messmethodeKey} | AZ=${fmtNum(d.azGesamt, 2)}`,
@@ -6305,7 +7242,7 @@ log('WP-Statistik Link: ' + link);</pre>
           const payload = {
             action: "feedback",
             source: "Web-Tool",
-            version: "1.5.5",
+            version: "1.6.0",
             category: $("selReportCategory").value || "Sonstiges",
             nickname: $("inNickname").value.trim(),
             contact: $("inReportContact").value.trim(),
@@ -6355,6 +7292,11 @@ log('WP-Statistik Link: ' + link);</pre>
       initDefaultDates();
       renderWpPresetDropdown();
       loadStamm();
+      loadFieldPrefs();
+      try {
+        const savedInputMode = localStorage.getItem(STORAGE_KEY_INPUT_MODE);
+        if (savedInputMode === "total" || savedInputMode === "split") setInputMode(savedInputMode, false);
+      } catch (e) {}
       try {
         const savedUmwelt = localStorage.getItem(STORAGE_KEY_UMWELT);
         setUmweltertragMode(savedUmwelt === "1", false);
@@ -6380,7 +7322,10 @@ log('WP-Statistik Link: ' + link);</pre>
       }
       syncSourceFieldsVisibility();
       importFromUrl();
+      applyReturningUserCollapse();
+      setArchiveVizMode(state.vizMode);
       updateGenerator();
+      updateMobileBarVisibility();
       loadLiveWpModels();
       loadArchive(true);
     })();
