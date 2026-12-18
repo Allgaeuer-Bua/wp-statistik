@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WP-Statistik &amp; Community-Archiv (v1.6.0)</title>
+  <title>WP-Statistik &amp; Community-Archiv (v1.6.1)</title>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=__onTurnstileReady" async defer></script>
   <style>
     /* ==========================================================================
        1. DESIGN TOKENS & BASIS-LAYOUT
@@ -2284,6 +2285,32 @@
     :root[data-theme="dark"] .f-chip:has(input:checked) { color: #93c5fd; }
     :root[data-theme="dark"] .preset-pills { background: #0f172a; border-color: #334155; }
 
+
+    /* Cloudflare Turnstile Spamschutz-Box */
+    .turnstile-box {
+      margin-top: 0.72rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.38rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .turnstile-box.needs-check {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+    .turnstile-widget {
+      width: 100%;
+      min-height: 65px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
   </style>
 </head>
 <body>
@@ -2298,7 +2325,7 @@
         <div>
           <div class="brand-title-row">
             <h1>WP-Statistik &amp; Community-Archiv</h1>
-            <span class="version-badge">v1.6.0</span>
+            <span class="version-badge">v1.6.1</span>
           </div>
           <p class="brand-sub">Einheitliche TAZ · WAZ · MAZ · JAZ · PAZ · GAZ Karten, Foren-Tabellen &amp; Vergleichsarchiv</p>
         </div>
@@ -2762,6 +2789,12 @@
               </div>
             </div>
 
+            <!-- Cloudflare Turnstile Spamschutz (nur für neue Archiv-Einträge) -->
+            <div id="turnstileBox" class="turnstile-box">
+              <div id="turnstileWidget" class="turnstile-widget"></div>
+              <div id="turnstileStatus" class="field-hint">🛡️ Spamschutz wird geladen…</div>
+            </div>
+
             <div class="export-actions">
               <button type="button" id="btnSubmitArchive" class="btn btn-success btn-archive-main">
                 ☁️ Ins Community-Archiv eintragen
@@ -3046,7 +3079,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>WP-Statistik &amp; Community-Archiv v1.6.0 · Forenübergreifendes Community-Tool</span>
+    <span>WP-Statistik &amp; Community-Archiv v1.6.1 · Forenübergreifendes Community-Tool</span>
     <span>
       <button type="button" id="btnFooterReport" class="footer-report-link">🐛 Problem oder Wunsch melden</button>
       &nbsp;·&nbsp;allgaeuer-bua.github.io/wp-statistik
@@ -3293,6 +3326,7 @@ log('WP-Statistik Link: ' + link);</pre>
          ====================================================================== */
       const API_URL = "https://script.google.com/macros/s/AKfycbxtO2_vKIAWossNfT6zdp_YQBHUEYar7o39sYO7LpUaxTKEpoU11QDQrb4IhcvmziY/exec";
       const PUBLIC_TOOL_URL = "https://allgaeuer-bua.github.io/wp-statistik/";
+      const TURNSTILE_SITE_KEY = "0x4AAAAAAG2pMizSmTtR6TdW";
 
       const STORAGE_KEY_STAMM = "wp_stats_stammdaten_v15";
       const STORAGE_KEY_STAMM_LEGACY = "wp_stats_stammdaten_v14";
@@ -3376,6 +3410,9 @@ log('WP-Statistik Link: ' + link);</pre>
         accState: { period: true, stamm: true, mess: true, archStats: true, archViz: true },
         extraFiltersOpen: false,
         vizMode: (typeof window !== "undefined" && window.innerWidth >= 1020) ? "both" : "explorer",
+        turnstileToken: "",
+        turnstileWidgetId: null,
+        turnstileRenderedTheme: "",
         editingId: null,
         editingEntry: null,
 
@@ -4737,6 +4774,80 @@ log('WP-Statistik Link: ' + link);</pre>
         updateGenerator();
       }
 
+      function renderTurnstileWidget() {
+        const host = $("turnstileWidget");
+        const statusEl = $("turnstileStatus");
+        if (!host || !window.turnstile) return;
+        try {
+          if (state.turnstileWidgetId !== null) {
+            window.turnstile.remove(state.turnstileWidgetId);
+            state.turnstileWidgetId = null;
+          }
+          host.innerHTML = "";
+          state.turnstileToken = "";
+          state.turnstileRenderedTheme = state.uiTheme;
+          if (statusEl) statusEl.textContent = "🛡️ Spamschutz prüft automatisch…";
+          state.turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
+            sitekey: TURNSTILE_SITE_KEY,
+            theme: state.uiTheme === "dark" ? "dark" : "light",
+            size: "flexible",
+            language: "de",
+            callback: function (token) {
+              state.turnstileToken = token || "";
+              if ($("turnstileBox")) $("turnstileBox").classList.remove("needs-check");
+              if (statusEl) statusEl.textContent = "✅ Spamschutz bestätigt – bereit zum Eintragen.";
+            },
+            "expired-callback": function () {
+              state.turnstileToken = "";
+              if (statusEl) statusEl.textContent = "⏳ Spamschutz abgelaufen – wird erneuert…";
+              resetTurnstileWidget();
+            },
+            "error-callback": function () {
+              state.turnstileToken = "";
+              if (statusEl) statusEl.textContent = "⚠️ Spamschutz blockiert oder offline (ggf. Werbeblocker kurz pausieren & neu laden).";
+            }
+          });
+        } catch (e) {
+          state.turnstileToken = "";
+          if (statusEl) statusEl.textContent = "⚠️ Spamschutz konnte nicht gestartet werden.";
+        }
+      }
+
+      function resetTurnstileWidget() {
+        state.turnstileToken = "";
+        if (window.turnstile && state.turnstileWidgetId !== null) {
+          try {
+            window.turnstile.reset(state.turnstileWidgetId);
+            if ($("turnstileStatus")) $("turnstileStatus").textContent = "🛡️ Spamschutz wird für den nächsten Eintrag erneuert…";
+          } catch (e) {
+            renderTurnstileWidget();
+          }
+        }
+      }
+
+      function initTurnstile() {
+        window.__onTurnstileReady = function () {
+          renderTurnstileWidget();
+        };
+        if (window.turnstile) {
+          renderTurnstileWidget();
+          return;
+        }
+        let tries = 0;
+        const timer = setInterval(() => {
+          tries++;
+          if (window.turnstile) {
+            clearInterval(timer);
+            renderTurnstileWidget();
+          } else if (tries >= 32) {
+            clearInterval(timer);
+            if (!state.turnstileToken && $("turnstileStatus")) {
+              $("turnstileStatus").textContent = "⚠️ Spamschutz nicht geladen (lokale Datei oder Werbeblocker aktiv?). Bekannte Nutzer mit Schutz-PIN können trotzdem senden.";
+            }
+          }
+        }, 250);
+      }
+
       function setUiTheme(theme, persist = true) {
         state.uiTheme = theme === "dark" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", state.uiTheme);
@@ -4747,6 +4858,9 @@ log('WP-Statistik Link: ' + link);</pre>
         }
         if (persist) {
           try { localStorage.setItem(STORAGE_KEY_UI_THEME, state.uiTheme); } catch (e) {}
+        }
+        if (window.turnstile && state.turnstileWidgetId !== null && state.turnstileRenderedTheme !== state.uiTheme) {
+          renderTurnstileWidget();
         }
         if (state.activeTab === "archive") {
           renderDachMap(state.archiveData.filter(r => passesExtraFilters(r, true)).filter(passesPeriodFilter));
@@ -5287,23 +5401,39 @@ log('WP-Statistik Link: ' + link);</pre>
           return;
         }
 
+        if (!state.turnstileToken && !rawPin) {
+          if ($("turnstileBox")) {
+            $("turnstileBox").classList.add("needs-check");
+            $("turnstileBox").scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          showToast("Bitte kurz die Spamschutz-Prüfung oberhalb des Buttons abschließen.", "warn");
+          return;
+        }
+
         const btn = $("btnSubmitArchive");
         btn.disabled = true;
         btn.textContent = "⏳ Wird gesendet…";
         try {
           const pinHash = rawPin ? await sha256Hex(rawPin) : "";
-          const json = await apiPost(buildBackendPayload(d, pinHash));
+          const payload = buildBackendPayload(d, pinHash);
+          if (state.turnstileToken) payload.turnstileToken = state.turnstileToken;
+          const json = await apiPost(payload);
           if (json && json.status === "ok") {
             if (json.id && pinHash) savePinForId(json.id, pinHash);
-            showToast("Eintrag erfolgreich im Community-Archiv gespeichert!", "success");
-            await loadArchive(false);
-            switchTab("archive");
+            if (json.queued) {
+              showToast(json.message || "Eintrag eingegangen – wird kurz geprüft und erscheint danach im Archiv.", "info");
+            } else {
+              showToast("Eintrag erfolgreich im Community-Archiv gespeichert!", "success");
+              await loadArchive(false);
+              switchTab("archive");
+            }
           } else {
             showToast((json && json.message) || "Speichern fehlgeschlagen.", "error");
           }
         } catch (err) {
           showToast("Verbindungsfehler beim Speichern: " + err.message, "error");
         } finally {
+          resetTurnstileWidget();
           btn.disabled = false;
           updateSubmitButtonLabel();
         }
@@ -5455,6 +5585,7 @@ log('WP-Statistik Link: ' + link);</pre>
 
         $("editModeDesc").textContent = `${entry.typ} ${formatPeriodDisplay(entry.typ, entry.zeitraum)} von ${entry.nickname || "Anonym"} (${entry.wpModell || "WP"})`;
         $("editModeBanner").classList.remove("hidden");
+        if ($("turnstileBox")) $("turnstileBox").classList.add("hidden");
         updateSubmitButtonLabel();
         updateGenerator();
         switchTab("generator");
@@ -5465,6 +5596,7 @@ log('WP-Statistik Link: ' + link);</pre>
         state.editingId = null;
         state.editingEntry = null;
         $("editModeBanner").classList.add("hidden");
+        if ($("turnstileBox")) $("turnstileBox").classList.remove("hidden");
         updateSubmitButtonLabel();
         loadStamm();
         updateGenerator();
@@ -7217,7 +7349,7 @@ log('WP-Statistik Link: ' + link);</pre>
       function buildWebDiagnostics() {
         const d = collectFormData();
         return [
-          "Version: v1.6.0 (Web-Tool)",
+          "Version: v1.6.1 (Web-Tool)",
           `Tab: ${state.activeTab} | Design: UI=${state.uiTheme}, Karte=${state.cardTheme}`,
           `Generator: ${d.typ} (${d.zeitraum || "–"}) | Modus: ${d.inputMode} | Umweltertrag: ${state.umweltertragMode ? "ja" : "nein"}`,
           `Anlage: ${d.wpTyp} | Messung: ${d.messmethodeKey} | AZ=${fmtNum(d.azGesamt, 2)}`,
@@ -7242,7 +7374,7 @@ log('WP-Statistik Link: ' + link);</pre>
           const payload = {
             action: "feedback",
             source: "Web-Tool",
-            version: "1.6.0",
+            version: "1.6.1",
             category: $("selReportCategory").value || "Sonstiges",
             nickname: $("inNickname").value.trim(),
             contact: $("inReportContact").value.trim(),
@@ -7326,6 +7458,7 @@ log('WP-Statistik Link: ' + link);</pre>
       setArchiveVizMode(state.vizMode);
       updateGenerator();
       updateMobileBarVisibility();
+      initTurnstile();
       loadLiveWpModels();
       loadArchive(true);
     })();
