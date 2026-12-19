@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WP-Statistik &amp; Community-Archiv (v1.6.1)</title>
+  <title>WP-Statistik &amp; Community-Archiv (v1.6.2)</title>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=__onTurnstileReady" async defer></script>
   <style>
     /* ==========================================================================
@@ -2325,7 +2325,7 @@
         <div>
           <div class="brand-title-row">
             <h1>WP-Statistik &amp; Community-Archiv</h1>
-            <span class="version-badge">v1.6.1</span>
+            <span class="version-badge">v1.6.2</span>
           </div>
           <p class="brand-sub">Einheitliche TAZ · WAZ · MAZ · JAZ · PAZ · GAZ Karten, Foren-Tabellen &amp; Vergleichsarchiv</p>
         </div>
@@ -3062,7 +3062,7 @@
                 <th class="sortable" data-sort="verteilung">Verteilung ↕</th>
                 <th class="sortable" data-sort="aussenTemp">Ø AT / RT ↕</th>
                 <th class="sortable" data-sort="vlTemp">Ø VL/RL (ΔT) ↕</th>
-                <th class="sortable" data-sort="waermeGesamt">Strom / Wärme / kWh/m² ↕</th>
+                <th class="sortable" data-sort="waermeGesamt">Strom / Wärme / Spez. ↕</th>
                 <th class="sortable" data-sort="azGesamt">AZ ↕</th>
                 <th class="sortable" data-sort="messmethode">Messung ↕</th>
                 <th>Zuheizung</th>
@@ -3079,7 +3079,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>WP-Statistik &amp; Community-Archiv v1.6.1 · Forenübergreifendes Community-Tool</span>
+    <span>WP-Statistik &amp; Community-Archiv v1.6.2 · Forenübergreifendes Community-Tool</span>
     <span>
       <button type="button" id="btnFooterReport" class="footer-report-link">🐛 Problem oder Wunsch melden</button>
       &nbsp;·&nbsp;allgaeuer-bua.github.io/wp-statistik
@@ -4286,6 +4286,210 @@ log('WP-Statistik Link: ' + link);</pre>
         };
       }
 
+
+      function parseSingleDateUtc(str) {
+        const s = String(str || "").trim();
+        let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (m) return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        m = s.match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+        if (m) return Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+        return null;
+      }
+
+      function parseGazStartUtc(str) {
+        const s = String(str || "").trim();
+        let m = s.match(/^(?:seit\s*)?(\d{4})-(\d{2})(?:-(\d{2}))?$/i);
+        if (m) return Date.UTC(Number(m[1]), Number(m[2]) - 1, m[3] ? Number(m[3]) : 1);
+        m = s.match(/^(?:seit\s*)?(\d{2})[./](\d{4})$/i);
+        if (m) return Date.UTC(Number(m[2]), Number(m[1]) - 1, 1);
+        m = s.match(/^(?:seit\s*)?(\d{2})\.(\d{2})\.(\d{4})$/i);
+        if (m) return Date.UTC(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+        return null;
+      }
+
+      function computeSpecificAreaMetrics({ typ, zeitraum, waermeGesamt, stromGesamt, flaeche, refDate }) {
+        const typUp = String(typ || "MAZ").trim().toUpperCase();
+        const hasArea = flaeche !== null && flaeche !== undefined && Number.isFinite(flaeche) && flaeche > 0;
+        const flaecheTxt = hasArea ? fmtIntOrDec(flaeche) : "";
+        const rawWaerme = (hasArea && waermeGesamt !== null && waermeGesamt !== undefined && Number.isFinite(waermeGesamt) && waermeGesamt > 0)
+          ? (waermeGesamt / flaeche) : null;
+        const rawStrom = (hasArea && stromGesamt !== null && stromGesamt !== undefined && Number.isFinite(stromGesamt) && stromGesamt > 0)
+          ? (stromGesamt / flaeche) : null;
+
+        let isAnnual = false;
+        let factor = 1;
+        let prefix = "";
+        let unit = "kWh/m²";
+        let shortUnit = "kWh/m²";
+        let tileLabel = "SPEZ. WÄRME";
+        let forumLabel = "Spez. Wärme:";
+        let subHint = hasArea ? `Auf ${flaecheTxt} m²` : "Wohnfläche optional";
+        let days = null;
+        let years = null;
+
+        if (typUp === "JAZ") {
+          isAnnual = true;
+          unit = "kWh/(m²·a)";
+          shortUnit = "kWh/(m²·a)";
+          tileLabel = "SPEZ. JAHRESWÄRME";
+          forumLabel = "Spez. Jahreswärme:";
+          subHint = hasArea ? `Auf ${flaecheTxt} m² (Jahr)` : "Wohnfläche optional";
+        } else if (typUp === "PAZ") {
+          const mPaz = String(zeitraum || "").trim().match(/^(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})\s*(?:\.\.|–|—|bis|\s-\s)\s*(\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4})$/i);
+          if (mPaz) {
+            const t1 = parseSingleDateUtc(mPaz[1]);
+            const t2 = parseSingleDateUtc(mPaz[2]);
+            if (t1 !== null && t2 !== null && t2 >= t1) {
+              days = Math.round((t2 - t1) / 86400000) + 1;
+            }
+          }
+          if (days !== null && days >= 350 && days <= 380) {
+            isAnnual = true;
+            factor = 365 / days;
+            unit = "kWh/(m²·a)";
+            shortUnit = "kWh/(m²·a)";
+            tileLabel = "SPEZ. JAHRESWÄRME";
+            forumLabel = "Spez. Jahreswärme:";
+            subHint = hasArea
+              ? (days === 365 ? `Auf ${flaecheTxt} m² (365 d)` : `Normiert auf 365 d (${days} d)`)
+              : "Wohnfläche optional";
+          } else {
+            unit = "kWh/m² (Periode)";
+            shortUnit = "kWh/m²";
+            tileLabel = "SPEZ. WÄRME (PERIODE)";
+            forumLabel = "Spez. Wärme (Per.):";
+            subHint = hasArea ? `Auf ${flaecheTxt} m²${days ? ` (${days} d)` : ""}` : "Wohnfläche optional";
+          }
+        } else if (typUp === "GAZ") {
+          const ibnUtc = parseGazStartUtc(zeitraum);
+          let refUtc = Date.now();
+          if (refDate) {
+            const rd = refDate instanceof Date ? refDate : new Date(refDate);
+            if (!isNaN(rd.getTime())) {
+              refUtc = Date.UTC(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate());
+            }
+          }
+          if (ibnUtc !== null && refUtc > ibnUtc) {
+            days = Math.round((refUtc - ibnUtc) / 86400000);
+            years = days / 365.25;
+          }
+          if (days !== null && days >= 365 && years > 0) {
+            isAnnual = true;
+            factor = 1 / years;
+            prefix = "Ø ";
+            unit = "kWh/(m²·a)";
+            shortUnit = "kWh/(m²·a)";
+            tileLabel = "Ø SPEZ. JAHRESWÄRME";
+            forumLabel = "Ø Spez. Jahreswärme:";
+            subHint = hasArea ? `Ø über ${fmtNum(years, 1)} J. (${flaecheTxt} m²)` : "Wohnfläche optional";
+          } else {
+            unit = "kWh/m² (seit IBN)";
+            shortUnit = "kWh/m²";
+            tileLabel = "SPEZ. WÄRME (SEIT IBN)";
+            forumLabel = "Spez. Wärme (IBN):";
+            subHint = hasArea ? `Unter 12 Mon. · ${flaecheTxt} m²` : "Wohnfläche optional";
+          }
+        } else {
+          const noun = typUp === "MAZ" ? "Monat" : (typUp === "WAZ" ? "Woche" : "Tag");
+          unit = `kWh/m² (${noun})`;
+          shortUnit = "kWh/m²";
+          tileLabel = `SPEZ. WÄRME (${noun.toUpperCase()})`;
+          forumLabel = `Spez. Wärme (${noun}):`;
+          subHint = hasArea ? `Auf ${flaecheTxt} m²` : "Wohnfläche optional";
+        }
+
+        const waerme = rawWaerme !== null ? roundTo(rawWaerme * factor, 1) : null;
+        const strom = rawStrom !== null ? roundTo(rawStrom * factor, 1) : null;
+        const formattedWaerme = waerme !== null ? `${prefix}${fmtNum(waerme, 1)} ${unit}` : "–";
+        const formattedWaermeCompact = waerme !== null ? `${prefix}${fmtNum(waerme, 1)} ${shortUnit}` : "–";
+        const formattedStromCompact = strom !== null ? `${prefix}${fmtNum(strom, 1)} ${shortUnit}` : "–";
+
+        return {
+          waerme,
+          strom,
+          rawWaerme: rawWaerme !== null ? roundTo(rawWaerme, 1) : null,
+          rawStrom: rawStrom !== null ? roundTo(rawStrom, 1) : null,
+          isAnnual,
+          prefix,
+          unit,
+          shortUnit,
+          tileLabel,
+          forumLabel,
+          subHint,
+          days,
+          years,
+          formattedWaerme,
+          formattedWaermeCompact,
+          formattedStromCompact
+        };
+      }
+
+      function summarizeArchiveAreaMetrics(rows, activeType) {
+        const t = String(activeType || "ALL").toUpperCase();
+        const hasW = r => r.spezWaermeNum !== null && r.spezWaermeNum > 0;
+        const hasS = r => r.spezStromNum !== null && r.spezStromNum > 0;
+        const avg = arr => arr.length ? arr.reduce((s, v) => s + v, 0) / arr.length : null;
+
+        const annualRows = rows.filter(r => r.spezInfo && r.spezInfo.isAnnual);
+        const nonAnnualRows = rows.filter(r => !r.spezInfo || !r.spezInfo.isAnnual);
+
+        if (t === "MAZ" || t === "WAZ" || t === "TAZ") {
+          const noun = t === "MAZ" ? "Monat" : (t === "WAZ" ? "Woche" : "Tag");
+          const wArr = rows.filter(hasW).map(r => r.spezWaermeNum);
+          const sArr = rows.filter(hasS).map(r => r.spezStromNum);
+          return {
+            stromLabel: "Ø Strom / m²",
+            waermeLabel: "Ø Wärme / m²",
+            unit: "kWh/m²",
+            avgStrom: avg(sArr),
+            avgWaerme: avg(wArr),
+            stromSub: `${sArr.length} mit Fläche (${noun})`,
+            waermeSub: `Spez. Wärme (${noun})`
+          };
+        }
+
+        if (t === "JAZ" || t === "PAZ" || t === "GAZ") {
+          const wAnn = annualRows.filter(hasW).map(r => r.spezWaermeNum);
+          const sAnn = annualRows.filter(hasS).map(r => r.spezStromNum);
+          if (wAnn.length > 0 || sAnn.length > 0 || t === "JAZ") {
+            const subTag = t === "GAZ" ? "Anlagen ≥ 12 Mon." : (t === "PAZ" ? "12-Mon.-Perioden" : "mit Wohnfläche");
+            return {
+              stromLabel: "Ø Strom / m²·a",
+              waermeLabel: "Ø Wärme / m²·a",
+              unit: "kWh/(m²·a)",
+              avgStrom: avg(sAnn),
+              avgWaerme: avg(wAnn),
+              stromSub: `${sAnn.length} ${subTag}`,
+              waermeSub: `${wAnn.length} ${subTag}`
+            };
+          }
+          const subTag = t === "GAZ" ? "seit IBN (< 12 Mon.)" : "Periode";
+          const wRaw = nonAnnualRows.filter(hasW).map(r => r.spezWaermeNum);
+          const sRaw = nonAnnualRows.filter(hasS).map(r => r.spezStromNum);
+          return {
+            stromLabel: "Ø Strom / m²",
+            waermeLabel: "Ø Wärme / m²",
+            unit: "kWh/m²",
+            avgStrom: avg(sRaw),
+            avgWaerme: avg(wRaw),
+            stromSub: `${sRaw.length} (${subTag})`,
+            waermeSub: `Spez. Wärme (${subTag})`
+          };
+        }
+
+        const wAnn = annualRows.filter(hasW).map(r => r.spezWaermeNum);
+        const sAnn = annualRows.filter(hasS).map(r => r.spezStromNum);
+        return {
+          stromLabel: "Ø Strom / m²·a",
+          waermeLabel: "Ø Wärme / m²·a",
+          unit: "kWh/(m²·a)",
+          avgStrom: avg(sAnn),
+          avgWaerme: avg(wAnn),
+          stromSub: sAnn.length ? `${sAnn.length} Jahreswerte (JAZ/PAZ/GAZ)` : "Typ einzeln wählen",
+          waermeSub: wAnn.length ? `${wAnn.length} Jahreswerte (JAZ/PAZ/GAZ)` : "Typ einzeln wählen"
+        };
+      }
+
       function saveStamm() {
         if (state.editingId) return;
         const obj = { forum: getCombinedForumString(), presetId: state.selectedPresetId };
@@ -4403,8 +4607,15 @@ log('WP-Statistik Link: ' + link);</pre>
           ? roundTo(waermeWW / stromWW, 2) : null;
         const azGesamt = (stromGesamt !== null && stromGesamt > 0 && waermeGesamt !== null)
           ? roundTo(waermeGesamt / stromGesamt, 2) : null;
-        const spezWaerme = (waermeGesamt !== null && flaeche !== null && flaeche > 0)
-          ? roundTo(waermeGesamt / flaeche, 1) : null;
+        const spezInfo = computeSpecificAreaMetrics({
+          typ,
+          zeitraum,
+          waermeGesamt,
+          stromGesamt,
+          flaeche,
+          refDate: new Date()
+        });
+        const spezWaerme = spezInfo.waerme;
 
         const vf = state.visibleFields;
         const aussenTemp = vf.aussenTemp ? parseNum($("inAussenTemp").value) : null;
@@ -4431,7 +4642,7 @@ log('WP-Statistik Link: ' + link);</pre>
           wohngegend, forum, wpTyp, quelle, wpModell, kaeltemittel, flaeche, gebaeude, verteilung,
           messmethodeKey, messmethode,
           stromHeizen, waermeHeizen, stromWW, waermeWW, stromGesamt, waermeGesamt,
-          azHeizen, azWW, azGesamt, spezWaerme,
+          azHeizen, azWW, azGesamt, spezWaerme, spezInfo,
           aussenTemp, minAt, maxAt, vlTemp, rlTemp, deltaT, raumTemp, quellTemp, carnotEta,
           takte, abtauungen, zuheizung, zuheizungHinweis, hasZuheizung, kommentar
         };
@@ -4657,7 +4868,7 @@ log('WP-Statistik Link: ' + link);</pre>
         drawTileRow([
           { l: "STROM GESAMT", v: d.stromGesamt !== null ? `${fmtIntOrDec(d.stromGesamt)} kWh` : "–", s: "Elektrische Energie" },
           { l: "WÄRME GESAMT", v: d.waermeGesamt !== null ? `${fmtIntOrDec(d.waermeGesamt)} kWh` : "–", s: "Erzeugte Gesamtwärme" },
-          { l: "SPEZ. WÄRMEBEDARF", v: d.spezWaerme !== null ? `${fmtNum(d.spezWaerme, 1)} kWh/m²` : "–", s: d.flaeche !== null ? `Auf ${fmtIntOrDec(d.flaeche)} m²` : "Wohnfläche optional", hi: d.spezWaerme !== null }
+          { l: d.spezInfo.tileLabel, v: d.spezInfo.formattedWaermeCompact, s: d.spezInfo.subHint, hi: d.spezWaerme !== null }
         ], y);
 
         const mm = [];
@@ -5315,7 +5526,12 @@ log('WP-Statistik Link: ' + link);</pre>
           lines.push(`${padR("Warmwasser:", 22)} ${fmtIntOrDec(d.stromWW)} kWh Strom -> ${fmtIntOrDec(d.waermeWW)} kWh Wärme (AZ ${fmtNum(d.azWW, 2)})`);
         }
         lines.push(`${padR("GESAMT:", 22)} ${fmtIntOrDec(d.stromGesamt)} kWh Strom -> ${fmtIntOrDec(d.waermeGesamt)} kWh Wärme (${d.typ} ${fmtNum(d.azGesamt, 2)})`);
-        if (d.spezWaerme !== null) lines.push(`${padR("Spez. Wärmebedarf:", 22)} ${fmtNum(d.spezWaerme, 1)} kWh/m²`);
+        if (d.spezWaerme !== null) {
+          const extraNote = (d.typ === "GAZ" && d.spezInfo.isAnnual && d.spezInfo.years)
+            ? ` (Ø über ${fmtNum(d.spezInfo.years, 1)} Jahre)`
+            : ((d.typ === "PAZ" && d.spezInfo.isAnnual && d.spezInfo.days && d.spezInfo.days !== 365) ? ` (normiert aus ${d.spezInfo.days} d)` : "");
+          lines.push(`${padR(d.spezInfo.forumLabel, 22)} ${d.spezInfo.formattedWaermeCompact}${extraNote}`);
+        }
         lines.push(`------------------------------------------------------`);
         const atExt = [];
         if (d.minAt !== null) atExt.push(`Min ${fmtNum(d.minAt, 1)} °C`);
@@ -5680,7 +5896,7 @@ log('WP-Statistik Link: ' + link);</pre>
             <div class="detail-card">
               <div class="detail-label">Strom / Wärme Gesamt</div>
               <div class="detail-val">${fmtIntOrDec(entry.stromGesamtNum)} / ${fmtIntOrDec(entry.waermeGesamtNum)} kWh</div>
-              <div class="sub-line">${entry.spezWaermeNum !== null ? fmtNum(entry.spezWaermeNum, 1) + " kWh/m²" : "–"}</div>
+              <div class="sub-line">${entry.spezWaermeNum !== null ? escapeHtml(entry.spezInfo.formattedWaerme + (entry.typ === "GAZ" && entry.spezInfo.isAnnual && entry.spezInfo.years ? " · " + fmtNum(entry.spezInfo.years, 1) + " J." : "")) : "–"}</div>
             </div>
             <div class="detail-card">
               <div class="detail-label">AZ Heizen / Warmwasser</div>
@@ -5778,10 +5994,16 @@ log('WP-Statistik Link: ' + link);</pre>
         const azHeizenNum = parseNum(raw.azHeizen) ?? (stromHeizenNum > 0 && waermeHeizenNum !== null ? roundTo(waermeHeizenNum / stromHeizenNum, 2) : null);
         const azWWNum = parseNum(raw.azWW) ?? (stromWWNum > 0 && waermeWWNum !== null ? roundTo(waermeWWNum / stromWWNum, 2) : null);
         const azGesamtNum = parseNum(raw.azGesamt) ?? (stromGesamtNum > 0 && waermeGesamtNum !== null ? roundTo(waermeGesamtNum / stromGesamtNum, 2) : null);
-        const spezWaermeNum = (waermeGesamtNum !== null && flaecheNum !== null && flaecheNum > 0)
-          ? roundTo(waermeGesamtNum / flaecheNum, 1) : null;
-        const spezStromNum = (stromGesamtNum !== null && flaecheNum !== null && flaecheNum > 0)
-          ? roundTo(stromGesamtNum / flaecheNum, 1) : null;
+        const spezInfo = computeSpecificAreaMetrics({
+          typ,
+          zeitraum,
+          waermeGesamt: waermeGesamtNum,
+          stromGesamt: stromGesamtNum,
+          flaeche: flaecheNum,
+          refDate: raw.timestamp || null
+        });
+        const spezWaermeNum = spezInfo.waerme;
+        const spezStromNum = spezInfo.strom;
         const wwAnteilNum = (waermeWWNum !== null && waermeGesamtNum !== null && waermeGesamtNum > 0)
           ? roundTo((waermeWWNum / waermeGesamtNum) * 100, 1) : null;
 
@@ -5850,7 +6072,7 @@ log('WP-Statistik Link: ' + link);</pre>
           kommentar: String(raw.kommentar || ""),
           flaecheNum, stromHeizenNum, waermeHeizenNum, stromWWNum, waermeWWNum,
           stromGesamtNum, waermeGesamtNum, azHeizenNum, azWWNum, azGesamtNum,
-          spezWaermeNum, spezStromNum, wwAnteilNum,
+          spezWaermeNum, spezStromNum, spezInfo, wwAnteilNum,
           aussenTempNum, minAtNum, maxAtNum,
           vlTempNum, rlTempNum, deltaTNum, tempHubNum, raumTempNum, quellTempNum, carnotEtaObj, carnotEtaNum, takteNum, abtauungenNum
         };
@@ -6244,11 +6466,7 @@ log('WP-Statistik Link: ' + link);</pre>
         const q20Az = computeQuantile(validAz, 0.2);
         const q80Az = computeQuantile(validAz, 0.8);
 
-        const stromQmArr = rows.map(r => r.spezStromNum).filter(v => v !== null && v > 0);
-        const avgStromQm = stromQmArr.length ? stromQmArr.reduce((s, v) => s + v, 0) / stromQmArr.length : null;
-
-        const waermeQmArr = rows.map(r => r.spezWaermeNum).filter(v => v !== null && v > 0);
-        const avgWaermeQm = waermeQmArr.length ? waermeQmArr.reduce((s, v) => s + v, 0) / waermeQmArr.length : null;
+        const areaStats = summarizeArchiveAreaMetrics(rows, state.archiveType);
 
         const wwAnteilArr = rows.map(r => r.wwAnteilNum).filter(v => v !== null && v >= 0 && v <= 100);
         const avgWwAnteil = wwAnteilArr.length ? wwAnteilArr.reduce((s, v) => s + v, 0) / wwAnteilArr.length : null;
@@ -6285,14 +6503,14 @@ log('WP-Statistik Link: ' + link);</pre>
             <div class="stat-kpi-sub">${etaArr.length ? `${etaArr.length} TAZ/WAZ-Einträge` : "Nur bei TAZ &amp; WAZ"}</div>
           </div>
           <div class="stat-kpi-card">
-            <div class="stat-kpi-label">Ø Strom / m²</div>
-            <div class="stat-kpi-val">${avgStromQm !== null ? fmtNum(avgStromQm, 1) + " kWh/m²" : "–"}</div>
-            <div class="stat-kpi-sub">${stromQmArr.length} mit Wohnfläche</div>
+            <div class="stat-kpi-label">${escapeHtml(areaStats.stromLabel)}</div>
+            <div class="stat-kpi-val">${areaStats.avgStrom !== null ? fmtNum(areaStats.avgStrom, 1) + " " + escapeHtml(areaStats.unit) : "–"}</div>
+            <div class="stat-kpi-sub">${escapeHtml(areaStats.stromSub)}</div>
           </div>
           <div class="stat-kpi-card">
-            <div class="stat-kpi-label">Ø Wärme / m²</div>
-            <div class="stat-kpi-val">${avgWaermeQm !== null ? fmtNum(avgWaermeQm, 1) + " kWh/m²" : "–"}</div>
-            <div class="stat-kpi-sub">Spez. Wärmebedarf</div>
+            <div class="stat-kpi-label">${escapeHtml(areaStats.waermeLabel)}</div>
+            <div class="stat-kpi-val">${areaStats.avgWaerme !== null ? fmtNum(areaStats.avgWaerme, 1) + " " + escapeHtml(areaStats.unit) : "–"}</div>
+            <div class="stat-kpi-sub">${escapeHtml(areaStats.waermeSub)}</div>
           </div>
           <div class="stat-kpi-card">
             <div class="stat-kpi-label">Ø WW-Anteil</div>
@@ -6447,7 +6665,7 @@ log('WP-Statistik Link: ' + link);</pre>
               <td style="font-variant-numeric:tabular-nums;">
                 <div>${r.stromGesamtNum !== null ? fmtIntOrDec(r.stromGesamtNum) + " kWh" : "–"}</div>
                 <div class="sub-line">${r.waermeGesamtNum !== null ? fmtIntOrDec(r.waermeGesamtNum) + " kWh" : "–"}</div>
-                <div class="spec-line">${r.spezWaermeNum !== null ? fmtNum(r.spezWaermeNum, 1) + " kWh/m²" : "–"}</div>
+                <div class="spec-line" title="${escapeHtml(r.spezInfo.subHint + (r.typ === "GAZ" && r.spezInfo.isAnnual && r.spezInfo.rawWaerme !== null ? " · Rohwert seit IBN: " + fmtNum(r.spezInfo.rawWaerme, 1) + " kWh/m²" : ""))}">${escapeHtml(r.spezInfo.formattedWaermeCompact)}</div>
               </td>
               <td>
                 <span class="badge az-badge" style="background:${azSt.bg}; color:${azSt.text}; border-color:${azSt.border};">
@@ -7279,7 +7497,7 @@ log('WP-Statistik Link: ' + link);</pre>
           "Strom Heizen (kWh)", "Wärme Heizen (kWh)", "AZ Heizen",
           "Strom WW (kWh)", "Wärme WW (kWh)", "AZ WW",
           "Strom Gesamt (kWh)", "Wärme Gesamt (kWh)", "AZ Gesamt",
-          "Spez. Wärme (kWh/m²)", "Spez. Strom (kWh/m²)", "WW-Anteil (%)",
+          "Spez. Wärme", "Spez. Strom", "Spez. Einheit", "WW-Anteil (%)",
           "Ø AT (°C)", "Min AT (°C)", "Max AT (°C)", "Ø VL (°C)", "Ø RL (°C)", "ΔT (K)", "Ø RT (°C)",
           "Wärmequelle", "Ø Quelle (°C)", "Carnot-Gütegrad η (%)",
           "Takte", "Abtauungen", "Zuheizung", "Kommentar"
@@ -7291,7 +7509,7 @@ log('WP-Statistik Link: ' + link);</pre>
           fDe(r.stromHeizenNum), fDe(r.waermeHeizenNum), fDe(r.azHeizenNum),
           fDe(r.stromWWNum), fDe(r.waermeWWNum), fDe(r.azWWNum),
           fDe(r.stromGesamtNum), fDe(r.waermeGesamtNum), fDe(r.azGesamtNum),
-          fDe(r.spezWaermeNum), fDe(r.spezStromNum), fDe(r.wwAnteilNum),
+          fDe(r.spezWaermeNum), fDe(r.spezStromNum), (r.spezWaermeNum !== null || r.spezStromNum !== null) ? r.spezInfo.unit : "", fDe(r.wwAnteilNum),
           fDe(r.aussenTempNum), fDe(r.minAtNum), fDe(r.maxAtNum), fDe(r.vlTempNum), fDe(r.rlTempNum), fDe(r.deltaTNum), fDe(r.raumTempNum),
           r.quelle, fDe(r.quellTempNum), fDe(r.carnotEtaNum),
           fDe(r.takteNum), fDe(r.abtauungenNum), r.zuheizung, r.kommentar
@@ -7349,7 +7567,7 @@ log('WP-Statistik Link: ' + link);</pre>
       function buildWebDiagnostics() {
         const d = collectFormData();
         return [
-          "Version: v1.6.1 (Web-Tool)",
+          "Version: v1.6.2 (Web-Tool)",
           `Tab: ${state.activeTab} | Design: UI=${state.uiTheme}, Karte=${state.cardTheme}`,
           `Generator: ${d.typ} (${d.zeitraum || "–"}) | Modus: ${d.inputMode} | Umweltertrag: ${state.umweltertragMode ? "ja" : "nein"}`,
           `Anlage: ${d.wpTyp} | Messung: ${d.messmethodeKey} | AZ=${fmtNum(d.azGesamt, 2)}`,
@@ -7374,7 +7592,7 @@ log('WP-Statistik Link: ' + link);</pre>
           const payload = {
             action: "feedback",
             source: "Web-Tool",
-            version: "1.6.1",
+            version: "1.6.2",
             category: $("selReportCategory").value || "Sonstiges",
             nickname: $("inNickname").value.trim(),
             contact: $("inReportContact").value.trim(),
